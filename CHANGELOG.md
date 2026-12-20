@@ -1,6 +1,34 @@
 # Changelog
 
-## Unreleased: 1.0.0-beta.1
+## Unreleased: Phase 2
+
+### Leagues
+- MLB, from MLB's own schedule feed (statsapi.mlb.com). Team networks, local over-the-air stations and
+  national games (FOX, FS1, NBC and Peacock, TBS and HBO Max, ESPN, Apple TV, Netflix, MLB Network).
+- Sponsor names are cut from network names ("X.TV presented by ..."). A team network the services
+  table doesn't know shows as "<Team> local TV", so a betting sponsor's name can never appear.
+- One regional network can now carry teams in two leagues (SportsNet Pittsburgh: Penguins and Pirates).
+
+### Where to watch
+- MLB games you can't watch list the teams' radio stations.
+- "What am I missing": your pinned teams' remaining games, sorted into covered, if carried locally,
+  not covered and no network yet, plus the one service (or the antenna) that would add the most.
+  Open it from the Pinned section on Home or from Settings.
+
+### Widgets
+- "Next game" (2 x 2, for the cover screen) and "Next game, wide" (4 x 2, for the inner screen): your next
+  pinned game, when, and whether you can watch it. The wide one adds the network and the game after.
+  Scores only for live games, and never when scores are hidden.
+
+### Fixes
+- Phones older than Android 14 could close on start or never load NHL games: one date call only
+  exists from Android 14. Replaced with one that works from Android 8.
+- The coverage label on cards no longer cuts off early in the narrow two-pane list.
+- The inner screen no longer leaves the right half empty before you pick a game: it shows your next
+  game, and goes back to the list if you fold the phone.
+- Home starts on the sports of your local and pinned teams instead of always NFL.
+
+## 1.0.0-beta.1 (2026-12-20)
 
 Phase 1, tested on a Samsung Galaxy Z Fold 8 (One UI, Android 17).
 

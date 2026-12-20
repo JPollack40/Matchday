@@ -25,7 +25,7 @@ Written 2026-12-20, from the build prompt in the first session.
 | NHL | `api-web.nhle.com/v1/schedule/{date}` (a week of the league) | Games, `tvBroadcasts` with network and market (H, A, N), logos (SVG), scores |
 | NHL colors | ESPN site API `hockey/nhl/teams` | Team colors (the NHL feed has none). NHL and ESPN abbreviations differ for five teams (LAK/LA, NJD/NJ, SJS/SJ, TBL/TB, UTA/UTAH) |
 | UFC | ESPN site API `mma/ufc/scoreboard?dates=YYYYMM` | Every event in a month with every bout, per-bout start time, broadcaster, records |
-| MLB (Phase 2) | `statsapi.mlb.com/api/v1/schedule?...&hydrate=broadcasts(all)` | Broadcasts with name, callSign, homeAway, isNational; radio kept separately as a fallback |
+| MLB | `statsapi.mlb.com/api/v1/schedule?...&hydrate=broadcasts(all),team,linescore` | Broadcasts with name, type (TV, AM, FM), language, homeAway, isNational; English radio kept separately as a fallback. Team colors from ESPN, logos from `mlbstatic.com` |
 
 Each feed sits behind one interface (`ScheduleSource`) and is parsed defensively with `org.json`:
 a missing or renamed field drops that game or field, never crashes the app, and is counted on the
@@ -146,19 +146,29 @@ Kept short. Each is listed in THIRD_PARTY_NOTICES.md.
 
 ## Phases
 
-### Phase 1 (now)
+### Phase 1 (released as 1.0.0-beta.1)
 NFL, NHL, UFC; services table; setup; home with pins, weeks, chips, search and "only what I can
 watch"; coverage flags and options; Sunday regional rule; detail page with watch buttons and
 calendar; hide scores; both alert types; diagnostics; cache and offline; Fold two-pane;
 adaptive and themed launcher icon and notification icon. Then: release key, tag-driven release,
 RELEASES.md, CHANGELOG.md, apps.json entry.
 
-### Phase 2
+### Phase 2 (built, in testing)
 MLB (radio fallback when not covered, MLB regional networks in the table). "What am I missing"
 view (remaining scheduled games of pinned teams by service: covered, not covered, which one service
 adds the most; labelled as based on the current schedule). Home screen widget: next pinned game,
 service and coverage flag, one size for the cover screen and a wider one for the inner screen,
 respecting hide scores.
+
+How it was built:
+- "What am I missing" downloads the rest of the season league-wide (NFL by week, NHL by week following
+  the feed's `nextStartDate`, MLB a month per request with a `fields` filter, about 25 KB a month
+  compressed), cached 12 hours, and picks out the pinned teams on the phone, so no request names a team.
+  "Adds the most" tries each service you don't have (and the antenna) on the games you can't watch.
+- Widgets are plain RemoteViews (no extra library) drawn from saved data only. They redraw after every
+  refresh and settings change, and every 30 minutes so "Today 7 PM" turns into "LIVE".
+- On the inner screen with nothing picked, the next game opens in the right pane; folding goes back to
+  the list if that game was opened this way.
 
 ### Phase 3
 Boxing and other MMA (probe ESPN; map by promoter where no broadcaster field; "check listing" when
@@ -167,5 +177,7 @@ needs brittle scraping.
 
 ## Open questions
 
-- Network names that contain a sportsbook brand (several MLB regional networks): how to display
-  them without breaking the no-betting rule. Needed in Phase 2.
+- (Settled in Phase 2) Network names with a sportsbook or casino sponsor: the MLB parser cuts every
+  "presented by ..." suffix, and shows a team's local TV by name only when the services table knows
+  it (with a neutral name); otherwise it's "<Team> local TV". The feed's own text never reaches the
+  screen for an unknown local network.

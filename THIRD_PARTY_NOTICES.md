@@ -27,9 +27,11 @@ Matchday uses these services but does not include their code. Each has its own t
 
 | Service | Used for |
 |---|---|
-| ESPN site API (`site.api.espn.com`), unofficial | NFL and UFC schedules, scores, broadcasters, team colors and logos; NHL team colors |
+| ESPN site API (`site.api.espn.com`), unofficial | NFL and UFC schedules, scores, broadcasters, team colors and logos; NHL and MLB team colors |
 | ESPN image CDN (`a.espncdn.com`) | Team logos and fighters' country flags, loaded at run time |
 | NHL API (`api-web.nhle.com`), unofficial | NHL schedules, scores, broadcasters, records |
 | NHL image CDN (`assets.nhle.com`) | NHL team logos, loaded at run time |
+| MLB Stats API (`statsapi.mlb.com`) | MLB schedules, scores, records, TV and radio broadcasters |
+| MLB image CDN (`www.mlbstatic.com`) | MLB team logos, loaded at run time |
 | GitHub (`raw.githubusercontent.com`) | Downloading the services table from this repo |
 | Google Play | "Get ..." buttons open a service's Play Store page |

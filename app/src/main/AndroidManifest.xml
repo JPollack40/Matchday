@@ -55,6 +55,16 @@
         </activity>
 
         <receiver android:name=".alerts.AlertReceiver" android:exported="false" />
+
+        <!-- Home screen widgets: the next pinned game. Small for the cover screen, wide for the inner screen. -->
+        <receiver android:name=".widget.NextGameSmall" android:exported="false" android:label="@string/widget_small_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_small_info" />
+        </receiver>
+        <receiver android:name=".widget.NextGameWide" android:exported="false" android:label="@string/widget_wide_name">
+            <intent-filter><action android:name="android.appwidget.action.APPWIDGET_UPDATE" /></intent-filter>
+            <meta-data android:name="android.appwidget.provider" android:resource="@xml/widget_wide_info" />
+        </receiver>
         <receiver android:name=".alerts.BootReceiver" android:exported="false">
             <intent-filter>
                 <action android:name="android.intent.action.BOOT_COMPLETED" />

@@ -58,8 +58,9 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
     val pinnedEvents by vm.pinnedEvents.collectAsStateWithLifecycle()
     val cards by vm.cards.collectAsStateWithLifecycle()
     val revealed by vm.revealed.collectAsStateWithLifecycle()
+    val seasons by vm.seasons.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
-    val g = remember(games, pinnedEvents, cards, gameId) { vm.repo.game(gameId) }
+    val g = remember(games, pinnedEvents, cards, seasons, gameId) { vm.repo.game(gameId) }
 
     Column(Modifier.fillMaxSize()) {
         TopAppBar(
@@ -132,6 +133,18 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
                             if (o.mine) Button(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s), maxLines = 1) }
                             else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s), maxLines = 1) }
                         }
+                    }
+                }
+            }
+
+            // Radio is the fallback when you can't watch (MLB lists every team's stations).
+            if (g.radio.isNotEmpty() && cov.status != com.serena.matchday.logic.CoverStatus.COVERED) {
+                SectionHeader("Listen on the radio")
+                g.radio.forEach { r ->
+                    val team = when (r.market) { com.serena.matchday.model.Market.AWAY -> g.away.name; com.serena.matchday.model.Market.HOME -> g.home.name; else -> null }
+                    Column {
+                        Text(r.name, style = MaterialTheme.typography.bodyLarge)
+                        Text(team?.let { "$it broadcast" } ?: "National broadcast", style = MaterialTheme.typography.bodySmall, color = Palette.muted)
                     }
                 }
             }

@@ -11,6 +11,7 @@ import com.serena.matchday.data.Settings
 import com.serena.matchday.data.WeekRange
 import com.serena.matchday.logic.Spoilers
 import com.serena.matchday.model.Game
+import com.serena.matchday.model.GameState
 import com.serena.matchday.model.League
 import com.serena.matchday.model.Team
 import kotlinx.coroutines.flow.MutableStateFlow
@@ -28,11 +29,17 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     val teams = repo.teams
     val cards = repo.upcomingCards
     val diagnostics = repo.diagnostics
+    val seasons = repo.seasons
+    val seasonsLoading = MutableStateFlow(false)
+    val seasonsFailed = MutableStateFlow<List<String>>(emptyList())
 
     /** Games revealed with a tap while hide-scores is on. Until the app closes. */
     val revealed = MutableStateFlow<Set<String>>(emptySet())
-    /** Sport filter chips. Pinned games always show. */
-    val leagues = MutableStateFlow(setOf(League.NFL))
+    /** Sport filter chips. Pinned games always show. Starts on the sports of your local and pinned teams. */
+    val leagues = MutableStateFlow(
+        (settings.value.localTeams + settings.value.pins.map { it.key }).mapNotNull { League.of(it.substringBefore(":")) }
+            .toSet().ifEmpty { setOf(League.NFL) }
+    )
     val refreshing = MutableStateFlow(false)
     /** A game to open, from a notification tap. */
     val openGame = MutableStateFlow<String?>(null)
@@ -64,6 +71,24 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (now - lastOpenRefresh > 10 * 60_000L) {
             lastOpenRefresh = now
             refresh(force = false)
+        }
+    }
+
+    /** The game to show in an otherwise empty second pane: the next pinned game, or what's live or next. */
+    fun firstGameId(now: Long = System.currentTimeMillis()): String? {
+        repo.pinnedUpcoming(settings.value, now).firstOrNull()?.let { return it.first.id }
+        val week = repo.weeks.value.getOrNull(repo.currentWeekIndex(now)) ?: return null
+        val list = repo.games.value[week.key].orEmpty().filter { it.league in leagues.value }
+        return (list.filter { it.state == GameState.LIVE } + list.filter { it.state == GameState.SCHEDULED && it.start > now }.sortedBy { it.start })
+            .firstOrNull()?.id
+    }
+
+    /** Pinned teams' seasons for "What am I missing". */
+    fun loadSeasons(force: Boolean) {
+        if (seasonsLoading.value) return
+        viewModelScope.launch {
+            seasonsLoading.value = true
+            try { seasonsFailed.value = repo.refreshSeasons(force) } finally { seasonsLoading.value = false }
         }
     }
 

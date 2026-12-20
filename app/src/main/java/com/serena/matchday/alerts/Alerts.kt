@@ -119,6 +119,7 @@ object Alerts {
                 b.addAction(0, "Watch on ${service.name}", pi)
             }
         }
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         runCatching { NotificationManagerCompat.from(ctx).notify(requestCode(g.id), b.build()) }
     }
 
@@ -136,6 +137,7 @@ object Alerts {
             .setStyle(NotificationCompat.BigTextStyle().bigText(text))
             .setContentIntent(openGame(ctx, c.game))
             .setAutoCancel(true)
+        if (Build.VERSION.SDK_INT >= 33 && ContextCompat.checkSelfPermission(ctx, Manifest.permission.POST_NOTIFICATIONS) != PackageManager.PERMISSION_GRANTED) return
         runCatching { NotificationManagerCompat.from(ctx).notify(requestCode(c.game.id) + 7, b.build()) }
     }
 

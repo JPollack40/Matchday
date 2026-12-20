@@ -1,7 +1,7 @@
 {
  "$comment": "Matchday services table: which service carries which network. The app downloads this file from GitHub at launch, so edits here reach every phone without a release. Check each row against a current source and update 'checked'. Never add sportsbook apps or betting content. See docs/SERVICES.md.",
  "schema": 1,
- "version": 1,
+ "version": 2,
  "updated": "2026-12-20",
  "services": [
   {
@@ -340,6 +340,46 @@
    "note": "Out-of-market Sunday afternoon NFL games, in the YouTube or YouTube TV app",
    "checked": "2026-12-20",
    "source": "https://support.google.com/youtubetv/answer/15138104?hl=en"
+  },
+  {
+   "id": "masn",
+   "name": "MASN app (MASN+)",
+   "kind": "app",
+   "package": "com.masn",
+   "web": "https://www.masnsports.com/",
+   "checked": "2026-12-20",
+   "source": "https://play.google.com/store/apps/details?id=com.masn",
+   "notes": "Orioles in-market. Play title \"MASN\" (developer TCRMASN). MASN+ is a direct subscription or TV-provider sign-in; in 2026 MASN+ was also sold \"on MLB\" in the MLB app (mlb.com/news/how-to-watch-every-mlb-team-in-2026)."
+  },
+  {
+   "id": "marquee",
+   "name": "Marquee Sports Network app",
+   "kind": "app",
+   "package": "com.sbgtv.marqueesports",
+   "web": "https://www.marqueesportsnetwork.com/",
+   "checked": "2026-12-20",
+   "source": "https://play.google.com/store/apps/details?id=com.sbgtv.marqueesports",
+   "notes": "Cubs in-market. Play title \"Marquee Sports Network\" (package first found in a search result, then confirmed on Play). Direct subscription (watchmarquee.com) or TV-provider sign-in, Cubs home territory only. Also sold as a Prime Video channel."
+  },
+  {
+   "id": "schn_plus",
+   "name": "SCHN+ (Space City Home Network)",
+   "kind": "app",
+   "package": "com.spacecity.schn",
+   "web": "https://schnplus.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2025/12/04/space-city-home-network-launches-schn-dtc-app-for-astros-and-rockets",
+   "notes": "Astros (and Rockets) in-market. Play title \"SCHN+\", description \"Space City Home Network subscribers can now stream their favorite local teams\" (https://play.google.com/store/apps/details?id=com.spacecity.schn). Direct subscription or free TV-provider sign-in; sold in TX, LA, AR, OK and some NM counties."
+  },
+  {
+   "id": "bzzr",
+   "name": "BZZR",
+   "kind": "app",
+   "package": "com.bzzr.app",
+   "web": "https://bzzr.com/texasrangers",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/07/16/texas-rangers-switch-direct-to-consumer-streaming-partner-to-bzzr/",
+   "notes": "Rangers Sports Network direct-to-consumer streaming since July 15, 2026, replacing Victory+ (Victory+ subscriptions moved over). Play: \"BZZR\" com.bzzr.app (phone) and \"BZZR TV\" com.bzzr.tv (TV). The phone listing describes a sports social app; that it plays the Rangers games is from the news coverage, not the Play text. In-market rules not stated in the source."
   }
  ],
  "networks": [
@@ -382,7 +422,8 @@
    "id": "fox",
    "name": "FOX",
    "aliases": [
-    "Fox"
+    "Fox",
+    "FOX / FOX ONE"
    ],
    "kind": "broadcast",
    "carriers": [
@@ -414,13 +455,16 @@
     }
    ],
    "checked": "2026-12-20",
-   "source": "https://www.fox.com/"
+   "source": "https://www.fox.com/",
+   "notes": "MLB: MLB on FOX: all 2026 games \"simulstream via FOX One and the FOX Sports app\". The existing carriers apply. Deal runs through 2028.",
+   "mlbSource": "https://cordcuttersnews.com/fox-one-loads-up-2026-season-with-85-mlb-games-world-baseball-classic-more/"
   },
   {
    "id": "nbc",
    "name": "NBC",
    "aliases": [
-    "NBC"
+    "NBC",
+    "NBC/Peacock"
    ],
    "kind": "broadcast",
    "carriers": [
@@ -453,13 +497,15 @@
    ],
    "checked": "2026-12-20",
    "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
-   "notes": "SVG: 'Peacock streams all NBC NFL games'. Premium Plus is needed for the 24/7 local channel (peacocktv.com/channels/nbc-local)."
+   "notes": "SVG: 'Peacock streams all NBC NFL games'. Premium Plus is needed for the 24/7 local channel (peacocktv.com/channels/nbc-local). MLB: Sunday Night Baseball on NBC and Peacock. Existing carriers apply.",
+   "mlbSource": "https://www.nbcsports.com/mlb/news/mlb-returns-to-nbc-and-peacock-in-2026-full-schedule-announced"
   },
   {
    "id": "abc",
    "name": "ABC",
    "aliases": [
-    "ABC"
+    "ABC",
+    "ABC/ESPN App"
    ],
    "kind": "broadcast",
    "carriers": [
@@ -492,13 +538,15 @@
    ],
    "checked": "2026-12-20",
    "source": "https://plus.espn.com/nhl",
-   "notes": "ESPN Unlimited streams ESPN/ABC games, with local blackout rules. ABC Hockey Saturday starts 2027-01-16, so 'ABC' did not appear in the Oct-Dec NHL feed sample."
+   "notes": "ESPN Unlimited streams ESPN/ABC games, with local blackout rules. ABC Hockey Saturday starts 2027-01-16, so 'ABC' did not appear in the Oct-Dec NHL feed sample. MLB: ESPN-produced MLB games on ABC also stream in the ESPN app (ESPN Unlimited). Existing carriers apply.",
+   "mlbSource": "https://www.sportsmediawatch.com/tv-schedules/mlb-tv-schedule/"
   },
   {
    "id": "espn",
    "name": "ESPN",
    "aliases": [
-    "ESPN"
+    "ESPN",
+    "ESPN/ESPN App"
    ],
    "kind": "cable",
    "carriers": [
@@ -527,7 +575,9 @@
     }
    ],
    "checked": "2026-12-20",
-   "source": "https://plus.espn.com/nhl"
+   "source": "https://plus.espn.com/nhl",
+   "notes": "MLB: ESPN-produced national MLB games stream in the ESPN app with ESPN Unlimited (SMW). Existing carriers apply. ESPN deal 2026-2028.",
+   "mlbSource": "https://www.sportsmediawatch.com/tv-schedules/mlb-tv-schedule/"
   },
   {
    "id": "espn2",
@@ -745,7 +795,8 @@
    "id": "prime_video",
    "name": "Prime Video",
    "aliases": [
-    "Prime Video"
+    "Prime Video",
+    "Amazon Prime Video"
    ],
    "kind": "streaming",
    "carriers": [
@@ -756,7 +807,16 @@
    ],
    "checked": "2026-12-20",
    "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
-   "notes": "NFL use. Prime games also air OTA in both home markets. For the NHL regional use of the same string, see the rsn entry below. NHL feed also sends Prime Video as a regional (H/A) network for DAL, SEA, ANA: Feed sample: DAL 28, SEA 30, ANA 36 games. Stars: Prime membership at no extra charge (fox4news.com). Kraken: team release says Prime members, no extra subscription."
+   "notes": "NFL use. Prime games also air OTA in both home markets. For the NHL regional use of the same string, see the rsn entry below. NHL feed also sends Prime Video as a regional (H/A) network for DAL, SEA, ANA: Feed sample: DAL 28, SEA 30, ANA 36 games. Stars: Prime membership at no extra charge (fox4news.com). Kraken: team release says Prime members, no extra subscription. MLB: Yankees: 21 games only on Prime Video in 2026, produced by YES, for Prime members in the Yankees home territory; no add-on. The feed labelled only 4 games this way. No 2027 Prime schedule found.",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "NYY"
+     ]
+    }
+   ],
+   "mlbSource": "https://awfulannouncing.com/amazon/prime-video-exclusively-air-21-yankees-games-2026.html"
   },
   {
    "id": "netflix",
@@ -773,7 +833,8 @@
    ],
    "checked": "2026-12-20",
    "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
-   "notes": "'Any plan' is an assumption: no tier restriction was seen. These games also air OTA in home markets."
+   "notes": "'Any plan' is an assumption: no tier restriction was seen. These games also air OTA in home markets. MLB: \"Netflix\" already matches. MLB on Netflix 2026-2028: Opening Night, Home Run Derby, Field of Dreams game.",
+   "mlbSource": "https://www.cbssports.com/mlb/news/mlb-national-tv-broadcast-nbc-espn-netflix-home-run-derby-sunday-night-baseball-opening-night-field-of-dreams/"
   },
   {
    "id": "peacock",
@@ -884,28 +945,46 @@
    "id": "sn_pit",
    "name": "SportsNet Pittsburgh",
    "aliases": [
-    "SN-PIT"
+    "SN-PIT",
+    "SportsNet Pittsburgh",
+    "SportsNet-PIT+"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "PIT"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "PIT"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "PIT"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "snp_360",
-     "plan": "SNP 360 subscription (in-market)"
+     "plan": "SNP 360 subscription (in-market)",
+     "league": "nhl"
     },
     {
      "service": "fubo",
-     "plan": "Regional (ZIP-dependent)"
+     "plan": "Regional (ZIP-dependent)",
+     "league": "nhl"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists Ultimate)",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
-   "notes": "SportsNet Pittsburgh is in the Fubo lineup data. Other bundles are unverified."
+   "notes": "SportsNet Pittsburgh is in the Fubo lineup data. Other bundles are unverified. MLB: Pirates: SNP 360 in-market or TV-provider sign-in. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. The Pirates' own schedule uses \"SNP\" / \"SNP+\", which you may want as aliases too. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable).",
+   "mlbSource": "https://thestreamable.com/channels/sportsnet-pittsburgh"
   },
   {
    "id": "msg",
@@ -985,27 +1064,45 @@
    "id": "nesn",
    "name": "NESN",
    "aliases": [
-    "NESN"
+    "NESN",
+    "NESN+"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "BOS"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "BOS"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "BOS"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "nesn_360",
-     "plan": "NESN 360 (in-market)"
+     "plan": "NESN 360 (in-market)",
+     "league": "nhl"
     },
     {
      "service": "fubo",
-     "plan": "Regional (ZIP-dependent)"
+     "plan": "Regional (ZIP-dependent)",
+     "league": "nhl"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists DIRECTV STREAM Ultimate)",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
-   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide"
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "MLB: NESN 360: live games only in New England (not Fairfield County, CT). Fubo: fubo.tv/stream/boston-red-sox. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable).",
+   "mlbSource": "https://www.mlb.com/redsox/schedule/watch"
   },
   {
    "id": "mnmt",
@@ -1305,28 +1402,46 @@
    "name": "CHSN",
    "aliases": [
     "CHSN",
-    "CHSN+"
+    "CHSN+",
+    "Chicago Sports Network",
+    "Chicago Sports Network Plus"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "CHI"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "CHI"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "CWS"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "chsn",
-     "plan": "CHSN app subscription (in-market)"
+     "plan": "CHSN app subscription (in-market)",
+     "league": "nhl"
     },
     {
      "service": "directv",
-     "plan": "MySports + MyHome Team add-on"
+     "plan": "MySports + MyHome Team add-on",
+     "league": "nhl"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, Chicago market only",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
-   "notes": "DirecTV MyHome Team carriage of Chicago Sports Network comes from directv.com/insider/best-live-tv-streaming-services. 'CHSN+' is not in the brief."
+   "notes": "DirecTV MyHome Team carriage of Chicago Sports Network comes from directv.com/insider/best-live-tv-streaming-services. 'CHSN+' is not in the brief. MLB: White Sox: CHSN app by ZIP. Fubo: fubo.tv/welcome/channel/44911/chicago-sports-network. DIRECTV ch 665 (thedesk.net, 2024). \"Chicago Sports Network Plus\" is CHSN+. \"Chicago Sports Network App\" has its own row (chsn_app). Not on YouTube TV, Hulu + Live TV or Sling (The Streamable).",
+   "mlbSource": "https://www.mlb.com/whitesox/schedule/chsn"
   },
   {
    "id": "kong",
@@ -1457,25 +1572,47 @@
     "ABTV"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "LAK"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "LAK"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "LAA"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "dazn",
-     "plan": "Kings in-market package"
+     "plan": "Kings in-market package",
+     "league": "nhl"
     },
     {
      "service": "directv",
-     "plan": "Channel 692 (regional)"
+     "plan": "Channel 692 (regional)",
+     "league": "nhl"
+    },
+    {
+     "service": "mlb_app",
+     "plan": "Angels.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+     "league": "mlb"
+    },
+    {
+     "service": "fubo",
+     "plan": "Angels regional market only",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
-   "notes": "Angels Broadcast Television. The DirecTV channel comes from a search summary of sportsvideo.org."
+   "notes": "Angels Broadcast Television. The DirecTV channel comes from a search summary of sportsvideo.org. MLB: Angels Broadcast Television replaced the Angels regional network (former) in March 2026. DIRECTV: ch 692, CHOICE or higher, or MySports + MyHome Team (matches the existing carrier). Fubo: fubo.tv/stream/los-angeles-angels. Not on YouTube TV, Hulu or Sling (The Streamable). The existing DAZN carrier is the Kings package only: the app should not show it for Angels games.",
+   "mlbSource": "https://www.directv.com/insider/los-angeles-angels-schedule/"
   },
   {
    "id": "foxlaplus",
@@ -1485,57 +1622,112 @@
     "KTTV"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "ANA"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "ANA"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "LAA"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "antenna",
-     "plan": "KTTV FOX 11 / KCOP (about 65 games simulcast)"
+     "plan": "KTTV FOX 11 / KCOP (about 65 games simulcast)",
+     "league": "nhl"
     },
     {
      "service": "prime_video",
-     "plan": "Included with Prime (in-market)"
+     "plan": "Included with Prime (in-market)",
+     "league": "nhl"
     },
     {
      "service": "fubo",
      "plan": "Regional",
-     "verified": false
+     "verified": false,
+     "league": "nhl"
+    },
+    {
+     "service": "antenna",
+     "league": "mlb",
+     "plan": "KTTV FOX 11 (Angels simulcasts)"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
-   "notes": "Whether FOXLA+ itself is OTA is unclear. The Fubo carrier is from SMW ('Charter, Fubo')."
+   "notes": "Whether FOXLA+ itself is OTA is unclear. The Fubo carrier is from SMW ('Charter, Fubo'). MLB: \"KTTV\" is already an alias here (NHL Ducks). The MLB guide lists KTTV and KCOP 13 as Angels OTA stations. Its Prime Video and Fubo carriers are Ducks-only. Consider moving \"KTTV\" to its own antenna-only row so Angels games show the right name.",
+   "mlbSource": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
   },
   {
    "id": "nbcsca",
    "name": "NBCSCA",
    "aliases": [
-    "NBCSCA"
+    "NBCSCA",
+    "NBCSCA+"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "SJS"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "SJS"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "ATH"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "peacock",
-     "plan": "NBC Sports California add-on (needs Select, Premium or Premium Plus; home ZIP)"
+     "plan": "NBC Sports California add-on (needs Select, Premium or Premium Plus; home ZIP)",
+     "league": "nhl"
     },
     {
      "service": "nbc_sports",
-     "plan": "TV-provider sign-in"
+     "plan": "TV-provider sign-in",
+     "league": "nhl"
+    },
+    {
+     "service": "mlb_app",
+     "plan": "Athletics.TV (sold with NBC Sports California; packages vary by market) in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+     "league": "mlb"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Home territory (The Streamable lists Sports + News)",
+     "league": "mlb"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Home territory",
+     "league": "mlb"
+    },
+    {
+     "service": "fubo",
+     "plan": "Base plan, home territory (back since the June 2026 NBCU deal)",
+     "league": "mlb"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists Ultimate)",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.peacocktv.com/sports/nbcsports-california",
-   "notes": "Bundle carriage is unverified."
+   "notes": "Bundle carriage is unverified. MLB: Peacock add-on covers the Athletics (peacocktv.com/sports/nbcsports-california). MLB guide also lists the NBC Sports app in-market and KCSO (Sacramento) OTA. Fubo: https://www.sportsvideo.org/2026/06/11/fubo-announces-distribution-agreement-with-nbcuniversal/. Not on Sling. The existing \"Bundle carriage is unverified\" note can go.",
+   "mlbSource": "https://thestreamable.com/channels/nbc-sports-california"
   },
   {
    "id": "nbcsp",
@@ -1545,25 +1737,57 @@
     "NBCSP+"
    ],
    "kind": "rsn",
-   "rsn": {
-    "league": "nhl",
-    "teams": [
-     "PHI"
-    ]
-   },
+   "rsn": [
+    {
+     "league": "nhl",
+     "teams": [
+      "PHI"
+     ]
+    },
+    {
+     "league": "mlb",
+     "teams": [
+      "PHI"
+     ]
+    }
+   ],
    "carriers": [
     {
      "service": "peacock",
-     "plan": "NBC Sports Philadelphia add-on (needs Select, Premium or Premium Plus; home ZIP)"
+     "plan": "NBC Sports Philadelphia add-on (needs Select, Premium or Premium Plus; home ZIP)",
+     "league": "nhl"
     },
     {
      "service": "nbc_sports",
-     "plan": "TV-provider sign-in"
+     "plan": "TV-provider sign-in",
+     "league": "nhl"
+    },
+    {
+     "service": "mlb_app",
+     "plan": "Phillies.TV (sold with NBC Sports Philadelphia) in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/phillies-tv-stream-2026",
+     "league": "mlb"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Philadelphia market (The Streamable lists Sports + News)",
+     "league": "mlb"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Philadelphia market",
+     "league": "mlb"
+    },
+    {
+     "service": "fubo",
+     "plan": "Base plan, home territory (back since the June 2026 NBCU deal)",
+     "league": "mlb"
     }
    ],
    "checked": "2026-12-20",
    "source": "https://www.peacocktv.com/sports/nbcsports-philadelphia",
-   "notes": "'NBCSP+' is not in the brief. Bundle carriage is unverified."
+   "notes": "'NBCSP+' is not in the brief. Bundle carriage is unverified. MLB: \"NBCSP\" and \"NBCSP+\" already match. Not on Sling or DIRECTV STREAM (Inquirer, The Streamable). Fubo: https://www.sportsvideo.org/2026/06/11/fubo-announces-distribution-agreement-with-nbcuniversal/. The existing \"Bundle carriage is unverified\" note can go.",
+   "mlbSource": "https://www.inquirer.com/phillies/phillies-spring-training-tv-schedule-game-today-channel-time-streaming-20260220.html"
   },
   {
    "id": "alt",
@@ -1681,6 +1905,1479 @@
    "verified": false,
    "source": "https://api-web.nhle.com/v1/schedule/2026-12-14",
    "notes": "Seen in the feed for 4 STL games. No source found explaining it. Do not map it until it is confirmed."
+  },
+  {
+   "id": "fs1",
+   "name": "FS1",
+   "aliases": [
+    "FS1 / FOX ONE",
+    "FS1"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "fox_one",
+     "plan": "FOX One"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan (also listed in Sports + News)"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo",
+     "plan": "Listed as FOX Sports 1 (tier not shown)"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://cordcuttersnews.com/fox-one-loads-up-2026-season-with-85-mlb-games-world-baseball-classic-more/",
+   "notes": "Cord Cutters News: all 2026 FOX/FS1 MLB games \"simulstream via FOX One and the FOX Sports app\". Lineups: tv.youtube.com/welcome, hulu.com/guides/hulu-live-tv-channels, fubo.tv/welcome/channels, directv.com/insider/stream-sports-with-mysports. Sling Blue from the existing sling row (thestreamable.com/sling-orange-vs-sling-blue). FOX/FS1 deal runs through 2028."
+  },
+  {
+   "id": "mlb_network",
+   "name": "MLB Network",
+   "aliases": [
+    "MLB Network"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Included with an MLB.TV subscription"
+    },
+    {
+     "service": "espn",
+     "plan": "Included with MLB.TV bought through ESPN"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Orange + Sports Extra add-on"
+    },
+    {
+     "service": "fubo",
+     "plan": "Sports add-on (tier wording unclear)",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/press-release/press-release-mlb-makes-in-market-streaming-subscriptions-for-20-clubs-available-to-fans-starting-today",
+   "notes": "MLB press release: \"An MLB.TV subscription includes access to MLB Network\". Hulu: hulu.com/guides/hulu-live-tv-channels. DIRECTV: directv.com/insider/stream-sports-with-mysports. Sling and Fubo: thestreamable.com/channels/mlb-network, which also says YouTube TV does NOT carry MLB Network. Whether MLB Network games are blacked out on MLB.TV in the teams' markets was not checked."
+  },
+  {
+   "id": "tbs",
+   "name": "TBS",
+   "aliases": [
+    "TBS/HBO MAX",
+    "TBS"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "hbo_max",
+     "plan": "HBO Max Standard or Premium (not Basic with Ads)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Orange or Sling Blue"
+    },
+    {
+     "service": "directv",
+     "plan": "Entertainment package and up, or MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/tbs",
+   "notes": "MLB Tuesday on TBS, streamed on HBO Max. Not on Fubo (The Streamable). HBO Max plan rule from the existing hbo_max row (help.hbomax.com/us/Answer/detail/000002560). YouTube TV: tv.youtube.com/welcome. DIRECTV MySports: directv.com/insider/stream-sports-with-mysports."
+  },
+  {
+   "id": "nbcsn",
+   "name": "Peacock (simulcast on NBCSN)",
+   "aliases": [
+    "Peacock/NBCSN"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "peacock",
+     "plan": "Peacock (tier for MLB not stated; Premium is the usual sports tier)",
+     "verified": false
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "NBCSN in the base plan"
+    },
+    {
+     "service": "fubo",
+     "plan": "NBCSN, restored in the June 2026 NBCUniversal deal",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nbcsports.com/mlb/news/mlb-returns-to-nbc-and-peacock-in-2026-full-schedule-announced",
+   "notes": "NBC Sports: \"Most Peacock Exclusive Games Will Be Simulcast on NBCSN\" (Sunday Night Baseball when NBC is busy, and MLB Sunday Leadoff). NBCSN on YouTube TV: tv.youtube.com/welcome. Fubo NBCSN: from a search summary of the June 2026 Fubo-NBCU deal. Other bundles not checked. NBC deal runs 2026-2028."
+  },
+  {
+   "id": "apple_tv",
+   "name": "Apple TV",
+   "aliases": [
+    "Apple TV"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "apple_tv",
+     "plan": "Apple TV subscription (no local restrictions)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://apple.com/newsroom/2026/03/friday-night-baseball-returns-to-apple-tv-on-march-27-for-its-fifth-season/",
+   "notes": "Friday Night Baseball doubleheaders. Apple: \"Subscription required\", \"no local broadcast restrictions\". Apple's MLB deal runs through 2028 (search summaries of MacRumors/9to5Mac, Nov 2025), so 2027 should be the same."
+  },
+  {
+   "id": "chsn_app",
+   "name": "CHSN app (stream only)",
+   "aliases": [
+    "Chicago Sports Network App"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CWS"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "chsn",
+     "plan": "CHSN app subscription (White Sox or all of CHSN; availability by ZIP)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/whitesox/schedule/chsn",
+   "notes": "1 game in the 2026 feed. Probably a game streamed only in the CHSN app, so no TV bundles are mapped. Inferred from the name, not documented."
+  },
+  {
+   "id": "masn",
+   "name": "MASN",
+   "aliases": [
+    "MASN"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "BAL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "MASN+ on MLB (in-market; packages vary by market)"
+    },
+    {
+     "service": "masn",
+     "plan": "MASN+ subscription or TV-provider sign-in (in-market)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Home territory only (MD, DC, DE, VA, parts of PA, NC, WV)"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists DIRECTV STREAM Ultimate)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Orioles only for MLB from 2026 (the Nationals left MASN). Fubo: fubo.tv/stream/baltimore-orioles. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: nothing found."
+  },
+  {
+   "id": "yes",
+   "name": "YES Network",
+   "aliases": [
+    "YES"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "NYY"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "dazn",
+     "plan": "YES on DAZN (in-market), the exclusive streaming home from the 2027 season; pay-TV subscribers sign in free"
+    },
+    {
+     "service": "fubo",
+     "plan": "Home territory only (NY State, CT, north and central NJ, northeast PA)"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists DIRECTV Ultimate)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.yesnetwork.com/dazn-to-be-the-exclusive-direct-to-consumer-streaming-home-of-the-yes-network-and-msg-networks/",
+   "notes": "2026 streaming was the Gotham Sports app, which is closing (announced July 29, 2026). The Yankees move to DAZN after the 2026 season; exact date not announced. Fubo: fubo.tv/stream/new-york-yankees. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable)."
+  },
+  {
+   "id": "sny",
+   "name": "SNY",
+   "aliases": [
+    "SNY"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "NYM"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "SNY on MLB (in-market subscription, or TV-provider sign-in)"
+    },
+    {
+     "service": "fubo",
+     "plan": "New York regional market only"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Fubo: fubo.tv/stream/new-york-mets. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. YouTube TV, Hulu and Sling not confirmed either way (The Streamable SNY page was down). The old SNY Android app is no longer on Play. 2027: nothing found."
+  },
+  {
+   "id": "nationals_tv",
+   "name": "Nationals.TV",
+   "aliases": [
+    "Nationals.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "WSH"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Nationals.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 641)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Washington DC regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Fubo: fubo.tv/stream/washington-nationals. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "rays_tv",
+   "name": "Rays.TV",
+   "aliases": [
+    "Rays.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "TB"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Rays.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 652)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Tampa Bay regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Fubo: fubo.tv/stream/tampa-bay-rays. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "marlins_tv",
+   "name": "Marlins.TV",
+   "aliases": [
+    "Marlins.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Marlins.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 655)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Miami regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/marlins-games-mlb-distribution-2026-season",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/mlb-on-the-move/. Fubo: fubo.tv/stream/miami-marlins. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "sportsnet_tor",
+   "name": "Sportsnet (Canada)",
+   "aliases": [
+    "Sportsnet",
+    "SN1"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "TOR"
+     ]
+    }
+   ],
+   "carriers": [],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Rogers Sportsnet / Sportsnet ONE, Canadian networks. No US bundle or US app carrying them was found (Fubo, DIRECTV and SMW pages checked), and Sportsnet+ (Play: com.rogers.sportsnet.sportsnet) is Canada-only. In the US, Blue Jays games not on a national network are on MLB.TV (see outOfMarket). That the US has no Blue Jays blackout zone is an inference, not stated by a source."
+  },
+  {
+   "id": "marquee",
+   "name": "Marquee Sports Network",
+   "aliases": [
+    "Marquee Sports Network"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CHC"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "marquee",
+     "plan": "Direct subscription or TV-provider sign-in (Cubs home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "Cubs home territory (The Streamable shows Ultimate and Choice; tier unclear)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, Chicago market (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/marquee-sports-network",
+   "notes": "Marquee is also sold as a Prime Video channel (marqueesportsnetwork.com/providers). The Streamable says YouTube TV, Hulu + Live TV and Sling do not carry it, but that page contradicts itself. MARQ+ overflow channel exists; no feed string seen. 2027: nothing found."
+  },
+  {
+   "id": "reds_tv",
+   "name": "Reds.TV",
+   "aliases": [
+    "Reds.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CIN"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Reds.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/reds-tv-providers-and-channel-locations"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 661)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Reds home territory"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/reds-tv-providers-and-channel-locations",
+   "notes": "MLB-produced. Providers per MLB: altafiber, DIRECTV, Fubo, Spectrum, Xfinity. DIRECTV: https://www.directv.com/insider/news/mlb-on-the-move/. YouTube TV, Hulu and Sling: none found. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "guardians_tv",
+   "name": "Guardians TV",
+   "aliases": [
+    "Guardians.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CLE"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "CLEGuardians.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/cleguardians-tv-2026-season"
+    },
+    {
+     "service": "directv",
+     "plan": "Ch 662 (package not stated)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Cleveland regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/cleguardians-tv-2026-season",
+   "notes": "MLB-produced. The channel is Guardians TV and the stream is CLEGuardians.TV; the feed says \"Guardians.TV\". DIRECTV: directv.com/insider/cleveland-guardians-schedule. Fubo: fubo.tv/stream/cleveland-guardians. The Guardians are one of six clubs whose in-market rights ESPN bought (cbssports.com). YouTube TV, Hulu and Sling unconfirmed. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "detroit_sportsnet",
+   "name": "Detroit SportsNet",
+   "aliases": [
+    "Detroit SportsNet"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "DET"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Detroit SportsNet subscription in the MLB app, or TV-provider sign-in (home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on, Tigers home territory (ch 663)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, Michigan markets (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/tigers/schedule/watch",
+   "notes": "Same network as the existing NHL row \"dsn\" (alias DSN). Kept as its own row because the MLB feed string is the full name; you could instead merge it into \"dsn\" and mark that row's DIRECTV and Fubo carriers verified. The Streamable says YouTube TV, Hulu + Live TV and Sling do not carry DSN. 2027: nothing team-specific."
+  },
+  {
+   "id": "royals_tv",
+   "name": "Royals.TV",
+   "aliases": [
+    "Royals.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "KC"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Royals.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 671)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, Kansas City market (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/news/mlb-on-the-move/. Fubo: thestreamable.com/channels/royals-tv. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "brewers_tv",
+   "name": "Brewers.TV",
+   "aliases": [
+    "Brewers.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Brewers.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 670)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, Milwaukee market (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/news/mlb-on-the-move/. Fubo: thestreamable.com/channels/brewers-tv. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "twins_tv",
+   "name": "Twins.TV",
+   "aliases": [
+    "Twins.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIN"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Twins.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "Ch 668 (package not stated)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Minnesota regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: directv.com/binge/minnesota-twins-schedule. Fubo: fubo.tv/stream/minnesota-twins. The Twins are one of six clubs whose in-market rights ESPN bought. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "cardinals_tv",
+   "name": "Cardinals.TV",
+   "aliases": [
+    "Cardinals.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "STL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Cardinals.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports, home territory only (ch 672)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite, St. Louis market (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "MLB-produced. DIRECTV: https://www.directv.com/insider/news/mlb-on-the-move/. Fubo: thestreamable.com/channels/cardinals-tv. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "bravesvision",
+   "name": "BravesVision",
+   "aliases": [
+    "BravesVision"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "ATL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Braves.TV in-market subscription (Braves home territory)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Braves territory (multiyear deal from Opening Day 2026)"
+    },
+    {
+     "service": "directv",
+     "plan": "CHOICE Signature and up, or MySports + MyHome Team (ch 645; six-state territory, by ZIP)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/bravesvision-rsn/",
+   "notes": "Team-owned network; the stream is Braves.TV. MLB guide lists \"Braves.TV, Fubo (in market)\". Braves FAQ: mlb.com/braves/schedule/watch/faq. Not on YouTube TV (DIRECTV page); Hulu and Sling do not carry it (The Streamable). 2027: Braves.TV page says details wait on the labor talks."
+  },
+  {
+   "id": "snla",
+   "name": "SportsNet LA",
+   "aliases": [
+    "SportsNet LA"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "LAD"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "SNLA+ in-market subscription (Dodgers home territory; packages vary by market)"
+    },
+    {
+     "service": "directv",
+     "plan": "Ch 690, Dodgers home territory (The Streamable lists Ultimate)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/spectrum-sportsnet-la",
+   "notes": "Spectrum SportsNet LA. SNLA+ is reached through the MLB app and MLB.com (The Streamable; MLB lists the Dodgers as an RSN-partner club). Spectrum TV customers with SportsNet LA get SNLA+ free. DIRECTV: directv.com/insider/los-angeles-dodgers-schedule. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). KTLA 5 simulcasts some games (not in the feed). 2027: nothing found."
+  },
+  {
+   "id": "padres_tv",
+   "name": "Padres.TV",
+   "aliases": [
+    "Padres.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SD"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Padres.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports (ch 694; home territory: southern CA, southern NV, southern AZ, parts of NM, Hawaii)"
+    },
+    {
+     "service": "fubo",
+     "plan": "San Diego regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/san-diego-padres-schedule/",
+   "notes": "MLB-produced. Fubo: fubo.tv/stream/san-diego-padres (The Streamable agrees, Elite). Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). One of six clubs whose in-market rights ESPN bought. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "nbcsba",
+   "name": "NBC Sports Bay Area",
+   "aliases": [
+    "NBCS BA",
+    "NBCS BA+"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SF"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Giants.TV (sold with NBC Sports Bay Area; packages vary by market) in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "peacock",
+     "plan": "NBC Sports Bay Area add-on (needs Select, Premium or Premium Plus; home ZIP)"
+    },
+    {
+     "service": "nbc_sports",
+     "plan": "TV-provider sign-in (in-market)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Home territory (The Streamable lists the Sports + News plan)"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Home territory"
+    },
+    {
+     "service": "fubo",
+     "plan": "Base plan, home territory (back since the June 2026 NBCU deal)"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists Ultimate; one banner says Choice)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/nbc-sports-bay-area",
+   "notes": "Peacock add-on: peacocktv.com/sports/nbcsports-california (says Bay Area is a separate add-on covering the Giants). Fubo: https://www.sportsvideo.org/2026/06/11/fubo-announces-distribution-agreement-with-nbcuniversal/. Not on Sling. Territory: northern CA, NV, HI, OR to Eugene. NBCS BA+ is the overflow channel. 2027: nothing found."
+  },
+  {
+   "id": "mariners_tv",
+   "name": "Mariners.TV",
+   "aliases": [
+    "Mariners.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SEA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Mariners.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "Ch 687 (package not stated)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Seattle regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/seattle-mariners-schedule/",
+   "notes": "MLB-produced. Fubo: fubo.tv/stream/seattle-mariners. YouTube TV, Hulu and Sling not checked (The Streamable rate-limited). One of six clubs whose in-market rights ESPN bought. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "rangers_sn",
+   "name": "Rangers Sports Network",
+   "aliases": [
+    "Rangers Sports Network"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "TEX"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "bzzr",
+     "plan": "Rangers subscription on BZZR (replaced Victory+ in July 2026)"
+    },
+    {
+     "service": "directv",
+     "plan": "Home territory (The Streamable lists Ultimate)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/rangers-sports-network",
+   "notes": "Team-run network. BZZR switch: sportsvideo.org/2026/07/16/texas-rangers-switch-direct-to-consumer-streaming-partner-to-bzzr. DIRECTV ch 677 from a search summary. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). 2027: nothing found; whether BZZR stays for 2027 is not stated."
+  },
+  {
+   "id": "schn",
+   "name": "Space City Home Network",
+   "aliases": [
+    "Space City Home Network",
+    "Space City Home Network 2"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "HOU"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "schn_plus",
+     "plan": "SCHN+ subscription or TV-provider sign-in (TX, LA, AR, OK, parts of NM)"
+    },
+    {
+     "service": "directv",
+     "plan": "Ch 674, home territory (The Streamable lists Ultimate)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Elite (The Streamable)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/channels/space-city-home-network",
+   "notes": "Team-owned (Astros/Rockets). SCHN+: sportsvideo.org/2025/12/04/space-city-home-network-launches-schn-dtc-app-for-astros-and-rockets. Not on YouTube TV, Hulu + Live TV or Sling (The Streamable). \"Space City Home Network 2\" is the overflow channel. 2027: nothing found."
+  },
+  {
+   "id": "rockies_tv",
+   "name": "Rockies.TV",
+   "aliases": [
+    "Rockies.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "COL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Rockies.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports (ch 683; by ZIP)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Colorado regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/colorado-rockies-schedule/",
+   "notes": "MLB-produced. Fubo: fubo.tv/stream/colorado-rockies (page is promotional and partly inconsistent). YouTube TV, Hulu and Sling not checked. One of six clubs whose in-market rights ESPN bought. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "dbacks_tv",
+   "name": "DBACKS.TV",
+   "aliases": [
+    "DBACKS.TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "AZ"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Dbacks.TV in-market subscription (home TV territory only)",
+     "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026"
+    },
+    {
+     "service": "directv",
+     "plan": "MyHome Team add-on for MySports (ch 686; by ZIP)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Arizona regional market only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/arizona-diamondbacks-schedule/",
+   "notes": "MLB-produced. Fubo: fubo.tv/stream/arizona-diamondbacks. YouTube TV, Hulu and Sling not checked. One of six clubs whose in-market rights ESPN bought. 2027: reported, not official, that in-market streaming for MLB-produced teams moves to ESPN (ESPN Unlimited) from 2027 (https://www.sportsmediawatch.com/2026/09/mlb-local-media-rsn-storm-padres-tv/; https://frontofficesports.com/article/espn-takes-over-mlb-tv-as-new-rights-deal-kicks-in/). Team pages say 2027 subscription details wait on the MLB-MLBPA labor talks, and the 2027 season may not start on time."
+  },
+  {
+   "id": "cw33_dfw",
+   "name": "CW33 (Dallas-Fort Worth)",
+   "aliases": [
+    "CW33"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "TEX"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "CW33"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "wbfs",
+   "name": "WBFS CW 33 (Miami)",
+   "aliases": [
+    "CW 33 WBFS"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WBFS CW 33"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "cbs_miami",
+   "name": "CBS Miami",
+   "aliases": [
+    "CBS Miam",
+    "CBS Miami"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "CBS Miami"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. The feed string is cut off (\"CBS Miam\"); \"CBS Miami\" added in case it gets fixed."
+  },
+  {
+   "id": "wpix",
+   "name": "PIX11 (WPIX)",
+   "aliases": [
+    "WPIX"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "NYM"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "PIX11"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 25 total OTA games."
+  },
+  {
+   "id": "kctv5",
+   "name": "KCTV5",
+   "aliases": [
+    "KCTV5"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "KC"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KCTV5 / KSMO"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games."
+  },
+  {
+   "id": "nbc10_phi",
+   "name": "NBC10 Philadelphia",
+   "aliases": [
+    "NBC 10"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "PHI"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "NBC10"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 8 total OTA games."
+  },
+  {
+   "id": "kmsp",
+   "name": "FOX 9 (KMSP)",
+   "aliases": [
+    "FOX9 KMSP"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "MIN"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "FOX 9 KMSP"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 11 total OTA games with Gray TV."
+  },
+  {
+   "id": "wciu",
+   "name": "WCIU-TV",
+   "aliases": [
+    "WCIU TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CWS"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WCIU"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games."
+  },
+  {
+   "id": "gray_media",
+   "name": "Gray Media local station",
+   "aliases": [
+    "Gray Media"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CIN",
+      "MIN",
+      "WSH"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "The Gray-owned station in the team's market"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. One string, three teams: CIN (with WXIX FOX19), MIN (with FOX 9 / Gray TV), WSH (with WTTG Fox 5). The guide does not name each Gray station."
+  },
+  {
+   "id": "gray_tv_atl",
+   "name": "Gray TV / Peachtree TV (Atlanta)",
+   "aliases": [
+    "Gray TV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "ATL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "Peachtree TV (Atlanta's CW) and Gray stations"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "kcop",
+   "name": "KCOP 13",
+   "aliases": [
+    "KCOP 13"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "LAA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KCOP 13"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "kfmb",
+   "name": "KFMB 8 (San Diego)",
+   "aliases": [
+    "KFMB 8.1 (CBS)"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SD"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KFMB 8.1 (CBS) / KFMB 8.2 (CW)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games."
+  },
+  {
+   "id": "king5",
+   "name": "KING 5",
+   "aliases": [
+    "KING 5"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SEA"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KING 5"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. The existing NHL row \"kong\" has the alias \"KING\" (Kraken, with a Prime Video carrier). \"KING 5\" is a different string, so it gets its own row."
+  },
+  {
+   "id": "kmov",
+   "name": "KMOV 4 (CBS)",
+   "aliases": [
+    "KMOV-4"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "STL"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KMOV (CBS) / Matrix Midwest"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games."
+  },
+  {
+   "id": "kntv",
+   "name": "NBC Bay Area (KNTV)",
+   "aliases": [
+    "KNTV"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "SF"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KNTV NBC Bay Area"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "wkyc",
+   "name": "WKYC 3",
+   "aliases": [
+    "WKYC 3"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CLE"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WKYC"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games."
+  },
+  {
+   "id": "wmor",
+   "name": "WMOR",
+   "aliases": [
+    "WMOR"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "TB"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WMOR"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. "
+  },
+  {
+   "id": "wxix",
+   "name": "FOX19 (WXIX)",
+   "aliases": [
+    "WXIX FOX19"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "CIN"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WXIX FOX19"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games with Gray Media."
+  },
+  {
+   "id": "wttg",
+   "name": "Fox 5 DC (WTTG)",
+   "aliases": [
+    "Fox 5 WTTG"
+   ],
+   "kind": "rsn",
+   "rsn": [
+    {
+     "league": "mlb",
+     "teams": [
+      "WSH"
+     ]
+    }
+   ],
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WTTG Fox 5"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/how-to-watch-every-mlb-team-in-2026",
+   "notes": "Free over the air in the team's home market. MLB guide: 10 total OTA games with Gray Media."
   }
  ],
  "outOfMarket": {
@@ -1694,13 +3391,18 @@
   "mlb": [
    {
     "service": "espn",
-    "plan": "MLB.TV (sold by ESPN in 2026)",
-    "source": "https://www.espn.com/mlb/story/_/id/47889399/mlbtv-espn-subscription-cost-game-coverage-facts"
+    "plan": "MLB.TV, sold by ESPN (in the ESPN app); ESPN Unlimited not required. Local blackouts and national exclusives apply",
+    "source": "https://www.mlb.com/news/how-to-watch-mlb-games"
    },
    {
     "service": "mlb_app",
-    "plan": "MLB.TV (watch in MLB app after linking accounts)",
-    "source": "https://www.espn.com/mlb/story/_/id/47889399/mlbtv-espn-subscription-cost-game-coverage-facts"
+    "plan": "MLB.TV, watched in the MLB app with no extra subscription",
+    "source": "https://www.mlb.com/news/how-to-watch-mlb-games"
+   },
+   {
+    "service": "directv",
+    "plan": "MLB Extra Innings (pay-TV package; check the provider)",
+    "source": "https://www.directv.com/insider/los-angeles-angels-schedule/"
    }
   ],
   "nfl": [

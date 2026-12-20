@@ -95,13 +95,13 @@ fun TeamPicker(vm: MainViewModel) {
     Column {
         Text(
             "Your local teams decide what's in your market: a local NFL team's games count as carried on your local stations, " +
-                "and a local NHL team's games are on its regional network.",
+                "and a local NHL or MLB team's games are on its regional network or local station.",
             style = MaterialTheme.typography.bodySmall, color = Palette.muted,
         )
         if (teams.isEmpty()) {
             Spacer(Modifier.height(12.dp)); PlaceholderCard()
         }
-        listOf(League.NFL, League.NHL).forEach { lg ->
+        listOf(League.NFL, League.NHL, League.MLB).forEach { lg ->
             SectionHeader(lg.label)
             FlowRow(horizontalArrangement = Arrangement.spacedBy(8.dp)) {
                 teams.filter { it.league == lg }.sortedBy { it.name }.forEach { t ->
@@ -154,7 +154,7 @@ fun SetupScreen(vm: MainViewModel) {
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onDiagnostics: () -> Unit) {
+fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onDiagnostics: () -> Unit, onMissing: () -> Unit = {}) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val table by vm.table.collectAsStateWithLifecycle()
     val teams by vm.teams.collectAsStateWithLifecycle()
@@ -178,6 +178,7 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onDiagnostics: () -> U
                     NavRow("Your services", svcNames.joinToString(", ").ifEmpty { "None picked" }) { section = "services" }
                     val local = settings.localTeams.map { k -> teams.firstOrNull { it.key == k }?.name ?: k }.sorted()
                     NavRow("Local teams", local.joinToString(", ").ifEmpty { "None picked" }) { section = "teams" }
+                    NavRow("What am I missing", "Your pinned teams' remaining games, and which service would add the most") { onMissing() }
                     HorizontalDivider(Modifier.padding(vertical = 8.dp))
 
                     SectionHeader("Hide scores")

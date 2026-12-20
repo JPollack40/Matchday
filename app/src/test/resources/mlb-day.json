@@ -1,0 +1,438 @@
+{
+ "dates": [
+  {
+   "date": "2026-09-01",
+   "games": [
+    {
+     "gamePk": 824472,
+     "gameType": "R",
+     "gameDate": "2026-09-01T22:40:00Z",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final",
+      "statusCode": "F",
+      "startTimeTBD": false,
+      "abstractGameCode": "F"
+     },
+     "teams": {
+      "home": {
+       "team": {
+        "id": 113,
+        "name": "Cincinnati Reds",
+        "abbreviation": "CIN",
+        "teamName": "Reds",
+        "clubName": "Reds"
+       },
+       "leagueRecord": {
+        "wins": 66,
+        "losses": 73,
+        "ties": 0,
+        "pct": ".475"
+       },
+       "score": 4,
+       "isWinner": true
+      },
+      "away": {
+       "team": {
+        "id": 135,
+        "name": "San Diego Padres",
+        "abbreviation": "SD",
+        "teamName": "Padres",
+        "clubName": "Padres"
+       },
+       "leagueRecord": {
+        "wins": 73,
+        "losses": 66,
+        "ties": 0,
+        "pct": ".525"
+       },
+       "score": 3,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "name": "Great American Ball Park"
+     },
+     "linescore": {
+      "currentInning": 9,
+      "currentInningOrdinal": "9th",
+      "inningState": "Top",
+      "scheduledInnings": 9
+     },
+     "broadcasts": [
+      {
+       "id": 6089,
+       "name": "Padres.TV Presented by Example Sponsor",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "SDPA",
+       "homeAway": "away"
+      },
+      {
+       "id": 6215,
+       "name": "Reds.TV",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "CINR",
+       "homeAway": "home"
+      },
+      {
+       "id": 180,
+       "name": "WLW 700",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "WLW",
+       "homeAway": "home"
+      },
+      {
+       "id": 5296,
+       "name": "KWFN 97.3",
+       "type": "FM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KWFN",
+       "homeAway": "away"
+      },
+      {
+       "id": 275,
+       "name": "XEMO 860",
+       "type": "AM",
+       "language": "es",
+       "isNational": false,
+       "callSign": "XEMO",
+       "homeAway": "away"
+      }
+     ]
+    },
+    {
+     "gamePk": 823340,
+     "gameType": "R",
+     "gameDate": "2026-09-01T22:40:00Z",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final",
+      "statusCode": "F",
+      "startTimeTBD": false,
+      "abstractGameCode": "F"
+     },
+     "teams": {
+      "home": {
+       "team": {
+        "id": 134,
+        "name": "Pittsburgh Pirates",
+        "abbreviation": "PIT",
+        "teamName": "Pirates",
+        "clubName": "Pirates"
+       },
+       "leagueRecord": {
+        "wins": 68,
+        "losses": 71,
+        "ties": 0,
+        "pct": ".489"
+       },
+       "score": 13,
+       "isWinner": true
+      },
+      "away": {
+       "team": {
+        "id": 137,
+        "name": "San Francisco Giants",
+        "abbreviation": "SF",
+        "teamName": "Giants",
+        "clubName": "Giants"
+       },
+       "leagueRecord": {
+        "wins": 57,
+        "losses": 82,
+        "ties": 0,
+        "pct": ".410"
+       },
+       "score": 12,
+       "isWinner": false
+      }
+     },
+     "venue": {
+      "name": "PNC Park"
+     },
+     "linescore": {
+      "currentInning": 9,
+      "currentInningOrdinal": "9th",
+      "inningState": "Bottom",
+      "scheduledInnings": 9
+     },
+     "broadcasts": [
+      {
+       "id": 108,
+       "name": "KNBR 680",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KNBR",
+       "homeAway": "away"
+      },
+      {
+       "id": 1982,
+       "name": "NBCS BA",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "NBCSBA",
+       "homeAway": "away"
+      },
+      {
+       "id": 5385,
+       "name": "SportsNet Pittsburgh",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "SNP",
+       "homeAway": "home"
+      },
+      {
+       "id": 4324,
+       "name": "Sports Radio 93.7 KDKA The Fan",
+       "type": "FM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KDKA",
+       "homeAway": "home"
+      },
+      {
+       "id": 5575,
+       "name": "1510 AM - KSFN",
+       "type": "AM",
+       "language": "es",
+       "isNational": false,
+       "callSign": "KSFN",
+       "homeAway": "away"
+      }
+     ]
+    },
+    {
+     "gamePk": 823984,
+     "gameType": "R",
+     "gameDate": "2026-09-02T01:38:00Z",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final",
+      "statusCode": "F",
+      "startTimeTBD": false,
+      "abstractGameCode": "F"
+     },
+     "teams": {
+      "home": {
+       "team": {
+        "id": 108,
+        "name": "Los Angeles Angels",
+        "abbreviation": "LAA",
+        "teamName": "Angels",
+        "clubName": "Angels"
+       },
+       "leagueRecord": {
+        "wins": 53,
+        "losses": 86,
+        "ties": 0,
+        "pct": ".381"
+       },
+       "score": 3,
+       "isWinner": false
+      },
+      "away": {
+       "team": {
+        "id": 147,
+        "name": "New York Yankees",
+        "abbreviation": "NYY",
+        "teamName": "Yankees",
+        "clubName": "Yankees"
+       },
+       "leagueRecord": {
+        "wins": 79,
+        "losses": 60,
+        "ties": 0,
+        "pct": ".568"
+       },
+       "score": 7,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "name": "Angel Stadium"
+     },
+     "linescore": {
+      "currentInning": 9,
+      "currentInningOrdinal": "9th",
+      "inningState": "Bottom",
+      "scheduledInnings": 9
+     },
+     "broadcasts": [
+      {
+       "id": 245,
+       "name": "YES",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "YES",
+       "homeAway": "away"
+      },
+      {
+       "id": 1001,
+       "name": "KLAA 830",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KLAA",
+       "homeAway": "home"
+      },
+      {
+       "id": 6481,
+       "name": "ABTV, presented by Example Sponsor",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "ABTV",
+       "homeAway": "home"
+      },
+      {
+       "id": 174,
+       "name": "WFAN 660/101.9 FM",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "WFAN",
+       "homeAway": "away"
+      },
+      {
+       "id": 221,
+       "name": "KWKW 1330",
+       "type": "AM",
+       "language": "es",
+       "isNational": false,
+       "callSign": "KWKW",
+       "homeAway": "home"
+      },
+      {
+       "id": 199,
+       "name": "WADO 1280",
+       "type": "AM",
+       "language": "es",
+       "isNational": false,
+       "callSign": "WADO",
+       "homeAway": "away"
+      }
+     ]
+    },
+    {
+     "gamePk": 823908,
+     "gameType": "R",
+     "gameDate": "2026-09-02T02:10:00Z",
+     "status": {
+      "abstractGameState": "Final",
+      "codedGameState": "F",
+      "detailedState": "Final",
+      "statusCode": "F",
+      "startTimeTBD": false,
+      "abstractGameCode": "F"
+     },
+     "teams": {
+      "home": {
+       "team": {
+        "id": 119,
+        "name": "Los Angeles Dodgers",
+        "abbreviation": "LAD",
+        "teamName": "Dodgers",
+        "clubName": "Dodgers"
+       },
+       "leagueRecord": {
+        "wins": 82,
+        "losses": 56,
+        "ties": 0,
+        "pct": ".594"
+       },
+       "score": 8,
+       "isWinner": false
+      },
+      "away": {
+       "team": {
+        "id": 138,
+        "name": "St. Louis Cardinals",
+        "abbreviation": "STL",
+        "teamName": "Cardinals",
+        "clubName": "Cardinals"
+       },
+       "leagueRecord": {
+        "wins": 69,
+        "losses": 70,
+        "ties": 0,
+        "pct": ".496"
+       },
+       "score": 13,
+       "isWinner": true
+      }
+     },
+     "venue": {
+      "name": "UNIQLO Field at Dodger Stadium"
+     },
+     "linescore": {
+      "currentInning": 9,
+      "currentInningOrdinal": "9th",
+      "inningState": "Bottom",
+      "scheduledInnings": 9
+     },
+     "broadcasts": [
+      {
+       "id": 4965,
+       "name": "SportsNet LA",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "SNLA",
+       "homeAway": "home"
+      },
+      {
+       "id": 6415,
+       "name": "Cardinals.TV Presented by Example Sponsor",
+       "type": "TV",
+       "language": "en",
+       "isNational": false,
+       "callSign": "CARD",
+       "homeAway": "away"
+      },
+      {
+       "id": 102,
+       "name": "Dodgers Radio AM570",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KLAC AM570",
+       "homeAway": "home"
+      },
+      {
+       "id": 105,
+       "name": "KMOX 1120 AM/104.1 FM",
+       "type": "AM",
+       "language": "en",
+       "isNational": false,
+       "callSign": "KMOX",
+       "homeAway": "away"
+      },
+      {
+       "id": 317,
+       "name": "KTNQ 1020",
+       "type": "AM",
+       "language": "es",
+       "isNational": false,
+       "callSign": "KTNQ",
+       "homeAway": "home"
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

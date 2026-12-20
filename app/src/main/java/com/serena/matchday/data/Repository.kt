@@ -47,9 +47,10 @@ class Repository(private val context: Context, val prefs: Prefs) {
     val nfl = EspnNfl()
     val nhl = NhlSource()
     val ufc = EspnUfc()
-    private val sources: List<ScheduleSource> = listOf(nfl, nhl, ufc)
+    val mlb = MlbSource()
+    private val sources: List<ScheduleSource> = listOf(nfl, nhl, mlb, ufc)
 
-    private val _table = MutableStateFlow(loadBundledTable())
+    private val _table = MutableStateFlow(loadBundledTable()).also { t -> mlb.knownName = { t.value.network(it)?.name } }
     val table: StateFlow<ServicesTable> = _table
     private val _weeks = MutableStateFlow<List<WeekRange>>(emptyList())
     val weeks: StateFlow<List<WeekRange>> = _weeks
@@ -65,6 +66,9 @@ class Repository(private val context: Context, val prefs: Prefs) {
     val teams: StateFlow<List<Team>> = _teams
     private val _upcomingCards = MutableStateFlow<List<Game>>(emptyList())
     val upcomingCards: StateFlow<List<Game>> = _upcomingCards
+    /** Pinned team key -> its season (for "What am I missing"), fetched only when that screen opens. */
+    private val _seasons = MutableStateFlow<Map<String, List<Game>>>(emptyMap())
+    val seasons: StateFlow<Map<String, List<Game>>> = _seasons
     private val _diag = MutableStateFlow(Diagnostics())
     val diagnostics: StateFlow<Diagnostics> = _diag
 
@@ -208,8 +212,8 @@ class Repository(private val context: Context, val prefs: Prefs) {
     private fun refreshTeams() {
         val f = File(dir, "teams.json")
         val fresh = f.exists() && System.currentTimeMillis() - f.lastModified() < 7 * 24 * 3600_000L
-        if (!fresh || _teams.value.isEmpty()) runCatching {
-            val all = nfl.teams() + nhl.teams()
+        if (!fresh || _teams.value.isEmpty() || _teams.value.none { it.league == League.MLB }) runCatching {
+            val all = nfl.teams() + nhl.teams() + mlb.teams()
             if (all.isNotEmpty()) {
                 write("teams.json", JSONArray().apply { all.forEach { put(it.toJson()) } }.toString())
                 _teams.value = all
@@ -233,6 +237,7 @@ class Repository(private val context: Context, val prefs: Prefs) {
 
     private fun applyNhlMeta() {
         nhl.colors = _teams.value.filter { it.league == League.NHL }.associate { nhl.espnAbbrev(it.id) to (it.color to it.altColor) }
+        mlb.colors = _teams.value.filter { it.league == League.MLB }.associate { mlb.espnAbbrev(it.id) to (it.color to it.altColor) }
         read("nhl-records.json")?.let { txt ->
             runCatching { val o = JSONObject(txt); nhl.records = o.keys().asSequence().associateWith { o.getString(it) } }
         }
@@ -257,7 +262,45 @@ class Repository(private val context: Context, val prefs: Prefs) {
 
     fun allGames(): List<Game> = (_games.value.values.flatten() + _pinnedEvents.value + _upcomingCards.value).distinctBy { it.id }
 
-    fun game(id: String): Game? = allGames().firstOrNull { it.id == id }
+    fun game(id: String): Game? = allGames().firstOrNull { it.id == id } ?: _seasons.value.values.flatten().firstOrNull { it.id == id }
+
+    /**
+     * The rest of the season for each league with a pinned team, from the cache (12 hours) or the
+     * network. Downloads are league-wide, the same as browsing weeks: the pinned teams are picked
+     * out on the phone. Returns the leagues that failed to load.
+     */
+    suspend fun refreshSeasons(force: Boolean = false): List<String> = withContext(Dispatchers.IO) {
+        val keys = prefs.settings.value.pins.filter { it.kind == PinKind.TEAM && !it.key.startsWith("league:") }.map { it.key }
+        val leagues = keys.mapNotNull { League.of(it.substringBefore(":")) }.distinct()
+        val failed = java.util.Collections.synchronizedList(mutableListOf<String>())
+        val byLeague = coroutineScope {
+            leagues.map { lg ->
+                async {
+                    val file = "season-${lg.key}.json"
+                    val f = File(dir, file)
+                    val cached = read(file)?.let { txt -> runCatching { JSONArray(txt).objects().mapNotNull { Game.fromJson(it) } }.getOrNull() }
+                    if (!force && cached != null && System.currentTimeMillis() - f.lastModified() < 12 * 3600_000L) return@async lg to cached
+                    runCatching {
+                        val r = when (lg) {
+                            League.NFL -> nfl.seasonRest(_weeks.value.mapNotNull { it.nfl })
+                            League.NHL -> nhl.seasonRest()
+                            League.MLB -> mlb.seasonRest()
+                            else -> return@async null
+                        }
+                        write(file, JSONArray().apply { r.games.forEach { put(it.toJson()) } }.toString())
+                        lg to r.games
+                    }.onFailure { Log.w(tag, "season ${lg.label} failed", it); failed += lg.label }.getOrNull()
+                        ?: cached?.let { lg to it }
+                }
+            }.awaitAll().filterNotNull().toMap()
+        }
+        _seasons.value = keys.associateWith { key ->
+            val lg = League.of(key.substringBefore(":"))
+            val team = key.substringAfter(":")
+            byLeague[lg].orEmpty().filter { it.involves(team) }
+        }
+        failed.toList()
+    }
 
     fun isPinnedGame(g: Game, s: Settings): Pin? =
         s.pinFor(g.id) ?: g.teamKeys().firstNotNullOfOrNull { s.pins.firstOrNull { p -> p.kind == PinKind.TEAM && p.key == it } }
@@ -282,6 +325,7 @@ class Repository(private val context: Context, val prefs: Prefs) {
         val keep = stored.filterValues { it.start > now - 3 * 86_400_000L }
         prefs.saveSnapshots(keep + pinned.associate { it.id to Snapshot.of(it) })
         Alerts.scheduleReminders(context, pinnedUpcoming(s), s, prefs)
+        runCatching { com.serena.matchday.widget.Widgets.updateAll(context, this) }.onFailure { Log.w(tag, "widgets failed", it) }
     }
 
     /**
@@ -301,7 +345,7 @@ class Repository(private val context: Context, val prefs: Prefs) {
         val zone = ZoneId.systemDefault()
         val fromCal = cal.sortedBy { it.start }.map {
             val kind = when (it.seasonType) { 1 -> "Preseason "; 3 -> ""; else -> "" }
-            WeekRange("n${it.seasonType}-${it.week}-${LocalDate.ofInstant(Instant.ofEpochMilli(it.start), ZoneOffset.UTC).year}",
+            WeekRange("n${it.seasonType}-${it.week}-${Instant.ofEpochMilli(it.start).atOffset(ZoneOffset.UTC).toLocalDate().year}",
                 (kind + it.label).trim(), it.start, it.end, it)
         }
         // Outside the NFL season: plain 7-day blocks (Wednesday to Tuesday), from 4 weeks back to 12 ahead.

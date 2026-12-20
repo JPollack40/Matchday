@@ -14,8 +14,8 @@ Matchday keeps its own table.
 | Part | What |
 |---|---|
 | `services` | `id`, `name`, `kind` (`app`, `bundle` for live-TV bundles, `antenna`), Android `package`, `web` fallback, `trial` (`text` and the date it was `confirmed`), `checked`, `source` |
-| `networks` | `name` shown in the app, `aliases` (every spelling the feeds send; matched without case), `kind` (`broadcast`, `cable`, `streaming`, `rsn`), `carriers` (service and `plan` or tier needed), `checked`, `source` |
-| `rsn` | regional networks only: `league` and `teams` (NHL abbreviations such as `PIT`, `NJD`, `TBL`) |
+| `networks` | `name` shown in the app, `aliases` (every spelling the feeds send; matched without case), `kind` (`broadcast`, `cable`, `streaming`, `rsn`), `carriers` (service and `plan` or tier needed; `league` when a carrier only covers one league on a shared network, such as a Kings-only package on ABTV), `checked`, `source` |
+| `rsn` | regional networks only: `league` and `teams` (the league's abbreviations: NHL `PIT`, `NJD`, `TBL`; MLB `PIT`, `AZ`, `CWS`). A list of these when one network carries teams in two leagues |
 | `outOfMarket` | per league, the services for games outside your market |
 
 `verified: false` marks a row or carrier that could not be confirmed from a page read directly.

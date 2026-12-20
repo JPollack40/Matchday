@@ -88,12 +88,12 @@ object CoverageEngine {
                 val teamId = when (b.market) {
                     Market.HOME -> game.home.id
                     Market.AWAY -> game.away.id
-                    Market.NATIONAL -> game.sides.firstOrNull { it.id in n.rsnTeams }?.id
+                    Market.NATIONAL -> game.sides.firstOrNull { it.id in n.rsnTeams(game.league) }?.id
                 }
                 val inMarket = teamId != null && "$lg:$teamId" in user.localTeams
                 if (inMarket) {
                     regionalLocal = true
-                    n.carriers.forEach { add(it, n.name, note = "In your market") }
+                    n.carriers.filter { it.appliesTo(game.league) }.forEach { add(it, n.name, note = "In your market") }
                 }
                 continue
             }
@@ -101,10 +101,10 @@ object CoverageEngine {
                 isSundayAfternoon(game.start) && !localGame
             if (sundayRegional) {
                 regionalNote = "${n.name}, if carried locally; otherwise NFL Sunday Ticket"
-                n.carriers.forEach { add(it, n.name, note = "If your local ${n.name} station shows this game", ifLocal = true) }
+                n.carriers.filter { it.appliesTo(game.league) }.forEach { add(it, n.name, note = "If your local ${n.name} station shows this game", ifLocal = true) }
                 table.outOfMarket[League.NFL].orEmpty().forEach { add(it, "NFL Sunday Ticket", note = "Every out-of-market Sunday afternoon game") }
             } else {
-                n.carriers.forEach { add(it, n.name) }
+                n.carriers.filter { it.appliesTo(game.league) }.forEach { add(it, n.name) }
                 // A local NFL team's streaming or cable exclusive is also on a local station in its home market.
                 if (game.league == League.NFL && localGame && n.kind != NetworkKind.BROADCAST) {
                     val note = "Also on a local station in the team's home market"
@@ -117,7 +117,7 @@ object CoverageEngine {
 
         // Out of market: a regional-only game is on the league's out-of-market service.
         if (regionalSeen && !regionalLocal && national.none { table.network(it.name) != null }) {
-            table.outOfMarket[game.league].orEmpty().forEach { add(it, "Out-of-market package", note = "Out of market for you") }
+            table.outOfMarket[game.league].orEmpty().filter { it.appliesTo(game.league) }.forEach { add(it, "Out-of-market package", note = "Out of market for you") }
         }
 
         // One row per service: keep a firm option over an "if carried locally" one.

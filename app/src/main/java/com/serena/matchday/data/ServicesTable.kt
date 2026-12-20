@@ -20,7 +20,10 @@ data class Service(
     val note: String? = null,
 )
 
-data class Carrier(val service: String, val plan: String?)
+/** [league] set: this carrier only applies to that league's games (a network shared by an NHL and an MLB team). */
+data class Carrier(val service: String, val plan: String?, val league: League? = null) {
+    fun appliesTo(l: League) = league == null || league == l
+}
 
 enum class NetworkKind { BROADCAST, CABLE, STREAMING, RSN }
 
@@ -32,10 +35,11 @@ data class Network(
     val aliases: List<String>,
     val kind: NetworkKind,
     val carriers: List<Carrier>,
-    /** Regional sports networks only. */
-    val rsnLeague: League? = null,
-    val rsnTeams: List<String> = emptyList(),
-)
+    /** Regional networks only: the teams it carries, per league (one network can carry an NHL and an MLB team). */
+    val rsn: Map<League, List<String>> = emptyMap(),
+) {
+    fun rsnTeams(league: League): List<String> = rsn[league].orEmpty()
+}
 
 /**
  * The hand-kept table of which service carries which network. data/services.json in the repo,
@@ -83,10 +87,13 @@ data class ServicesTable(
             fun carriers(a: org.json.JSONArray?) = a.objects().mapNotNull { c ->
                 val sid = c.optStringOrNull("service") ?: return@mapNotNull null
                 if (sid !in services) return@mapNotNull null
-                Carrier(sid, c.optStringOrNull("plan"))
+                Carrier(sid, c.optStringOrNull("plan"), c.optStringOrNull("league")?.let { League.of(it) })
             }
             val networks = j.getJSONArray("networks").objects().map { n ->
-                val rsn = n.optJSONObject("rsn")
+                // "rsn" is one {league, teams} object, or a list of them.
+                val rsnList = n.optJSONArray("rsn")?.objects() ?: listOfNotNull(n.optJSONObject("rsn"))
+                val rsn = rsnList.mapNotNull { r -> League.of(r.optString("league"))?.let { it to r.optJSONArray("teams").strings() } }
+                    .groupBy({ it.first }, { it.second }).mapValues { it.value.flatten().distinct() }
                 Network(
                     id = n.getString("id"),
                     name = n.getString("name"),
@@ -98,8 +105,7 @@ data class ServicesTable(
                         else -> NetworkKind.CABLE
                     },
                     carriers = carriers(n.optJSONArray("carriers")),
-                    rsnLeague = rsn?.optString("league")?.let { League.of(it) },
-                    rsnTeams = rsn?.optJSONArray("teams").strings(),
+                    rsn = rsn,
                 )
             }
             val oom = j.optJSONObject("outOfMarket")

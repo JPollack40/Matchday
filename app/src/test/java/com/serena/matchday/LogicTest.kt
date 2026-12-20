@@ -39,14 +39,15 @@ class LogicTest {
           {"id":"espn","name":"ESPN","kind":"app"},
           {"id":"snp360","name":"SNP 360","kind":"app"},
           {"id":"youtube_tv","name":"YouTube TV","kind":"bundle"},
-          {"id":"sunday_ticket","name":"NFL Sunday Ticket","kind":"app"}],
+          {"id":"sunday_ticket","name":"NFL Sunday Ticket","kind":"app"},
+          {"id":"mlb_app","name":"MLB app","kind":"app"}],
          "networks":[
           {"id":"cbs","name":"CBS","aliases":["CBS"],"kind":"broadcast","carriers":[{"service":"antenna"},{"service":"paramount_plus","plan":"Premium"},{"service":"youtube_tv"}]},
           {"id":"fox","name":"FOX","aliases":["Fox"],"kind":"broadcast","carriers":[{"service":"antenna"},{"service":"fox_one"},{"service":"youtube_tv"}]},
           {"id":"prime","name":"Prime Video","aliases":["Prime Video"],"kind":"streaming","carriers":[{"service":"prime_video"}]},
           {"id":"espnplus","name":"ESPN+","aliases":["ESPN+"],"kind":"streaming","carriers":[{"service":"espn"}]},
-          {"id":"snpit","name":"SportsNet Pittsburgh","aliases":["SN-PIT","SportsNet Pittsburgh"],"kind":"rsn","rsn":{"league":"nhl","teams":["PIT"]},"carriers":[{"service":"snp360"},{"service":"youtube_tv"}]}],
-         "outOfMarket":{"nhl":[{"service":"espn","plan":"ESPN Select"}],"nfl":[{"service":"sunday_ticket"}]}}
+          {"id":"snpit","name":"SportsNet Pittsburgh","aliases":["SN-PIT","SportsNet Pittsburgh"],"kind":"rsn","rsn":[{"league":"nhl","teams":["PIT"]},{"league":"mlb","teams":["PIT"]}],"carriers":[{"service":"snp360"},{"service":"youtube_tv","league":"nhl"}]}],
+         "outOfMarket":{"mlb":[{"service":"mlb_app","plan":"MLB.TV"}],"nhl":[{"service":"espn","plan":"ESPN Select"}],"nfl":[{"service":"sunday_ticket"}]}}
         """.trimIndent()
     )
 
@@ -173,6 +174,63 @@ class LogicTest {
         assertEquals(3, card.bouts.size)
         assertEquals("Paramount+", card.broadcasts.single().name)
         assertNotNull(card.title)
+    }
+
+    private fun mlb(vararg bc: Broadcast) = Game("mlb:3", League.MLB, thursdayNight, GameState.SCHEDULED, "", side("PIT"), side("SF"), null, bc.toList())
+
+    @Test fun oneRegionalNetworkServesTwoLeagues() {
+        val g = mlb(Broadcast("SportsNet Pittsburgh", Market.HOME))
+        val local = CoverageEngine.evaluate(g, table, UserSetup(setOf("snp360"), setOf("mlb:PIT")))
+        assertEquals(CoverStatus.COVERED, local.status)
+        // The NHL Penguins being local does not make the Pirates local.
+        val away = CoverageEngine.evaluate(g, table, UserSetup(setOf("snp360", "mlb_app"), setOf("nhl:PIT")))
+        assertEquals(listOf("mlb_app"), away.mine.map { it.serviceId })
+        assertEquals(listOf("PIT"), table.network("SN-PIT")!!.rsnTeams(League.MLB))
+        // A carrier tied to the NHL is not offered for the Pirates.
+        assertFalse(local.options.any { it.serviceId == "youtube_tv" })
+    }
+
+    @Test fun mlbParserCutsSponsorsAndKeepsRadio() {
+        val src = com.serena.matchday.data.MlbSource()
+        src.knownName = { if (it == "Cardinals.TV") "Cardinals.TV" else table.network(it)?.name }
+        val r = src.parse(JSONObject(fixture("mlb-day.json")))
+        assertEquals(4, r.games.size)
+        assertTrue(r.problems.isEmpty())
+        val all = r.games.flatMap { it.broadcasts + it.radio }.map { it.name }
+        assertFalse(all.any { it.contains("presented", ignoreCase = true) || it.contains("sponsor", ignoreCase = true) })
+        val pit = r.games.first { it.home.id == "PIT" }
+        assertEquals("SportsNet Pittsburgh", pit.broadcasts.first { it.market == Market.HOME }.name)
+        assertTrue(pit.radio.isNotEmpty())
+        assertEquals(GameState.FINAL, pit.state)
+        assertTrue(pit.home.winner != pit.away.winner)
+        // A team network the table does not know is shown neutrally, never by its feed name.
+        val sd = r.games.first { it.away.id == "SD" }
+        assertEquals("Padres local TV", sd.broadcasts.first { it.market == Market.AWAY }.name)
+        assertTrue(r.games.first { it.away.id == "STL" }.broadcasts.any { it.name == "Cardinals.TV" })
+        assertEquals("Twins.TV", com.serena.matchday.data.MlbSource.cleanName("Twins.TV Presented by Someone"))
+        assertEquals("ABTV", com.serena.matchday.data.MlbSource.cleanName("ABTV, presented by Someone"))
+    }
+
+    @Test fun missingReportFindsTheServiceThatAddsMost() {
+        val now = thursdayNight - 86_400_000L
+        val games = listOf(
+            nfl("PIT", "CLE", thursdayNight, "Prime Video").copy(id = "nfl:a"),
+            nfl("PIT", "BAL", thursdayNight + 7 * 86_400_000L, "CBS").copy(id = "nfl:b"),
+            nfl("NYJ", "PIT", thursdayNight + 14 * 86_400_000L, "CBS").copy(id = "nfl:c"),
+            nfl("PIT", "CIN", thursdayNight + 21 * 86_400_000L).copy(id = "nfl:d"),
+        )
+        val r = com.serena.matchday.logic.MissingReportBuilder.build(
+            listOf("nfl:PIT" to "Steelers"), mapOf("nfl:PIT" to games), table,
+            UserSetup(setOf("prime_video"), emptySet()), now,
+        )
+        val t = r.teams.single()
+        assertEquals(listOf("nfl:a"), t.covered.map { it.id })
+        assertEquals(listOf("nfl:b", "nfl:c"), t.notCovered.map { it.id })
+        assertEquals(listOf("nfl:d"), t.notListed.map { it.id })
+        // Paramount+, YouTube TV and the antenna all add both CBS games; ties go by name.
+        assertEquals(2, r.best!!.games.size)
+        assertEquals("Antenna", r.best!!.serviceName)
+        assertEquals(listOf("Antenna", "Paramount+", "YouTube TV"), r.gains.map { it.serviceName })
     }
 
     private fun fixture(name: String) = File("src/test/resources/$name").readText()

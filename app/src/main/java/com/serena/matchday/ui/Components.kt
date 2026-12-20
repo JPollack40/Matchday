@@ -149,9 +149,10 @@ fun GameCard(
                     TeamLine(g.away, g, hidden)
                     TeamLine(g.home, g, hidden)
                 }
-                Row(verticalAlignment = Alignment.CenterVertically) {
+                // The badge takes the room it needs (up to the whole row); the state sits at the end.
+                Row(verticalAlignment = Alignment.CenterVertically, horizontalArrangement = Arrangement.SpaceBetween, modifier = Modifier.fillMaxWidth()) {
                     CoverageBadge(coverage, Modifier.weight(1f, fill = false))
-                    Spacer(Modifier.weight(1f))
+                    Spacer(Modifier.width(8.dp))
                     StateText(g, hidden, onReveal)
                 }
                 coverage.unknownNetworks.forEach {

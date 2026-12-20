@@ -76,6 +76,7 @@ fun HomeList(
     onOpen: (Game) -> Unit,
     onSearch: () -> Unit,
     onSettings: () -> Unit,
+    onMissing: () -> Unit = {},
 ) {
     val settings by vm.settings.collectAsStateWithLifecycle()
     val table by vm.table.collectAsStateWithLifecycle()
@@ -187,6 +188,7 @@ fun HomeList(
                     vm = vm, w = w, weekGames = games[w.key], loading = status[w.key]?.loading == true || (games[w.key] == null && status[w.key]?.error == null),
                     error = status[w.key]?.error, pinned = pinned, settings = settings, table = table, revealed = revealed,
                     leagues = leagues, selectedId = selectedId, onOpen = onOpen, onSwipe = ::undoable, actionsFor = ::actionsFor,
+                    onMissing = onMissing,
                 )
             }
         }
@@ -218,6 +220,7 @@ private fun WeekPage(
     onOpen: (Game) -> Unit,
     onSwipe: (Game) -> Unit,
     actionsFor: (Game) -> List<QuickAction>,
+    onMissing: () -> Unit,
 ) {
     val coverage = remember(weekGames, pinned, table, settings.services, settings.localTeams) {
         ((weekGames.orEmpty()) + pinned).associate { it.id to CoverageEngine.evaluate(it, table, settings.user) }
@@ -238,7 +241,14 @@ private fun WeekPage(
         verticalArrangement = Arrangement.spacedBy(10.dp),
     ) {
         if (shownPinned.isNotEmpty()) {
-            item(key = "h-pinned") { SectionHeader("Pinned · next up", color = Palette.amber) }
+            item(key = "h-pinned") {
+                Row(verticalAlignment = Alignment.Bottom) {
+                    SectionHeader("Pinned · next up", color = Palette.amber, modifier = Modifier.weight(1f))
+                    if (settings.pins.any { it.kind == com.serena.matchday.data.PinKind.TEAM && !it.key.startsWith("league:") }) {
+                        androidx.compose.material3.TextButton(onClick = onMissing) { Text("What am I missing?", style = MaterialTheme.typography.labelLarge) }
+                    }
+                }
+            }
             items(shownPinned, key = { "p-" + it.id }) { g -> Card(vm, g, coverage, settings, revealed, selectedId, onOpen, onSwipe, actionsFor) }
         } else if (settings.pins.isEmpty() && w.start <= System.currentTimeMillis() && System.currentTimeMillis() < w.end) {
             item(key = "h-nopins") {
@@ -251,7 +261,7 @@ private fun WeekPage(
         when {
             loading && weekGames == null -> items(4) { PlaceholderCard() }
             weekGames == null && error != null -> item { EmptyState("Offline", "No saved games for this week yet. Pull down to try again when you're online.") }
-            leagues.isEmpty() -> item { EmptyState("No sport picked", "Tap NFL, NHL or UFC above.") }
+            leagues.isEmpty() -> item { EmptyState("No sport picked", "Tap a sport above.") }
             list.isEmpty() -> item {
                 EmptyState(
                     if (settings.onlyWatchable && weekGames.orEmpty().any { it.league in leagues }) "Nothing you can watch" else "No games this week",

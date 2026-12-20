@@ -6,6 +6,7 @@ import org.json.JSONObject
 enum class League(val key: String, val label: String, val isFight: Boolean = false) {
     NFL("nfl", "NFL"),
     NHL("nhl", "NHL"),
+    MLB("mlb", "MLB"),
     UFC("ufc", "UFC", isFight = true);
 
     companion object {
@@ -98,6 +99,8 @@ data class Game(
     val bouts: List<Bout> = emptyList(),
     /** Unix millis when this was fetched. */
     val fetchedAt: Long = 0,
+    /** Radio broadcasts (MLB), shown as a fallback when the game isn't covered. */
+    val radio: List<Broadcast> = emptyList(),
 ) {
     val sides get() = listOf(away, home)
 
@@ -116,6 +119,7 @@ data class Game(
         .putOpt("ti", title)
         .put("bo", JSONArray().apply { bouts.forEach { put(it.toJson()) } })
         .put("f", fetchedAt)
+        .apply { if (radio.isNotEmpty()) put("rd", JSONArray().apply { radio.forEach { put(it.toJson()) } }) }
 
     companion object {
         fun fromJson(o: JSONObject): Game? = runCatching {
@@ -129,6 +133,7 @@ data class Game(
                 o.optStringOrNull("ti"),
                 o.optJSONArray("bo").objects().map { Bout.fromJson(it) },
                 o.optLong("f"),
+                o.optJSONArray("rd").objects().map { Broadcast.fromJson(it) },
             )
         }.getOrNull()
     }

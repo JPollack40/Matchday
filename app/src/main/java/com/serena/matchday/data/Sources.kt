@@ -188,6 +188,15 @@ class EspnNfl : ScheduleSource {
     }
 
     fun teams(): List<Team> = espnTeams("football/nfl", League.NFL)
+
+    /**
+     * The rest of the season, week by week: the same league-wide requests as swiping through weeks,
+     * so nothing says which team you follow.
+     */
+    fun seasonRest(weeks: List<NflWeek>, now: Long = System.currentTimeMillis()): FeedResult {
+        val rs = weeks.filter { it.end > now }.map { fetchWeek(it) }
+        return FeedResult(rs.flatMap { it.games }.distinctBy { it.id }, rs.flatMap { it.problems })
+    }
 }
 
 internal fun espnTeams(path: String, league: League): List<Team> {
@@ -221,8 +230,8 @@ class NhlSource : ScheduleSource {
         val problems = mutableListOf<String>()
         val games = mutableListOf<Game>()
         // One call returns 7 days starting at the date.
-        var day = LocalDate.ofInstant(start, ZoneOffset.UTC)
-        val last = LocalDate.ofInstant(end, ZoneOffset.UTC)
+        var day = start.atOffset(ZoneOffset.UTC).toLocalDate()
+        val last = end.atOffset(ZoneOffset.UTC).toLocalDate()
         while (!day.isAfter(last)) {
             val r = parse(JSONObject(Http.get("https://api-web.nhle.com/v1/schedule/$day")))
             games += r.games
@@ -314,6 +323,24 @@ class NhlSource : ScheduleSource {
         }.toMap()
     }
 
+    /**
+     * The rest of the season, a league-wide week at a time (following the feed's nextStartDate), so
+     * nothing says which team you follow. At most 40 weeks.
+     */
+    fun seasonRest(): FeedResult {
+        val games = mutableListOf<Game>()
+        val problems = mutableListOf<String>()
+        var day: String? = LocalDate.now(ZoneOffset.UTC).toString()
+        var n = 0
+        while (day != null && n++ < 40) {
+            val j = JSONObject(Http.get("https://api-web.nhle.com/v1/schedule/$day"))
+            val r = parse(j)
+            games += r.games; problems += r.problems
+            day = j.optStringOrNull("nextStartDate")?.takeIf { it > day!! }
+        }
+        return FeedResult(games.distinctBy { it.id }, problems)
+    }
+
     /** ESPN's NHL team list gives colors and the names; ids are converted to NHL abbreviations. */
     fun teams(): List<Team> = espnTeams("hockey/nhl", League.NHL).map { it.copy(id = nhlAbbrev(it.id), abbrev = nhlAbbrev(it.abbrev)) }
 }
@@ -390,5 +417,156 @@ class EspnUfc : ScheduleSource {
             }.onFailure { problems += "UFC event ${e.optString("id")}: ${it.message}" }.getOrNull()
         }
         return FeedResult(games, problems)
+    }
+}
+
+// ---------------------------------------------------------------- MLB (statsapi.mlb.com)
+
+/**
+ * MLB's own schedule feed. Broadcasts come with name, type (TV, AM, FM), language, isNational and
+ * homeAway. TV is used for coverage; English radio is kept as a fallback for games you can't watch.
+ *
+ * Many team networks carry a sponsor in the feed's name ("X.TV presented by ..."), and some of those
+ * sponsors are sportsbooks or casinos. Sponsor suffixes are always cut, and a team's local TV is only
+ * shown by name when the services table knows it ([knownName]); otherwise it's "<Team> local TV".
+ * That way no betting brand reaches the screen from this feed.
+ */
+class MlbSource : ScheduleSource {
+    override val league = League.MLB
+
+    /** MLB abbreviation -> ESPN abbreviation, for team colors. */
+    private val espnAlias = mapOf("AZ" to "ARI", "CWS" to "CHW")
+
+    /** Filled by [Repository]: team colors from ESPN's list, and the table's display name for a feed name. */
+    @Volatile var colors: Map<String, Pair<String?, String?>> = emptyMap()
+    @Volatile var knownName: (String) -> String? = { null }
+
+    fun espnAbbrev(mlb: String) = espnAlias[mlb] ?: mlb
+    fun mlbAbbrev(espn: String) = espnAlias.entries.firstOrNull { it.value == espn }?.key ?: espn
+
+    override fun fetch(start: Instant, end: Instant): FeedResult {
+        // Dates are the ballpark's local date: ask for a day either side, then filter by start time.
+        val from = start.atOffset(ZoneOffset.UTC).toLocalDate().minusDays(1)
+        val to = end.atOffset(ZoneOffset.UTC).toLocalDate().plusDays(1)
+        val url = "https://statsapi.mlb.com/api/v1/schedule?sportId=1&startDate=$from&endDate=$to" +
+            "&hydrate=broadcasts(all),team,linescore"
+        val r = parse(JSONObject(Http.get(url)))
+        return FeedResult(r.games.filter { it.start >= start.toEpochMilli() && it.start < end.toEpochMilli() }, r.problems)
+    }
+
+    fun parse(j: JSONObject): FeedResult {
+        val problems = mutableListOf<String>()
+        val now = System.currentTimeMillis()
+        val games = j.optJSONArray("dates").objects().flatMap { it.optJSONArray("games").objects() }.mapNotNull { g ->
+            runCatching {
+                if (g.optString("gameType") == "E") return@runCatching null // exhibitions
+                val st = g.optJSONObject("status")
+                val abstract = st?.optString("abstractGameState").orEmpty()
+                val detailed = st?.optString("detailedState").orEmpty()
+                val state = when {
+                    detailed.contains("Postponed") || detailed.contains("Cancel") || detailed.contains("Suspended") -> GameState.POSTPONED
+                    abstract == "Live" -> GameState.LIVE
+                    abstract == "Final" -> GameState.FINAL
+                    else -> GameState.SCHEDULED
+                }
+                val ls = g.optJSONObject("linescore")
+                val innings = ls?.optInt("currentInning") ?: 0
+                val text = when (state) {
+                    GameState.FINAL -> if (innings > (ls?.optInt("scheduledInnings", 9) ?: 9)) "Final/$innings" else "Final"
+                    GameState.LIVE -> ls?.optStringOrNull("currentInningOrdinal")?.let { o ->
+                        "${ls.optStringOrNull("inningState") ?: ls.optString("inningHalf")} $o".trim()
+                    } ?: "Live"
+                    GameState.POSTPONED -> detailed.ifEmpty { "Postponed" }
+                    GameState.SCHEDULED -> if (detailed == "Delayed Start" || detailed.startsWith("Delayed")) "Delayed" else ""
+                }
+                fun side(key: String): Side {
+                    val o = g.getJSONObject("teams").getJSONObject(key)
+                    val t = o.getJSONObject("team")
+                    val ab = t.getString("abbreviation")
+                    val c = colors[espnAbbrev(ab)]
+                    val rec = o.optJSONObject("leagueRecord")?.let { r -> "${r.optInt("wins")}-${r.optInt("losses")}" }
+                    return Side(
+                        id = ab, abbrev = ab,
+                        name = t.optString("name"),
+                        shortName = t.optStringOrNull("teamName") ?: t.optStringOrNull("clubName") ?: ab,
+                        logo = "https://www.mlbstatic.com/team-logos/team-cap-on-dark/${t.getInt("id")}.svg",
+                        color = c?.first, altColor = c?.second,
+                        record = rec,
+                        score = if (state != GameState.SCHEDULED && o.has("score")) o.optInt("score").toString() else null,
+                        winner = state == GameState.FINAL && o.optBoolean("isWinner"),
+                    )
+                }
+                val home = side("home")
+                val away = side("away")
+                val tv = mutableListOf<Broadcast>()
+                val radio = mutableListOf<Broadcast>()
+                for (b in g.optJSONArray("broadcasts").objects()) {
+                    if (b.optString("language", "en") != "en") continue
+                    val raw = cleanName(b.optString("name"))
+                    if (raw.isEmpty()) continue
+                    val national = b.optBoolean("isNational")
+                    val market = when {
+                        national -> Market.NATIONAL
+                        b.optString("homeAway") == "away" -> Market.AWAY
+                        else -> Market.HOME
+                    }
+                    val team = if (market == Market.AWAY) away else home
+                    when (b.optString("type")) {
+                        "TV" -> tv += Broadcast(
+                            if (national) (knownName(raw) ?: raw) else (knownName(raw) ?: "${team.shortName} local TV"),
+                            market,
+                        )
+                        "AM", "FM" -> radio += Broadcast(raw, market)
+                    }
+                }
+                Game(
+                    id = "mlb:${g.get("gamePk")}",
+                    league = League.MLB,
+                    start = parseTime(g.optString("gameDate")) ?: error("no start"),
+                    state = state, statusText = text,
+                    home = home, away = away,
+                    venue = g.optJSONObject("venue")?.optStringOrNull("name"),
+                    broadcasts = tv.distinctBy { it.name.lowercase() to it.market },
+                    fetchedAt = now,
+                    radio = radio.distinctBy { it.name.lowercase() to it.market },
+                )
+            }.onFailure { problems += "MLB game ${g.opt("gamePk")}: ${it.message}" }.getOrNull()
+        }
+        if (j.optJSONArray("dates") == null) problems += "MLB: feed had no dates"
+        return FeedResult(games, problems)
+    }
+
+    /**
+     * The next ~10 months, league-wide, a month per request with only the fields Matchday reads
+     * (about 25 KB a month compressed), so nothing says which team you follow. Stops at the first
+     * empty month after the season.
+     */
+    fun seasonRest(): FeedResult {
+        val fields = "dates,games,gamePk,gameType,gameDate,status,abstractGameState,detailedState,teams,home,away,team,id," +
+            "name,abbreviation,teamName,clubName,leagueRecord,wins,losses,score,isWinner,venue,broadcasts,type,language,isNational,homeAway"
+        val games = mutableListOf<Game>()
+        val problems = mutableListOf<String>()
+        var from = LocalDate.now(ZoneOffset.UTC)
+        var seen = false
+        for (i in 0 until 10) {
+            val to = from.plusMonths(1)
+            val r = parse(JSONObject(Http.get("https://statsapi.mlb.com/api/v1/schedule?sportId=1&startDate=$from&endDate=$to" +
+                "&hydrate=broadcasts(all),team&fields=$fields")))
+            games += r.games; problems += r.problems
+            if (r.games.isEmpty() && seen) break
+            if (r.games.isNotEmpty()) seen = true
+            from = to.plusDays(1)
+        }
+        return FeedResult(games.distinctBy { it.id }, problems)
+    }
+
+    /** ESPN's MLB team list gives colors and names; ids are converted to MLB abbreviations. */
+    fun teams(): List<Team> = espnTeams("baseball/mlb", League.MLB).map { it.copy(id = mlbAbbrev(it.id), abbrev = mlbAbbrev(it.abbrev)) }
+
+    companion object {
+        private val sponsor = Regex("(?i)[,\\s]*\\b(presented|powered|brought to you)\\s+by\\b.*$")
+
+        /** Cuts a sponsor suffix: "Twins.TV Presented by X" -> "Twins.TV". */
+        fun cleanName(s: String): String = s.replace(sponsor, "").trim().trimEnd(',', '-').trim()
     }
 }

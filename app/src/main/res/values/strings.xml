@@ -1,4 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name">Matchday</string>
+    <string name="widget_small_name">Next game</string>
+    <string name="widget_small_desc">Your next pinned game and whether you can watch it</string>
+    <string name="widget_wide_name">Next game, wide</string>
+    <string name="widget_wide_desc">Your next pinned game, its network and the game after it</string>
 </resources>
