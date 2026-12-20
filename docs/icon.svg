@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="176" height="176" viewBox="0 0 176 176" role="img" aria-label="Matchday icon: ticket stub with a play triangle">
+  <rect width="176" height="176" rx="40" fill="#14213D"/>
+  <rect x="32" y="52" width="112" height="72" rx="12" fill="#FCA311"/>
+  <circle cx="32" cy="88" r="11" fill="#14213D"/>
+  <circle cx="144" cy="88" r="11" fill="#14213D"/>
+  <polygon points="78,69 78,107 110,88" fill="#14213D"/>
+</svg>
