@@ -1,6 +1,8 @@
 # Changelog
 
-## Unreleased: Phase 2
+## 1.0.0-beta.2 (2026-12-20)
+
+Phase 2, tested on a Samsung Galaxy Z Fold 8 (widgets and live MLB games not yet tested on the phone).
 
 ### Leagues
 - MLB, from MLB's own schedule feed (statsapi.mlb.com). Team networks, local over-the-air stations and
