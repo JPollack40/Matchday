@@ -3,8 +3,9 @@
 Matchday answers "where can I watch this, and do I already have it?" for sports events. It is a
 personal Android app for one person and a few friends: sideloaded, no store listing.
 
-Status: not built yet. This file is a starting point; the build fills in features, building and
-releases.
+Status: Phase 1 (NFL, NHL, UFC) in testing. The plan is in [docs/PLAN.md](docs/PLAN.md); building
+and releases are in [RELEASES.md](RELEASES.md); the services table is explained in
+[docs/SERVICES.md](docs/SERVICES.md).
 
 ## Privacy
 
@@ -13,9 +14,11 @@ local teams and your pinned teams are stored only in the app's private storage o
 
 To show schedules it downloads public schedule data from sports data providers, and it downloads
 its services table from this GitHub repo. Those servers see your IP address, as any website does.
-Nothing about your choices is sent to them.
+Nothing about your choices is sent to them. Team logos load from the leagues' image servers.
 
-Check this section against what the app really does before the first release.
+To label the "Watch on ..." buttons, Matchday checks on the phone which services' apps are
+installed. That check never leaves the phone. "Add to calendar" opens your calendar app with the
+event filled in; Matchday never reads your calendar. Alerts are scheduled on the phone.
 
 ## Disclaimer
 

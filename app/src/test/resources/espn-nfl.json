@@ -1,0 +1,9 @@
+{"events":[{"id":"401","date":"2026-12-20T18:00Z","name":"Baltimore Ravens at Pittsburgh Steelers","status":{"type":{"name":"STATUS_SCHEDULED","state":"pre","completed":false,"shortDetail":"12/20 - 1:00 PM EST"}},
+ "competitions":[{"venue":{"fullName":"Acrisure Stadium","address":{"city":"Pittsburgh","state":"PA"}},
+  "competitors":[
+   {"homeAway":"home","team":{"abbreviation":"PIT","displayName":"Pittsburgh Steelers","shortDisplayName":"Steelers","color":"000000","alternateColor":"ffb612","logo":"https://example.invalid/pit.png"},"records":[{"type":"total","summary":"9-5"}],"score":"0"},
+   {"homeAway":"away","team":{"abbreviation":"BAL","displayName":"Baltimore Ravens","shortDisplayName":"Ravens","color":"29126f","alternateColor":"000000"},"records":[{"name":"overall","type":"total","summary":"8-5-1"}],"score":"0"}],
+  "broadcasts":[{"market":"national","names":["CBS"]}],
+  "geoBroadcasts":[{"type":{"shortName":"TV"},"market":{"type":"National"},"media":{"shortName":"CBS"},"region":"us"}],
+  "odds":[{"provider":{"name":"ExampleBook"},"details":"PIT -3","overUnder":42.5,"spread":-3}],
+  "tickets":[{"summary":"Tickets as low as $1"}]}]}]}

@@ -1,0 +1,5 @@
+{"gameWeek":[{"date":"2026-12-22","games":[{"id":2026020600,"startTimeUTC":"2026-12-23T00:00:00Z","gameState":"FUT","gameScheduleState":"OK","venue":{"default":"PPG Paints Arena"},
+ "tvBroadcasts":[{"market":"H","countryCode":"US","network":"SN-PIT"},{"market":"N","countryCode":"CA","network":"SN"}],
+ "awayTeam":{"abbrev":"BUF","commonName":{"default":"Sabres"},"placeName":{"default":"Buffalo"}},
+ "homeTeam":{"abbrev":"PIT","commonName":{"default":"Penguins"},"placeName":{"default":"Pittsburgh"}}}]}],
+ "oddsPartners":[{"name":"ExampleBook","siteUrl":"https://example.invalid"}]}

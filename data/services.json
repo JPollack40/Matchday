@@ -1,0 +1,1714 @@
+{
+ "$comment": "Matchday services table: which service carries which network. The app downloads this file from GitHub at launch, so edits here reach every phone without a release. Check each row against a current source and update 'checked'. Never add sportsbook apps or betting content. See docs/SERVICES.md.",
+ "schema": 1,
+ "version": 1,
+ "updated": "2026-12-20",
+ "services": [
+  {
+   "id": "antenna",
+   "name": "Antenna",
+   "kind": "antenna",
+   "checked": "2026-12-20",
+   "notes": "Free local broadcast stations (CBS, FOX, NBC, ABC affiliates and the local NHL stations marked OTA below)."
+  },
+  {
+   "id": "paramount_plus",
+   "name": "Paramount+",
+   "kind": "app",
+   "package": "com.cbs.app",
+   "web": "https://www.paramountplus.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.paramountplus.com/sneak-peak/is-ufc-still-pay-per-view-2026/",
+   "notes": "Essential and Premium both include UFC and Zuffa Boxing with no pay-per-view. Only Premium includes the live local CBS station. Homepage data showed trialPeriod: null on 2026-12-20, so no trial is recorded."
+  },
+  {
+   "id": "fox_one",
+   "name": "FOX One",
+   "kind": "app",
+   "package": "com.fox.foxone",
+   "web": "https://www.fox.com/",
+   "trial": {
+    "text": "3-day free trial (not all plans have a trial)",
+    "confirmed": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "source": "https://www.fox.com/",
+   "notes": "fox.com FAQ lists local FOX stations, FOX Network, FS1, FS2, FOX Deportes and BTN. Some third-party sites still say 7 days. FOX's own page says 3."
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "kind": "app",
+   "package": "com.peacocktv.peacockandroid",
+   "web": "https://www.peacocktv.com/",
+   "trial": {
+    "text": "7-day free trial of Peacock Premium / Premium Plus",
+    "confirmed": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "source": "https://www.peacocktv.com/channels/nbc-local",
+   "notes": "Premium Plus is needed for the 24/7 live local NBC channel. NBC Sports Philadelphia and NBC Sports California are separate monthly RSN add-ons on top of Select, Premium or Premium Plus, sold by home ZIP code (https://www.peacocktv.com/sports/nbcsports-philadelphia)."
+  },
+  {
+   "id": "espn",
+   "name": "ESPN (ESPN Select / ESPN Unlimited)",
+   "kind": "app",
+   "package": "com.espn.score_center",
+   "web": "https://plus.espn.com/",
+   "checked": "2026-12-20",
+   "source": "https://plus.espn.com/nhl",
+   "notes": "ESPN Select = the old ESPN+ content (includes NHL Power Play). ESPN Unlimited = Select plus live ESPN networks and ABC. No standalone trial found. plus.espn.com offered a 1-month ESPN Unlimited trial only to new MLB.TV buyers, which is not recorded as a general trial. MLB.TV is sold through ESPN in 2026."
+  },
+  {
+   "id": "prime_video",
+   "name": "Prime Video",
+   "kind": "app",
+   "package": "com.amazon.avod.thirdpartyclient",
+   "web": "https://www.primevideo.com/",
+   "trial": {
+    "text": "Free 30-day trial of Amazon Prime",
+    "confirmed": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "TNF, Black Friday, Christmas Eve and one Wild Card game. Also NHL regional: Ducks, Stars and Kraken are included with Prime. Hurricanes, Blue Jackets, Wild and Blues are separate team subscriptions sold in Prime Video."
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "kind": "app",
+   "package": "com.netflix.mediaclient",
+   "web": "https://www.netflix.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "2026 NFL: Week 1 (Australia), Thanksgiving Eve, two Christmas Day games, Week 18. These also air OTA in the teams' home markets. No trial found on netflix.com."
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "kind": "app",
+   "package": "com.google.android.youtube",
+   "web": "https://www.youtube.com/",
+   "checked": "2026-12-20",
+   "source": "https://support.google.com/youtubetv/answer/15138104?hl=en",
+   "notes": "Sells NFL Sunday Ticket as a standalone Primetime Channel. A free YouTube NFL game in 2026 is NOT confirmed (a Puck report says YouTube may sit 2026 out)."
+  },
+  {
+   "id": "nfl_plus",
+   "name": "NFL+ (NFL app)",
+   "kind": "app",
+   "package": "com.gotv.nflgamecenter.us.lite",
+   "web": "https://www.nfl.com/plus",
+   "checked": "2026-12-20",
+   "source": "https://www.nfl.com/plus",
+   "notes": "Play title is just 'NFL'. nfl.com/plus advertises live local and primetime games on mobile, NFL Network and (Premium) NFL RedZone. No trial text found."
+  },
+  {
+   "id": "nhl_app",
+   "name": "NHL app",
+   "kind": "app",
+   "package": "com.nhl.gc1112.free",
+   "web": "https://www.nhl.com/",
+   "checked": "2026-12-20",
+   "source": "https://play.google.com/store/apps/details?id=com.nhl.gc1112.free&hl=en_US",
+   "notes": "Scores and schedule app. Out-of-market NHL streaming in the US is NHL Power Play in the ESPN app, not the NHL app."
+  },
+  {
+   "id": "mlb_app",
+   "name": "MLB app",
+   "kind": "app",
+   "package": "com.bamnetworks.mobile.android.gameday.atbat",
+   "web": "https://www.mlb.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.espn.com/mlb/story/_/id/47889399/mlbtv-espn-subscription-cost-game-coverage-facts",
+   "notes": "MLB.TV is bought from ESPN in 2026 but can be watched in the MLB app after account linking. The MLB app also hosts Detroit SportsNet (Red Wings) in-market streaming."
+  },
+  {
+   "id": "nbc_sports",
+   "name": "NBC Sports app",
+   "kind": "app",
+   "package": "air.com.nbcuni.com.nbcsports.liveextra",
+   "web": "https://www.nbcsports.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Listed for NBCSP/NBCSCA as a TV-provider sign-in option. Peacock is the direct-to-consumer route. Low priority."
+  },
+  {
+   "id": "apple_tv",
+   "name": "Apple TV",
+   "kind": "app",
+   "package": "com.apple.atve.androidtv.appletv",
+   "web": "https://tv.apple.com/",
+   "trial": {
+    "text": "7 days free",
+    "confirmed": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "source": "https://www.mlb.com/news/press-release-2026-mlb-season-opens-with-full-slate-of-national-games",
+   "notes": "MLB Friday Night Baseball. Package name contains 'androidtv' but the Play title is 'Apple TV: Shows, Movies & More', the single listing on Play. The MLB source is from a search result and the page was not opened."
+  },
+  {
+   "id": "hbo_max",
+   "name": "HBO Max",
+   "kind": "app",
+   "package": "com.wbd.stream",
+   "web": "https://www.hbomax.com/",
+   "checked": "2026-12-20",
+   "source": "https://help.hbomax.com/us/Answer/detail/000002560",
+   "notes": "Live sports (TNT, TBS, truTV) are included only with the Standard and Premium plans, not Basic with Ads. com.hbo.hbonow returns 404. No trial text found."
+  },
+  {
+   "id": "disney_plus",
+   "name": "Disney+",
+   "kind": "app",
+   "package": "com.disney.disneyplus",
+   "web": "https://www.disneyplus.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/news/espn-announces-national-tv-schedule-for-2026-27-season",
+   "notes": "Streams the 47 ESPN+ NHL games. ESPN's page says that needs a linked ESPN Select subscription."
+  },
+  {
+   "id": "hulu",
+   "name": "Hulu",
+   "kind": "app",
+   "package": "com.hulu.plus",
+   "web": "https://www.hulu.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/news/espn-announces-national-tv-schedule-for-2026-27-season",
+   "notes": "Streams the 47 ESPN+ NHL games. Which Hulu plan is needed is unverified (probably the Disney+/Hulu/ESPN bundle). The standalone Hulu trialOffer field was empty on hulu.com/welcome. Same app as Hulu + Live TV."
+  },
+  {
+   "id": "dazn",
+   "name": "DAZN",
+   "kind": "app",
+   "package": "com.dazn",
+   "web": "https://www.dazn.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/07/29/dazn-to-become-exclusive-dtc-streaming-home-of-yes-network-msg-networks-gotham-app-to-shut-down/",
+   "notes": "Hosts MSG+ (Rangers, Islanders, Devils, Sabres) in-market, replacing the Gotham Sports app, which is shut down. Also the LA Kings' in-market streaming home. The source is from a search result and the page was not opened. The MSG/DAZN move was also stated in the SMW and LiveSportsOnTV guides that were read."
+  },
+  {
+   "id": "snp_360",
+   "name": "SNP 360 (SportsNet Pittsburgh)",
+   "kind": "app",
+   "package": "com.sportsnetpittsburgh.app",
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Penguins in-market."
+  },
+  {
+   "id": "nesn_360",
+   "name": "NESN 360",
+   "kind": "app",
+   "package": "com.nesn.nesnplayer",
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Bruins in-market. com.nesn.nesnplayer is the phone/tablet listing. com.nesn.androidtv is the TV listing (also titled 'NESN 360')."
+  },
+  {
+   "id": "monumental_plus",
+   "name": "Monumental+",
+   "kind": "app",
+   "package": "com.mse.monumentalnetworks",
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Capitals in-market. com.mse.monumentalnetworks is the phone/tablet listing. com.mse.monumentalsnetwork is the TV listing. SMW says Monumental+ is also on DAZN."
+  },
+  {
+   "id": "chsn",
+   "name": "CHSN (Chicago Sports Network)",
+   "kind": "app",
+   "package": "com.chsn",
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Blackhawks in-market."
+  },
+  {
+   "id": "altitude_plus",
+   "name": "Altitude+",
+   "kind": "app",
+   "package": "com.altitudeplus",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "Avalanche in-market."
+  },
+  {
+   "id": "panthers_plus",
+   "name": "Panthers Plus",
+   "kind": "app",
+   "package": "com.panthersplus",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "Florida Panthers in-market (SMW calls it Panthers+, LiveSportsOnTV calls it PanthersPlus.TV)."
+  },
+  {
+   "id": "knighttime_plus",
+   "name": "KnightTime+",
+   "kind": "app",
+   "package": "com.vgk.knighttime",
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "Golden Knights in-market."
+  },
+  {
+   "id": "mammoth_app",
+   "name": "Utah Mammoth app (Mammoth+)",
+   "kind": "app",
+   "package": "com.nhl.utah.app",
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/utah/fans/app",
+   "notes": "The team app page shows a 'Utah Mammoth Plus Streaming' screenshot. A Deseret News summary from search (page not opened) says to sign up at mammothplus.com and open Mammoth+ from the app menu. SEG+ is also named as a route."
+  },
+  {
+   "id": "preds_tv",
+   "name": "Nashville Predators streaming app (PredsTV)",
+   "kind": "app",
+   "package": "com.nhl.predators",
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/predators/",
+   "notes": "The Play description reads 'Watch Nashville Predators games... official streaming app... In partnership with Scripps Sports'. The Play page showed no Phone/Tablet device tag, so it may be TV-first. com.nhl.predators.app is the separate team news app. Phone support is unverified."
+  },
+  {
+   "id": "lightning_app",
+   "name": "Tampa Bay Lightning app",
+   "kind": "app",
+   "package": "com.nhl.lightning.app",
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/lightning/news/how-to-watch-the-lightning-for-the-2026-27-season-tv-channel-streaming-info-and-more",
+   "notes": "Season streaming subscription inside the team app, available throughout the broadcast territory."
+  },
+  {
+   "id": "youtube_tv",
+   "name": "YouTube TV",
+   "kind": "bundle",
+   "package": "com.google.android.apps.youtube.unplugged",
+   "web": "https://tv.youtube.com/",
+   "checked": "2026-12-20",
+   "source": "https://tv.youtube.com/welcome/",
+   "notes": "The base lineup on tv.youtube.com/welcome includes ABC, CBS, FOX, NBC, ESPN, ESPN 2, TNT, TruTV, TBS, NFL Network and NBCSN. NFL RedZone is in the Sports Plus add-on. NHL Network is NOT in the lineup. The page only says 'start a free trial if it's available', so the trial is unverified."
+  },
+  {
+   "id": "hulu_live",
+   "name": "Hulu + Live TV",
+   "kind": "bundle",
+   "package": "com.hulu.plus",
+   "web": "https://www.hulu.com/live-tv",
+   "trial": {
+    "text": "3-day free trial",
+    "confirmed": "2026-12-20"
+   },
+   "checked": "2026-12-20",
+   "source": "https://www.hulu.com/guides/hulu-live-tv-channels",
+   "notes": "Includes Disney+ and ESPN (hulu.com/live-tv). The channel guide lists ESPN, ESPN2, TNT, TruTV, NFL Network and locals. NHL Network is NOT listed. Uses the same app as Hulu. Now run by Fubo after the Oct 2025 combination."
+  },
+  {
+   "id": "fubo",
+   "name": "Fubo",
+   "kind": "bundle",
+   "package": "tv.fubo.mobile",
+   "web": "https://www.fubo.tv/",
+   "checked": "2026-12-20",
+   "source": "https://www.fubo.tv/welcome/channels",
+   "notes": "fubo.tv/welcome (2026-12-20) says 'While we do not have free trial available right now'. Carries NHL Network, NFL Network, ESPN and locals. No TNT, TBS or truTV (no Warner Bros. Discovery networks: https://www.directv.com/insider/best-live-tv-streaming-services). Plan tier per channel was not readable from the page."
+  },
+  {
+   "id": "sling",
+   "name": "Sling TV",
+   "kind": "bundle",
+   "package": "com.sling",
+   "web": "https://www.sling.com/",
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/sling-orange-vs-sling-blue",
+   "notes": "Orange: ESPN, ESPN2, TNT, TBS. Blue: TNT, TBS, truTV, NFL Network, FS1, FOX/NBC/ABC in select markets. No CBS on any plan. Trial unverified."
+  },
+  {
+   "id": "directv",
+   "name": "DIRECTV (DIRECTV STREAM)",
+   "kind": "bundle",
+   "package": "com.att.tv",
+   "web": "https://www.directv.com/",
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/stream-sports-with-mysports/",
+   "notes": "Play title is 'DIRECTV: TV & Movie Streaming'. com.directv.dvrscheduler returns 404. The MySports genre pack includes locals (where available), ESPN, ESPN2, TNT, truTV, TBS, NFL Network, NHL Network and ESPN Unlimited. RSNs come with the MyHome Team add-on, or Choice and above. Trial unverified."
+  },
+  {
+   "id": "nfl_sunday_ticket",
+   "name": "NFL Sunday Ticket",
+   "kind": "app",
+   "package": "com.google.android.youtube",
+   "web": "https://tv.youtube.com/learn/nflsundayticket/",
+   "note": "Out-of-market Sunday afternoon NFL games, in the YouTube or YouTube TV app",
+   "checked": "2026-12-20",
+   "source": "https://support.google.com/youtubetv/answer/15138104?hl=en"
+  }
+ ],
+ "networks": [
+  {
+   "id": "cbs",
+   "name": "CBS",
+   "aliases": [
+    "CBS"
+   ],
+   "kind": "broadcast",
+   "carriers": [
+    {
+     "service": "antenna"
+    },
+    {
+     "service": "paramount_plus",
+     "plan": "Paramount+ Premium (live local CBS)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports or a Signature package (locals where available)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.paramountplus.com/sneak-peak/is-ufc-still-pay-per-view-2026/",
+   "notes": "No CBS on Sling. Bundle carriage comes from the lineups on tv.youtube.com/welcome/, hulu.com/guides/hulu-live-tv-channels and fubo.tv/welcome/channels. Local affiliate availability varies by market."
+  },
+  {
+   "id": "fox",
+   "name": "FOX",
+   "aliases": [
+    "Fox"
+   ],
+   "kind": "broadcast",
+   "carriers": [
+    {
+     "service": "antenna"
+    },
+    {
+     "service": "fox_one",
+     "plan": "FOX One (local FOX station)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue (select markets)"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports or a Signature package (locals where available)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.fox.com/"
+  },
+  {
+   "id": "nbc",
+   "name": "NBC",
+   "aliases": [
+    "NBC"
+   ],
+   "kind": "broadcast",
+   "carriers": [
+    {
+     "service": "antenna"
+    },
+    {
+     "service": "peacock",
+     "plan": "Peacock Premium (NBC NFL games stream on Peacock); Premium Plus for 24/7 local NBC"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue (select markets)"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports or a Signature package (locals where available)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "SVG: 'Peacock streams all NBC NFL games'. Premium Plus is needed for the 24/7 local channel (peacocktv.com/channels/nbc-local)."
+  },
+  {
+   "id": "abc",
+   "name": "ABC",
+   "aliases": [
+    "ABC"
+   ],
+   "kind": "broadcast",
+   "carriers": [
+    {
+     "service": "antenna"
+    },
+    {
+     "service": "espn",
+     "plan": "ESPN Unlimited"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue (select markets)"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports or a Signature package (locals where available)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://plus.espn.com/nhl",
+   "notes": "ESPN Unlimited streams ESPN/ABC games, with local blackout rules. ABC Hockey Saturday starts 2027-01-16, so 'ABC' did not appear in the Oct-Dec NHL feed sample."
+  },
+  {
+   "id": "espn",
+   "name": "ESPN",
+   "aliases": [
+    "ESPN"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "espn",
+     "plan": "ESPN Unlimited"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV (includes ESPN)"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Orange"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports (also includes ESPN Unlimited)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://plus.espn.com/nhl"
+  },
+  {
+   "id": "espn2",
+   "name": "ESPN2",
+   "aliases": [
+    "ESPN2"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "espn",
+     "plan": "ESPN Unlimited"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Orange"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/sling-orange-vs-sling-blue",
+   "notes": "ESPN2 appears in the YouTube TV, Hulu guide and Fubo lineups. That ESPN Unlimited includes ESPN2 is inferred from 'live ESPN networks' and is not quoted."
+  },
+  {
+   "id": "espnplus",
+   "name": "ESPN+",
+   "aliases": [
+    "ESPN+"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "espn",
+     "plan": "ESPN Select or ESPN Unlimited"
+    },
+    {
+     "service": "disney_plus",
+     "plan": "With a linked ESPN Select subscription"
+    },
+    {
+     "service": "hulu"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://plus.espn.com/nhl",
+   "notes": "ESPN+ is now branded ESPN Select inside the ESPN app. Hulu Live includes ESPN Select (directv.com insider)."
+  },
+  {
+   "id": "hulu",
+   "name": "Hulu",
+   "aliases": [
+    "HULU"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "hulu",
+     "verified": false
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV (includes ESPN Select)"
+    },
+    {
+     "service": "espn",
+     "plan": "ESPN Select or ESPN Unlimited"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/news/espn-announces-national-tv-schedule-for-2026-27-season",
+   "notes": "Always paired with ESPN+ and Disney+ in the feed (same 24 games in sample). NHL.com: the 47 matchups 'can be streamed on ESPN+, Disney+ and Hulu'. The required Hulu plan is unverified."
+  },
+  {
+   "id": "disneyplus",
+   "name": "Disney+",
+   "aliases": [
+    "Disney+"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "disney_plus",
+     "plan": "With a linked ESPN Select subscription"
+    },
+    {
+     "service": "espn",
+     "plan": "ESPN Select or ESPN Unlimited"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://plus.espn.com/nhl"
+  },
+  {
+   "id": "tnt",
+   "name": "TNT",
+   "aliases": [
+    "TNT"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "hbo_max",
+     "plan": "HBO Max Standard or Premium (not Basic with Ads)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Orange or Sling Blue"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://help.hbomax.com/us/Answer/detail/000002560",
+   "notes": "Not on Fubo."
+  },
+  {
+   "id": "trutv",
+   "name": "truTV",
+   "aliases": [
+    "truTV"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "hbo_max",
+     "plan": "HBO Max Standard or Premium (not Basic with Ads)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://help.hbomax.com/us/Answer/detail/000002560",
+   "notes": "Not on Fubo. TNT NHL games are simulcast on truTV and stream on HBO Max."
+  },
+  {
+   "id": "hbo_max",
+   "name": "HBO Max",
+   "aliases": [
+    "HBO MAX"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "hbo_max",
+     "plan": "HBO Max Standard or Premium (not Basic with Ads)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://help.hbomax.com/us/Answer/detail/000002560"
+  },
+  {
+   "id": "nhln",
+   "name": "NHL Network",
+   "aliases": [
+    "NHLN"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    },
+    {
+     "service": "sling",
+     "plan": "Sports Extra add-on",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.directv.com/insider/stream-sports-with-mysports/",
+   "notes": "NHL Network is not in the YouTube TV or Hulu + Live TV lineups. Sling Sports Extra carriage comes from a search summary of goal.com only. The NHL Network game is not on NHL Power Play in those areas (LiveSportsOnTV)."
+  },
+  {
+   "id": "prime_video",
+   "name": "Prime Video",
+   "aliases": [
+    "Prime Video"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "prime_video",
+     "plan": "Amazon Prime / Prime Video membership"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "NFL use. Prime games also air OTA in both home markets. For the NHL regional use of the same string, see the rsn entry below. NHL feed also sends Prime Video as a regional (H/A) network for DAL, SEA, ANA: Feed sample: DAL 28, SEA 30, ANA 36 games. Stars: Prime membership at no extra charge (fox4news.com). Kraken: team release says Prime members, no extra subscription."
+  },
+  {
+   "id": "netflix",
+   "name": "Netflix",
+   "aliases": [
+    "Netflix"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "netflix",
+     "plan": "Any Netflix plan"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "'Any plan' is an assumption: no tier restriction was seen. These games also air OTA in home markets."
+  },
+  {
+   "id": "peacock",
+   "name": "Peacock",
+   "aliases": [
+    "Peacock"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "peacock",
+     "plan": "Peacock Premium or Premium Plus"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsvideo.org/2026/05/15/nfl-broadcast-schedule-roundup-breaking-down-cbs-espn-fox-nbc-netflix-and-prime-lineups/",
+   "notes": "Exclusive primetime game 2027-01-02. The Premium tier requirement comes from search-summarised sources."
+  },
+  {
+   "id": "youtube",
+   "name": "YouTube",
+   "aliases": [
+    "YouTube"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "youtube",
+     "plan": "Free on YouTube (if a game is scheduled)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "verified": false,
+   "source": "https://support.google.com/youtubetv/answer/15138104?hl=en",
+   "notes": "No 2026 YouTube-exclusive NFL game was confirmed. Keep it as a fallback mapping only."
+  },
+  {
+   "id": "nfl_net",
+   "name": "NFL Network",
+   "aliases": [
+    "NFL Net"
+   ],
+   "kind": "cable",
+   "carriers": [
+    {
+     "service": "nfl_plus",
+     "plan": "NFL+ (base or Premium)"
+    },
+    {
+     "service": "youtube_tv",
+     "plan": "Base plan"
+    },
+    {
+     "service": "hulu_live",
+     "plan": "Hulu + Live TV"
+    },
+    {
+     "service": "fubo"
+    },
+    {
+     "service": "sling",
+     "plan": "Sling Blue"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://thestreamable.com/sling-orange-vs-sling-blue",
+   "notes": "NFL Network has 7 live 2026 games (SVG). nfl.com/plus advertises NFL Network. That both NFL+ tiers include it comes from a Streamable summary."
+  },
+  {
+   "id": "nflplus",
+   "name": "NFL+",
+   "aliases": [
+    "NFL+"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "nfl_plus",
+     "plan": "NFL+ (live local and primetime games on mobile only)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nfl.com/plus",
+   "notes": "Live games are mobile-only and based on location."
+  },
+  {
+   "id": "paramountplus",
+   "name": "Paramount+",
+   "aliases": [
+    "Paramount+"
+   ],
+   "kind": "streaming",
+   "carriers": [
+    {
+     "service": "paramount_plus",
+     "plan": "Paramount+ Essential or Premium (UFC and Zuffa Boxing included, no PPV)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.paramountplus.com/sneak-peak/is-ufc-still-pay-per-view-2026/",
+   "notes": "Select UFC events are simulcast on CBS."
+  },
+  {
+   "id": "sn_pit",
+   "name": "SportsNet Pittsburgh",
+   "aliases": [
+    "SN-PIT"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "PIT"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "snp_360",
+     "plan": "SNP 360 subscription (in-market)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Regional (ZIP-dependent)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "SportsNet Pittsburgh is in the Fubo lineup data. Other bundles are unverified."
+  },
+  {
+   "id": "msg",
+   "name": "MSG",
+   "aliases": [
+    "MSG",
+    "MSG 2"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "NYR",
+     "NJD"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "dazn",
+     "plan": "MSG+ on DAZN (in-market)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Feed: mostly NYR, plus a few NJD games. 'MSG 2' is a feed string not in the brief. Bundle carriage is unverified."
+  },
+  {
+   "id": "msgsn",
+   "name": "MSGSN",
+   "aliases": [
+    "MSGSN",
+    "MSGSN2"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "NYI",
+     "NJD",
+     "NYR"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "dazn",
+     "plan": "MSG+ on DAZN (in-market)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "MSG Sportsnet: mainly NYI and NJD, with 3 NYR overflow games in the sample."
+  },
+  {
+   "id": "msg_b",
+   "name": "MSG-B",
+   "aliases": [
+    "MSG-B"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "BUF"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "dazn",
+     "plan": "MSG+ on DAZN (in-market)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "MSG Buffalo. Fubo carriage is mentioned in an older NHL.com piece and is unverified."
+  },
+  {
+   "id": "nesn",
+   "name": "NESN",
+   "aliases": [
+    "NESN"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "BOS"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "nesn_360",
+     "plan": "NESN 360 (in-market)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Regional (ZIP-dependent)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide"
+  },
+  {
+   "id": "mnmt",
+   "name": "MNMT",
+   "aliases": [
+    "MNMT",
+    "MNMT2"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "WSH"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "monumental_plus",
+     "plan": "Monumental+ (in-market)"
+    },
+    {
+     "service": "dazn",
+     "plan": "Monumental+ via DAZN",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "'MNMT2' is a feed string not in the brief. The DAZN route is stated by SMW only."
+  },
+  {
+   "id": "cbjhn",
+   "name": "CBJHN",
+   "aliases": [
+    "CBJHN"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CBJ"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "fubo",
+     "plan": "Regional (home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "Choice or higher (home territory)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Blue Jackets Hockey Network (linear). Also on Spectrum and U-verse."
+  },
+  {
+   "id": "cbjnhl",
+   "name": "CBJNHL",
+   "aliases": [
+    "CBJNHL"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CBJ"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "prime_video",
+     "plan": "Blue Jackets team subscription in Prime Video (separate purchase)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/news/prime-video-to-stream-nhl-games-in-6-local-markets",
+   "notes": "Always listed alongside CBJHN for the same games. That *NHL codes mean the Prime Video team stream is inferred, not documented."
+  },
+  {
+   "id": "hhn",
+   "name": "HHN",
+   "aliases": [
+    "HHN"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CAR"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "fubo",
+     "plan": "Regional (home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "Choice or higher (home territory)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Hurricanes Hockey Network."
+  },
+  {
+   "id": "carnhl",
+   "name": "CARNHL",
+   "aliases": [
+    "CARNHL"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CAR"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "prime_video",
+     "plan": "Hurricanes team subscription in Prime Video (separate purchase, Prime not required)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/news/prime-video-to-stream-nhl-games-in-6-local-markets",
+   "notes": "Mapping to Prime Video is inferred, as for CBJNHL."
+  },
+  {
+   "id": "wral",
+   "name": "WRAL",
+   "aliases": [
+    "WRAL"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CAR"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "Local OTA station (WRAL and FOX 50, about 10 games)."
+  },
+  {
+   "id": "minnhl",
+   "name": "MINNHL",
+   "aliases": [
+    "MINNHL"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "MIN"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "prime_video",
+     "plan": "Wild team subscription in Prime Video (separate purchase)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Mapping to Prime Video is inferred."
+  },
+  {
+   "id": "wildplus",
+   "name": "Wild+",
+   "aliases": [
+    "Wild+"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "MIN"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "fubo",
+     "plan": "Regional (home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "Choice or higher (home territory)"
+    },
+    {
+     "service": "prime_video",
+     "plan": "Wild+ team subscription in Prime Video"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Wild+ is the linear team channel (DirecTV 668). It does not have its own Android app: the stream is inside Prime Video."
+  },
+  {
+   "id": "bnplus",
+   "name": "BN+",
+   "aliases": [
+    "BN+",
+    "STLNHL"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "STL"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "prime_video",
+     "plan": "Blue Note+ team subscription in Prime Video (separate purchase)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Regional (home territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "Choice or higher (home territory)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "The feed emits both BN+ (Blue Note+, linear) and STLNHL for the same games. 'BN+' is not in the brief. Which string means Prime is inferred."
+  },
+  {
+   "id": "dsn",
+   "name": "DSN",
+   "aliases": [
+    "DSN"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "DET"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "mlb_app",
+     "plan": "Detroit SportsNet subscription (DSN tab in the MLB app), or TV-provider sign-in"
+    },
+    {
+     "service": "directv",
+     "plan": "Expected carrier",
+     "verified": false
+    },
+    {
+     "service": "fubo",
+     "plan": "Expected carrier",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "The provider list (Xfinity, Spectrum, DIRECTV, DIRECTV STREAM, Fubo, U-verse) was 'expected' per mlb.com/news/red-wings-2026-27-season-broadcast-details-on-detroit-sportsnet, which was seen only as a search summary."
+  },
+  {
+   "id": "kdfw_4",
+   "name": "KDFW 4",
+   "aliases": [
+    "KDFW 4",
+    "KDFI"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "DAL"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "FOX 4 (KDFW) and FOX 4+ (KDFI), 17 games OTA. 'KDFI' is not in the brief."
+  },
+  {
+   "id": "chsn",
+   "name": "CHSN",
+   "aliases": [
+    "CHSN",
+    "CHSN+"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CHI"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "chsn",
+     "plan": "CHSN app subscription (in-market)"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports + MyHome Team add-on"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "DirecTV MyHome Team carriage of Chicago Sports Network comes from directv.com/insider/best-live-tv-streaming-services. 'CHSN+' is not in the brief."
+  },
+  {
+   "id": "kong",
+   "name": "KONG",
+   "aliases": [
+    "KONG",
+    "KING"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "SEA"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    },
+    {
+     "service": "prime_video",
+     "plan": "Included with Prime (in-market)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "KONG (59 games) and KING 5 (18 simulcasts) are TEGNA OTA stations. 'KING' is not in the brief."
+  },
+  {
+   "id": "scripps",
+   "name": "SCRIPPS",
+   "aliases": [
+    "SCRIPPS"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "FLA",
+     "NSH",
+     "VGK"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "The Spot (Scripps OTA station in each market)"
+    },
+    {
+     "service": "panthers_plus",
+     "plan": "FLA only"
+    },
+    {
+     "service": "preds_tv",
+     "plan": "NSH only"
+    },
+    {
+     "service": "knighttime_plus",
+     "plan": "VGK only"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "One code covers three teams. The app should pick the streaming app by team. FLA: The Spot South Florida 39. NSH: The Spot Nashville 28. VGK: The Spot Vegas 34."
+  },
+  {
+   "id": "the_spot",
+   "name": "The Spot",
+   "aliases": [
+    "The Spot"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "TBL"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "WXTP-TV 66.1"
+    },
+    {
+     "service": "lightning_app",
+     "plan": "Season subscription (broadcast territory)"
+    },
+    {
+     "service": "directv",
+     "plan": "DirecTV / DirecTV Stream channel 66"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.nhl.com/lightning/news/how-to-watch-the-lightning-for-the-2026-27-season-tv-channel-streaming-info-and-more"
+  },
+  {
+   "id": "utah16",
+   "name": "Utah16",
+   "aliases": [
+    "Utah16",
+    "Mammoth+"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "UTA"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "Utah 16 (KUPX)"
+    },
+    {
+     "service": "mammoth_app",
+     "plan": "Mammoth+ subscription"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "The feed emits both strings for the same games."
+  },
+  {
+   "id": "abtv",
+   "name": "ABTV",
+   "aliases": [
+    "ABTV"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "LAK"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "dazn",
+     "plan": "Kings in-market package"
+    },
+    {
+     "service": "directv",
+     "plan": "Channel 692 (regional)"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.livesportsontv.com/news/nhl-local-tv-streaming-guide",
+   "notes": "Angels Broadcast Television. The DirecTV channel comes from a search summary of sportsvideo.org."
+  },
+  {
+   "id": "foxlaplus",
+   "name": "FOXLA+",
+   "aliases": [
+    "FOXLA+",
+    "KTTV"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "ANA"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna",
+     "plan": "KTTV FOX 11 / KCOP (about 65 games simulcast)"
+    },
+    {
+     "service": "prime_video",
+     "plan": "Included with Prime (in-market)"
+    },
+    {
+     "service": "fubo",
+     "plan": "Regional",
+     "verified": false
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "Whether FOXLA+ itself is OTA is unclear. The Fubo carrier is from SMW ('Charter, Fubo')."
+  },
+  {
+   "id": "nbcsca",
+   "name": "NBCSCA",
+   "aliases": [
+    "NBCSCA"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "SJS"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "peacock",
+     "plan": "NBC Sports California add-on (needs Select, Premium or Premium Plus; home ZIP)"
+    },
+    {
+     "service": "nbc_sports",
+     "plan": "TV-provider sign-in"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.peacocktv.com/sports/nbcsports-california",
+   "notes": "Bundle carriage is unverified."
+  },
+  {
+   "id": "nbcsp",
+   "name": "NBCSP",
+   "aliases": [
+    "NBCSP",
+    "NBCSP+"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "PHI"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "peacock",
+     "plan": "NBC Sports Philadelphia add-on (needs Select, Premium or Premium Plus; home ZIP)"
+    },
+    {
+     "service": "nbc_sports",
+     "plan": "TV-provider sign-in"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.peacocktv.com/sports/nbcsports-philadelphia",
+   "notes": "'NBCSP+' is not in the brief. Bundle carriage is unverified."
+  },
+  {
+   "id": "alt",
+   "name": "ALT",
+   "aliases": [
+    "ALT",
+    "ALT2"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "COL"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "altitude_plus",
+     "plan": "Altitude+ (in-market)"
+    },
+    {
+     "service": "directv",
+     "plan": "MySports + MyHome Team add-on"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "DirecTV MyHome Team lists Altitude Sports (directv.com insider)."
+  },
+  {
+   "id": "ktvd",
+   "name": "KTVD",
+   "aliases": [
+    "KTVD",
+    "KUSA"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "COL"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    }
+   ],
+   "checked": "2026-12-20",
+   "source": "https://www.sportsmediawatch.com/2026/09/smw-faq-nhl-broadcasts-2026-27/",
+   "notes": "9NEWS (KUSA) and KTVD, 20 games OTA. Neither string is in the brief."
+  },
+  {
+   "id": "kstp",
+   "name": "KSTP",
+   "aliases": [
+    "KSTP",
+    "KSTC"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "MIN"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    }
+   ],
+   "checked": "2026-12-20",
+   "verified": false,
+   "source": "https://api-web.nhle.com/v1/schedule/2026-12-14",
+   "notes": "Seen in the feed for MIN. SMW says Wild OTA exists but names no station. These are Twin Cities broadcast stations (OTA assumed, not confirmed)."
+  },
+  {
+   "id": "wwho",
+   "name": "WWHO",
+   "aliases": [
+    "WWHO"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "CBJ"
+    ]
+   },
+   "carriers": [
+    {
+     "service": "antenna"
+    }
+   ],
+   "checked": "2026-12-20",
+   "verified": false,
+   "source": "https://api-web.nhle.com/v1/schedule/2026-12-14",
+   "notes": "Seen in the feed for CBJ. SMW says Blue Jackets OTA is 'planned, not yet announced'. OTA status is unconfirmed."
+  },
+  {
+   "id": "abc32",
+   "name": "ABC32",
+   "aliases": [
+    "ABC32"
+   ],
+   "kind": "rsn",
+   "rsn": {
+    "league": "nhl",
+    "teams": [
+     "STL"
+    ]
+   },
+   "carriers": [],
+   "checked": "2026-12-20",
+   "verified": false,
+   "source": "https://api-web.nhle.com/v1/schedule/2026-12-14",
+   "notes": "Seen in the feed for 4 STL games. No source found explaining it. Do not map it until it is confirmed."
+  }
+ ],
+ "outOfMarket": {
+  "nhl": [
+   {
+    "service": "espn",
+    "plan": "NHL Power Play (ESPN Select or ESPN Unlimited), 1,050+ out-of-market games",
+    "source": "https://plus.espn.com/nhl"
+   }
+  ],
+  "mlb": [
+   {
+    "service": "espn",
+    "plan": "MLB.TV (sold by ESPN in 2026)",
+    "source": "https://www.espn.com/mlb/story/_/id/47889399/mlbtv-espn-subscription-cost-game-coverage-facts"
+   },
+   {
+    "service": "mlb_app",
+    "plan": "MLB.TV (watch in MLB app after linking accounts)",
+    "source": "https://www.espn.com/mlb/story/_/id/47889399/mlbtv-espn-subscription-cost-game-coverage-facts"
+   }
+  ],
+  "nfl": [
+   {
+    "service": "nfl_sunday_ticket",
+    "plan": "NFL Sunday Ticket",
+    "source": "https://support.google.com/youtubetv/answer/15138104?hl=en"
+   }
+  ]
+ }
+}
