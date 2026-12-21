@@ -347,11 +347,15 @@ class NhlSource : ScheduleSource {
 
 // ---------------------------------------------------------------- UFC (ESPN)
 
-class EspnUfc : ScheduleSource {
-    override val league = League.UFC
+class EspnUfc : EspnMma(League.UFC)
 
+/** The PFL, from the same ESPN MMA feed as the UFC. */
+class EspnPfl : EspnMma(League.PFL)
+
+/** An MMA promotion on ESPN's feed (sports/mma/<league key>): one Game per fight card. */
+open class EspnMma(final override val league: League) : ScheduleSource {
     override fun fetch(start: Instant, end: Instant): FeedResult {
-        val url = "https://site.api.espn.com/apis/site/v2/sports/mma/ufc/scoreboard?dates=" +
+        val url = "https://site.api.espn.com/apis/site/v2/sports/mma/${league.key}/scoreboard?dates=" +
             "${espnDate.format(start)}-${espnDate.format(end.minusSeconds(1))}"
         return parse(JSONObject(Http.get(url)))
     }
@@ -402,8 +406,8 @@ class EspnUfc : ScheduleSource {
                     else -> GameState.SCHEDULED
                 }
                 Game(
-                    id = "ufc:${e.getString("id")}",
-                    league = League.UFC,
+                    id = "${league.key}:${e.getString("id")}",
+                    league = league,
                     start = bouts.minOf { it.start },
                     state = state,
                     statusText = when (state) { GameState.FINAL -> "Final"; GameState.LIVE -> "Live"; else -> "" },
@@ -414,7 +418,7 @@ class EspnUfc : ScheduleSource {
                     bouts = bouts,
                     fetchedAt = now,
                 )
-            }.onFailure { problems += "UFC event ${e.optString("id")}: ${it.message}" }.getOrNull()
+            }.onFailure { problems += "${league.label} event ${e.optString("id")}: ${it.message}" }.getOrNull()
         }
         return FeedResult(games, problems)
     }

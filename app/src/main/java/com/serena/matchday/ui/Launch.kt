@@ -38,8 +38,12 @@ object Launch {
         }
     }
 
-    fun label(ctx: Context, s: Service): String = when {
-        installed(ctx, s.pkg) -> "Watch on ${s.name}"
+    /**
+     * "Watch on X" only for a service you have and whose app is installed. An installed app is not a
+     * subscription (NFL Sunday Ticket lives in the YouTube app), so services you don't have say "Get".
+     */
+    fun label(ctx: Context, s: Service, mine: Boolean): String = when {
+        mine && installed(ctx, s.pkg) -> "Watch on ${s.name}"
         s.pkg != null -> "Get ${s.name}"
         else -> "Open ${s.name} website"
     }

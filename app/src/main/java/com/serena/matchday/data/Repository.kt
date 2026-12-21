@@ -48,7 +48,8 @@ class Repository(private val context: Context, val prefs: Prefs) {
     val nhl = NhlSource()
     val ufc = EspnUfc()
     val mlb = MlbSource()
-    private val sources: List<ScheduleSource> = listOf(nfl, nhl, mlb, ufc)
+    val pfl = EspnPfl()
+    private val sources: List<ScheduleSource> = listOf(nfl, nhl, mlb, ufc, pfl)
 
     private val _table = MutableStateFlow(loadBundledTable()).also { t -> mlb.knownName = { t.value.network(it)?.name } }
     val table: StateFlow<ServicesTable> = _table
@@ -229,9 +230,10 @@ class Repository(private val context: Context, val prefs: Prefs) {
         val cards = File(dir, "cards.json")
         if (!cards.exists() || System.currentTimeMillis() - cards.lastModified() > 24 * 3600_000L) runCatching {
             val now = Instant.now()
-            val r = ufc.fetch(now.minusSeconds(86_400), now.plusSeconds(90L * 86_400))
-            write("cards.json", JSONArray().apply { r.games.forEach { put(it.toJson()) } }.toString())
-            _upcomingCards.value = r.games
+            val from = now.minusSeconds(86_400); val to = now.plusSeconds(90L * 86_400)
+            val all = ufc.fetch(from, to).games + runCatching { pfl.fetch(from, to).games }.getOrDefault(emptyList())
+            write("cards.json", JSONArray().apply { all.sortedBy { it.start }.forEach { put(it.toJson()) } }.toString())
+            _upcomingCards.value = all.sortedBy { it.start }
         }.onFailure { Log.w(tag, "UFC cards failed", it) }
     }
 
@@ -269,8 +271,8 @@ class Repository(private val context: Context, val prefs: Prefs) {
      * network. Downloads are league-wide, the same as browsing weeks: the pinned teams are picked
      * out on the phone. Returns the leagues that failed to load.
      */
-    suspend fun refreshSeasons(force: Boolean = false): List<String> = withContext(Dispatchers.IO) {
-        val keys = prefs.settings.value.pins.filter { it.kind == PinKind.TEAM && !it.key.startsWith("league:") }.map { it.key }
+    suspend fun refreshSeasons(force: Boolean = false, extra: List<String> = emptyList()): List<String> = withContext(Dispatchers.IO) {
+        val keys = (prefs.settings.value.pins.filter { it.kind == PinKind.TEAM && !it.key.startsWith("league:") }.map { it.key } + extra).distinct()
         val leagues = keys.mapNotNull { League.of(it.substringBefore(":")) }.distinct()
         val failed = java.util.Collections.synchronizedList(mutableListOf<String>())
         val byLeague = coroutineScope {

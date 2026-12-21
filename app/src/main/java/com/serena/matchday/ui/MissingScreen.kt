@@ -1,5 +1,9 @@
 package com.serena.matchday.ui
 
+import androidx.compose.foundation.layout.heightIn
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.OutlinedTextField
+import com.serena.matchday.logic.FewestServices
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -98,6 +102,7 @@ fun MissingScreen(vm: MainViewModel, onBack: () -> Unit, onOpen: (Game) -> Unit)
                         style = MaterialTheme.typography.bodySmall, color = Palette.muted,
                     )
                 }
+                item(key = "plan") { TeamPlanCard(vm, teamPins.firstOrNull()?.key) }
                 if (teamPins.isEmpty()) {
                     item { EmptyState("No pinned teams", "Pin a team (search, swipe a card or long-press it) to see what you'd miss this season.") }
                     return@LazyColumn
@@ -143,7 +148,7 @@ fun MissingScreen(vm: MainViewModel, onBack: () -> Unit, onOpen: (Game) -> Unit)
                                 table.service(best.serviceId)?.let { s ->
                                     s.trial?.let { Text(it.text, style = MaterialTheme.typography.bodySmall, color = Palette.covered) }
                                     if (s.kind == com.serena.matchday.data.ServiceKind.ANTENNA) Text("Free with an antenna", style = MaterialTheme.typography.bodySmall, color = Palette.covered)
-                                    else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s), maxLines = 1) }
+                                    else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s, mine = false), maxLines = 1) }
                                 }
                                 val rest = report.gains.drop(1).take(3)
                                 if (rest.isNotEmpty()) Text(
@@ -218,5 +223,111 @@ private fun MissingRow(g: Game, s: CoverStatus, teamKey: String, onClick: () -> 
             Text(Fmt.dayTime(g.start) + Fmt.networks(g).takeIf { it.isNotEmpty() }?.let { " · $it" }.orEmpty(),
                 style = MaterialTheme.typography.bodySmall, color = Palette.muted, maxLines = 1, overflow = TextOverflow.Ellipsis)
         }
+    }
+}
+
+/**
+ * "Fewest services for one team": pick any team (a pinned one to start), and see the smallest set
+ * of services that, with what you have, shows every listed game.
+ */
+@Composable
+private fun TeamPlanCard(vm: MainViewModel, defaultKey: String?) {
+    val settings by vm.settings.collectAsStateWithLifecycle()
+    val table by vm.table.collectAsStateWithLifecycle()
+    val seasons by vm.seasons.collectAsStateWithLifecycle()
+    val games by vm.games.collectAsStateWithLifecycle()
+    val teams by vm.teams.collectAsStateWithLifecycle()
+    val loading by vm.seasonsLoading.collectAsStateWithLifecycle()
+    val picked by vm.planTeams.collectAsStateWithLifecycle()
+    val ctx = LocalContext.current
+    var choosing by rememberSaveable { mutableStateOf(false) }
+    val key = picked.firstOrNull() ?: defaultKey
+    val team = teams.firstOrNull { it.key == key }
+    val season = key?.let { seasons[it] }
+    val plan = remember(key, season, games, table, settings.services, settings.localTeams) {
+        if (key == null || season == null) null else {
+            val fresh = games.values.flatten().associateBy { it.id }
+            FewestServices.plan(key, season.map { fresh[it.id] ?: it }, table, settings.user)
+        }
+    }
+
+    Surface(color = Palette.surface, shape = RoundedCornerShape(18.dp), modifier = Modifier.fillMaxWidth()) {
+        Column(Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(8.dp)) {
+            Text("Fewest services for one team", style = MaterialTheme.typography.labelLarge, color = Palette.amber)
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Text(team?.name ?: "No team picked", style = MaterialTheme.typography.titleLarge, fontWeight = FontWeight.Bold, modifier = Modifier.weight(1f))
+                TextButton(onClick = { choosing = true }) { Text(if (key == null) "Choose a team" else "Change") }
+            }
+            when {
+                key == null -> Text("Pick any team to see the smallest set of services that shows every game on its schedule.",
+                    style = MaterialTheme.typography.bodyMedium, color = Palette.muted)
+                plan == null -> Text(if (loading) "Loading the schedule…" else "Couldn't load this team's schedule.", style = MaterialTheme.typography.bodyMedium, color = Palette.muted)
+                plan.games.isEmpty() -> Text("No games left on the current schedule.", style = MaterialTheme.typography.bodyMedium, color = Palette.muted)
+                else -> {
+                    val listed = plan.games.size - plan.notListed.size
+                    Text("${plan.games.size} games left, $listed with a network. You can watch ${plan.alreadyCovered.size} now.",
+                        style = MaterialTheme.typography.bodyMedium, color = Palette.muted)
+                    if (plan.add.isEmpty()) {
+                        Text(
+                            if (plan.uncoverable.isEmpty()) "Your services already cover every listed game." else "No service would add any of the games you can't watch.",
+                            style = MaterialTheme.typography.bodyLarge,
+                        )
+                    } else {
+                        val names = plan.add.map { table.service(it)?.name ?: it }
+                        Text(
+                            (if (plan.add.size == 1) "Add 1 service: " else "Add ${plan.add.size} services: ") + names.joinToString(" + "),
+                            style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold,
+                        )
+                        plan.add.forEach { id ->
+                            val s = table.service(id) ?: return@forEach
+                            val n = plan.addsGames[id].orEmpty().size
+                            Surface(color = Palette.surfaceHigh, shape = RoundedCornerShape(12.dp), modifier = Modifier.fillMaxWidth()) {
+                                Column(Modifier.padding(12.dp), verticalArrangement = Arrangement.spacedBy(6.dp)) {
+                                    Text(s.name, style = MaterialTheme.typography.titleSmall)
+                                    Text("For ${games(n)}", style = MaterialTheme.typography.bodySmall, color = Palette.muted)
+                                    s.trial?.let { Text(it.text, style = MaterialTheme.typography.bodySmall, color = Palette.covered) }
+                                    if (s.kind == com.serena.matchday.data.ServiceKind.ANTENNA) Text("Free with an antenna", style = MaterialTheme.typography.bodySmall, color = Palette.covered)
+                                    else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s, mine = false), maxLines = 1) }
+                                }
+                            }
+                        }
+                    }
+                    if (plan.uncoverable.isNotEmpty()) Text(
+                        if (plan.uncoverable.size == 1) "1 game isn't on any service Matchday knows for where you are." else "${games(plan.uncoverable.size)} aren't on any service Matchday knows for where you are.",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.notCovered,
+                    )
+                    if (plan.notListed.isNotEmpty()) Text(
+                        if (plan.notListed.size == 1) "1 game has no network yet, so it isn't counted." else "${games(plan.notListed.size)} have no network yet, so they aren't counted.",
+                        style = MaterialTheme.typography.bodySmall, color = Palette.muted,
+                    )
+                    if (!plan.exact) Text("This is the best set found; a smaller one may exist.", style = MaterialTheme.typography.bodySmall, color = Palette.muted)
+                    Text("No prices: the plans and trials are on each service's page.", style = MaterialTheme.typography.bodySmall, color = Palette.muted)
+                }
+            }
+        }
+    }
+
+    if (choosing) {
+        var q by rememberSaveable { mutableStateOf("") }
+        AlertDialog(
+            onDismissRequest = { choosing = false },
+            confirmButton = { TextButton(onClick = { choosing = false }) { Text("Cancel") } },
+            title = { Text("Choose a team") },
+            text = {
+                Column {
+                    OutlinedTextField(value = q, onValueChange = { q = it }, singleLine = true, placeholder = { Text("Team or city") }, modifier = Modifier.fillMaxWidth())
+                    val hits = teams.filter { !it.league.isFight && (q.isBlank() || it.name.contains(q, true) || it.abbrev.equals(q.trim(), true)) }
+                        .sortedWith(compareBy({ it.league.ordinal }, { it.name }))
+                    LazyColumn(Modifier.heightIn(max = 360.dp)) {
+                        items(hits, key = { it.key }) { t ->
+                            Row(Modifier.fillMaxWidth().clickable { vm.planFor(t.key); choosing = false }.padding(vertical = 10.dp), verticalAlignment = Alignment.CenterVertically) {
+                                Text(t.name, style = MaterialTheme.typography.bodyLarge, modifier = Modifier.weight(1f))
+                                Text(t.league.label, style = MaterialTheme.typography.labelMedium, color = Palette.muted)
+                            }
+                        }
+                    }
+                }
+            },
+        )
     }
 }

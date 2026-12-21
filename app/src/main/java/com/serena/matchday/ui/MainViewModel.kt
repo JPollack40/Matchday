@@ -84,11 +84,23 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
     }
 
     /** Pinned teams' seasons for "What am I missing". */
+    /** Teams picked on the "What am I missing" screen for a fewest-services plan (not pinned). */
+    val planTeams = MutableStateFlow<List<String>>(emptyList())
+
     fun loadSeasons(force: Boolean) {
         if (seasonsLoading.value) return
         viewModelScope.launch {
             seasonsLoading.value = true
-            try { seasonsFailed.value = repo.refreshSeasons(force) } finally { seasonsLoading.value = false }
+            try { seasonsFailed.value = repo.refreshSeasons(force, planTeams.value) } finally { seasonsLoading.value = false }
+        }
+    }
+
+    /** Picks a team for a fewest-services plan and loads its league's season if needed. */
+    fun planFor(teamKey: String) {
+        planTeams.value = listOf(teamKey)
+        viewModelScope.launch {
+            seasonsLoading.value = true
+            try { seasonsFailed.value = repo.refreshSeasons(false, planTeams.value) } finally { seasonsLoading.value = false }
         }
     }
 

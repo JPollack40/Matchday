@@ -1,5 +1,22 @@
 # Changelog
 
+## Unreleased: Phase 3
+
+### Leagues
+- PFL fight cards, from the same ESPN feed as the UFC (search, pins, hide scores, alerts).
+
+### Where to watch
+- "Fewest services for one team" on the What am I missing screen: pick any team and see the smallest
+  set of services that, with what you already have, shows every game that has a network. It searches
+  every combination, so the answer is the true minimum. Games no service covers for you, and games
+  with no network yet, are listed separately. No prices.
+
+### Fixes
+- Services you don't have say "Get", not "Watch on", even when their app is installed (NFL Sunday
+  Ticket lives in the YouTube app).
+- Home's header is shorter, so the cover screen shows more games: "Only what I can watch" is now the
+  "Can watch" chip at the start of the sports row.
+
 ## 1.0.0-beta.2 (2026-12-20)
 
 Phase 2, tested on a Samsung Galaxy Z Fold 8 (widgets and live MLB games not yet tested on the phone).

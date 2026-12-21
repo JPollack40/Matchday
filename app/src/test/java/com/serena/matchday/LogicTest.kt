@@ -233,5 +233,30 @@ class LogicTest {
         assertEquals(listOf("Antenna", "Paramount+", "YouTube TV"), r.gains.map { it.serviceName })
     }
 
+    @Test fun smallestCoverBeatsGreedy() {
+        // Greedy takes "x" (in 4 sets) and then needs "a" and "b" too: 3. The smallest is a + b: 2.
+        val sets = listOf(setOf("a", "x"), setOf("a", "x"), setOf("a"), setOf("b", "x"), setOf("b", "x"), setOf("b"))
+        val (best, exact) = com.serena.matchday.logic.FewestServices.smallestCover(sets)
+        assertEquals(listOf("a", "b"), best)
+        assertTrue(exact)
+    }
+
+    @Test fun fewestServicesForATeam() {
+        val now = thursdayNight - 86_400_000L
+        val season = listOf(
+            nfl("PIT", "CLE", thursdayNight, "Prime Video").copy(id = "nfl:a"),
+            nfl("PIT", "BAL", thursdayNight + 7 * 86_400_000L, "CBS").copy(id = "nfl:b"),
+            nfl("PIT", "CIN", thursdayNight + 14 * 86_400_000L, "Fox").copy(id = "nfl:c"),
+            nfl("PIT", "NYJ", thursdayNight + 21 * 86_400_000L).copy(id = "nfl:d"),
+        )
+        val p = com.serena.matchday.logic.FewestServices.plan("nfl:PIT", season, table, UserSetup(setOf("prime_video"), emptySet()), now)
+        // CBS and FOX are both on the antenna and on YouTube TV: one service covers both.
+        assertEquals(1, p.add.size)
+        assertTrue(p.add.single() in setOf("antenna", "youtube_tv"))
+        assertEquals(listOf("nfl:a"), p.alreadyCovered.map { it.id })
+        assertEquals(listOf("nfl:d"), p.notListed.map { it.id })
+        assertTrue(p.uncoverable.isEmpty())
+    }
+
     private fun fixture(name: String) = File("src/test/resources/$name").readText()
 }

@@ -185,9 +185,9 @@ fun SettingsScreen(vm: MainViewModel, onBack: () -> Unit, onDiagnostics: () -> U
                     SwitchRow("Hide all scores", "Scores, results and records stay hidden on cards, details, widgets and notifications. Tap Reveal on a game to see it.", settings.hideAll) { on ->
                         vm.update { it.copy(hideAll = on) }
                     }
-                    val keys = (settings.pins.filter { it.kind == com.serena.matchday.data.PinKind.TEAM }.map { it.key } + settings.localTeams + settings.hideKeys + "league:ufc").distinct()
+                    val keys = (settings.pins.filter { it.kind == com.serena.matchday.data.PinKind.TEAM }.map { it.key } + settings.localTeams + settings.hideKeys + "league:ufc" + "league:pfl").distinct()
                     keys.forEach { k ->
-                        val label = if (k == "league:ufc") "UFC fight cards" else teams.firstOrNull { it.key == k }?.name ?: k
+                        val label = if (k.startsWith("league:")) "${com.serena.matchday.model.League.of(k.substringAfter(":"))?.label ?: k} fight cards" else teams.firstOrNull { it.key == k }?.name ?: k
                         SwitchRow("Hide scores for $label", null, k in settings.hideKeys) { on ->
                             vm.update { s -> s.copy(hideKeys = if (on) s.hideKeys + k else s.hideKeys - k) }
                         }
@@ -273,12 +273,12 @@ fun SearchScreen(vm: MainViewModel, onBack: () -> Unit, onOpen: (Game) -> Unit) 
         )
         OutlinedTextField(
             value = q, onValueChange = { q = it }, singleLine = true,
-            placeholder = { Text("Team, fighter or UFC card") },
+            placeholder = { Text("Team, fighter or fight card") },
             modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp),
         )
         LazyColumn(Modifier.fillMaxSize().padding(horizontal = 16.dp)) {
             if (cardHits.isNotEmpty()) {
-                item { SectionHeader("UFC cards") }
+                item { SectionHeader("Fight cards") }
                 items(cardHits, key = { it.id }) { g ->
                     val pinned = settings.isPinned(g.id)
                     Row(Modifier.fillMaxWidth().clickable { onOpen(g) }.padding(vertical = 8.dp), verticalAlignment = Alignment.CenterVertically) {

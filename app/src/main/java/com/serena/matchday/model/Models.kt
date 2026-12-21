@@ -7,7 +7,8 @@ enum class League(val key: String, val label: String, val isFight: Boolean = fal
     NFL("nfl", "NFL"),
     NHL("nhl", "NHL"),
     MLB("mlb", "MLB"),
-    UFC("ufc", "UFC", isFight = true);
+    UFC("ufc", "UFC", isFight = true),
+    PFL("pfl", "PFL", isFight = true);
 
     companion object {
         fun of(key: String): League? = entries.firstOrNull { it.key == key }

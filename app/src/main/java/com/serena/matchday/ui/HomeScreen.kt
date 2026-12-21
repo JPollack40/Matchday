@@ -1,5 +1,13 @@
 package com.serena.matchday.ui
 
+import androidx.compose.foundation.horizontalScroll
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.size
+import androidx.compose.material.icons.filled.Check
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -133,37 +141,42 @@ fun HomeList(
                     ?: vm.pinTeam(com.serena.matchday.model.Team(g.league, s.id, s.abbrev, s.name, s.logo, s.color, s.altColor), true)
             }
         }
-        val service = (cov.mine.firstOrNull() ?: cov.options.firstOrNull())?.let { table.service(it.serviceId) }
+        val mineOption = cov.mine.firstOrNull()
+        val service = (mineOption ?: cov.options.firstOrNull())?.let { table.service(it.serviceId) }
         list += QuickAction("Add to calendar") { Launch.addToCalendar(ctx, g, service?.name) }
         if (service != null && service.kind != com.serena.matchday.data.ServiceKind.ANTENNA) {
-            list += QuickAction(Launch.label(ctx, service)) { Launch.open(ctx, service) }
+            list += QuickAction(Launch.label(ctx, service, mine = mineOption != null)) { Launch.open(ctx, service) }
         }
         return list
     }
 
     Column(Modifier.fillMaxSize()) {
-        TopAppBar(
-            title = { Text("Matchday", style = MaterialTheme.typography.headlineSmall) },
-            actions = {
-                IconButton(onClick = onSearch) { Icon(Icons.Filled.Search, contentDescription = "Search teams and events") }
-                IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = "Settings") }
-            },
-            colors = TopAppBarDefaults.topAppBarColors(containerColor = Palette.bg),
-        )
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.weight(1f)) {
-                League.entries.forEach { l ->
-                    FilterChip(
-                        selected = l in leagues,
-                        onClick = { vm.leagues.value = if (l in leagues) leagues - l else leagues + l },
-                        label = { Text(l.label) },
-                    )
-                }
-            }
+        // Compact header, so the cover screen shows more games: a 56 dp title row, then one
+        // scrolling row with "Can watch" (only what I can watch) and the sports.
+        Row(Modifier.fillMaxWidth().height(56.dp).padding(start = 16.dp, end = 4.dp), verticalAlignment = Alignment.CenterVertically) {
+            Text("Matchday", style = MaterialTheme.typography.headlineSmall, modifier = Modifier.weight(1f))
+            IconButton(onClick = onSearch) { Icon(Icons.Filled.Search, contentDescription = "Search teams and events") }
+            IconButton(onClick = onSettings) { Icon(Icons.Filled.Settings, contentDescription = "Settings") }
         }
-        Row(Modifier.fillMaxWidth().padding(horizontal = 16.dp), verticalAlignment = Alignment.CenterVertically) {
-            Text("Only what I can watch", style = MaterialTheme.typography.bodyMedium, modifier = Modifier.weight(1f))
-            Switch(checked = settings.onlyWatchable, onCheckedChange = { on -> vm.update { it.copy(onlyWatchable = on) } })
+        Row(
+            Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = 16.dp),
+            horizontalArrangement = Arrangement.spacedBy(8.dp), verticalAlignment = Alignment.CenterVertically,
+        ) {
+            FilterChip(
+                selected = settings.onlyWatchable,
+                onClick = { vm.update { it.copy(onlyWatchable = !settings.onlyWatchable) } },
+                label = { Text("Can watch") },
+                leadingIcon = if (settings.onlyWatchable) { { Icon(Icons.Filled.Check, contentDescription = null, modifier = Modifier.size(18.dp)) } } else null,
+                modifier = Modifier.semantics { contentDescription = "Only what I can watch" },
+            )
+            Box(Modifier.width(1.dp).height(24.dp).background(Palette.muted.copy(alpha = 0.4f)))
+            League.entries.forEach { l ->
+                FilterChip(
+                    selected = l in leagues,
+                    onClick = { vm.leagues.value = if (l in leagues) leagues - l else leagues + l },
+                    label = { Text(l.label) },
+                )
+            }
         }
         Row(Modifier.fillMaxWidth().padding(horizontal = 4.dp), verticalAlignment = Alignment.CenterVertically) {
             IconButton(onClick = { scope.launch { pager.animateScrollToPage((pager.currentPage - 1).coerceAtLeast(0)) } }, enabled = pager.currentPage > 0) {

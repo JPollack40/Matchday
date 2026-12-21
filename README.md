@@ -3,7 +3,7 @@
 Matchday answers "where can I watch this, and do I already have it?" for sports events. It is a
 personal Android app for one person and a few friends: sideloaded, no store listing.
 
-Status: 1.0.0-beta.1 (NFL, NHL, UFC) released; Phase 2 (MLB, "What am I missing", widgets) in testing. The plan is in [docs/PLAN.md](docs/PLAN.md); building
+Status: 1.0.0-beta.2 (NFL, NHL, MLB, UFC, "What am I missing", widgets) released; Phase 3 (PFL, fewest services for one team) in testing. The plan is in [docs/PLAN.md](docs/PLAN.md); building
 and releases are in [RELEASES.md](RELEASES.md); the services table is explained in
 [docs/SERVICES.md](docs/SERVICES.md).
 

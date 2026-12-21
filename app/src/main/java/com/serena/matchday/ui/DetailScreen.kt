@@ -130,8 +130,8 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
                             if (s.kind == ServiceKind.ANTENNA && !o.mine) Text("Free with an antenna", style = MaterialTheme.typography.bodySmall, color = Palette.covered)
                         }
                         if (s.kind != ServiceKind.ANTENNA) {
-                            if (o.mine) Button(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s), maxLines = 1) }
-                            else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s), maxLines = 1) }
+                            if (o.mine) Button(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s, mine = true), maxLines = 1) }
+                            else OutlinedButton(onClick = { Launch.open(ctx, s) }, modifier = Modifier.fillMaxWidth()) { Text(Launch.label(ctx, s, mine = false), maxLines = 1) }
                         }
                     }
                 }

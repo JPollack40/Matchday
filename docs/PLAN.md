@@ -175,7 +175,20 @@ Boxing and other MMA (probe ESPN; map by promoter where no broadcaster field; "c
 unknown). Then the Frontier League, only if its schedule has a clean source; stop and ask if it
 needs brittle scraping.
 
+Findings (2026-12-20):
+- ESPN's MMA feed (`sports/mma/<promotion>`) has upcoming PFL cards with broadcasters; added as
+  League.PFL on the UFC parser. Bellator, LFA, KSW, Cage Warriors and RIZIN return no events.
+- ESPN has no boxing feed. TheSportsDB's free tier returns at most 15 fights a season with no start
+  times and no broadcasters. Waiting on Serena's call (see Open questions).
+- Frontier League: MLB's stats API lists its 18 teams (league 442) but no games; the league's own
+  site has no data feed. Only scraping would work, so it's on hold until Serena decides.
+- Added at Serena's request: "Fewest services for one team" (exact set cover over the services
+  table, per team, from the league-wide season download).
+
 ## Open questions
+
+- Boxing: build on TheSportsDB's limited free data (every card "check listing"), or skip for now?
+- Frontier League: scrape the league site, or skip?
 
 - (Settled in Phase 2) Network names with a sportsbook or casino sponsor: the MLB parser cuts every
   "presented by ..." suffix, and shows a team's local TV by name only when the services table knows
