@@ -1,6 +1,6 @@
 # Changelog
 
-## Unreleased: Phase 3
+## 1.0.0-beta.3 (2026-12-20)
 
 ### Leagues
 - PFL fight cards, from the same ESPN feed as the UFC (search, pins, hide scores, alerts).
