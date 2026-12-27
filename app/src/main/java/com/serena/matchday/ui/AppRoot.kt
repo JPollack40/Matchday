@@ -30,7 +30,10 @@ import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
 import com.serena.matchday.model.Game
 import kotlinx.coroutines.launch
 
@@ -57,6 +60,9 @@ fun AppRoot(vm: MainViewModel) {
     LaunchedEffect(openGame) {
         openGame?.let { id -> pendingOpen = id; screen = "home"; vm.openGame.value = null }
     }
+
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(lifecycle) { lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.followScores() } }
 
     Scaffold(
         snackbarHost = { SnackbarHost(snackbar) },

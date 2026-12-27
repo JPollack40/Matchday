@@ -4,8 +4,10 @@ import android.content.Context
 import android.util.Log
 import com.serena.matchday.alerts.Alerts
 import com.serena.matchday.logic.ChangeDetector
+import com.serena.matchday.logic.LivePoll
 import com.serena.matchday.logic.Snapshot
 import com.serena.matchday.model.Game
+import com.serena.matchday.model.GameDetail
 import com.serena.matchday.model.GameState
 import com.serena.matchday.model.League
 import com.serena.matchday.model.Team
@@ -33,7 +35,10 @@ data class WeekRange(val key: String, val label: String, val start: Long, val en
     operator fun contains(t: Long) = t in start until end
 }
 
-data class FeedStatus(val fetchedAt: Long = 0, val error: String? = null, val loading: Boolean = false)
+/** [scoresAt]: the last live-scores update, which is lighter and more frequent than a full refresh ([fetchedAt]). */
+data class FeedStatus(val fetchedAt: Long = 0, val error: String? = null, val loading: Boolean = false, val scoresAt: Long = 0) {
+    val updatedAt get() = maxOf(fetchedAt, scoresAt)
+}
 
 data class Diagnostics(
     val problems: List<String> = emptyList(),
@@ -70,6 +75,9 @@ class Repository(private val context: Context, val prefs: Prefs) {
     /** Pinned team key -> its season (for "What am I missing"), fetched only when that screen opens. */
     private val _seasons = MutableStateFlow<Map<String, List<Game>>>(emptyMap())
     val seasons: StateFlow<Map<String, List<Game>>> = _seasons
+    /** Plays and stats of games opened since the app started, by game id. In memory only. */
+    private val _details = MutableStateFlow<Map<String, GameDetail>>(emptyMap())
+    val details: StateFlow<Map<String, GameDetail>> = _details
     private val _diag = MutableStateFlow(Diagnostics())
     val diagnostics: StateFlow<Diagnostics> = _diag
 
@@ -184,10 +192,57 @@ class Repository(private val context: Context, val prefs: Prefs) {
         if (problems.isNotEmpty() || errors.isNotEmpty()) diag { d -> d.copy(problems = (errors + problems + d.problems).distinct().take(50)) }
     }
 
+    // ------------------------------------------------------------ live
+
+    /**
+     * Plays, stats, score and clock of one game. The new score also goes into every list the game
+     * is in, so cards and the game page always agree. Throws when the feed can't be reached.
+     */
+    suspend fun refreshDetail(g: Game): GameDetail? = withContext(Dispatchers.IO) {
+        val d = LiveSources.fetch(g) ?: return@withContext null
+        _details.update { m -> (m - g.id).entries.toList().takeLast(4).associate { it.key to it.value } + (g.id to d) }
+        fun merge(l: List<Game>) = if (l.any { it.id == g.id }) l.map { if (it.id == g.id) d.applyTo(it) else it } else l
+        _games.update { m -> m.mapValues { merge(it.value) } }
+        _pinnedEvents.update(::merge)
+        _seasons.update { m -> m.mapValues { merge(it.value) } }
+        d
+    }
+
+    /**
+     * New scores for the games that may be live right now: one request per league that has any, and
+     * none at all when nothing is on. Runs only while the app is on screen.
+     */
+    suspend fun refreshLiveScores() = withContext(Dispatchers.IO) {
+        val now = System.currentTimeMillis()
+        val live = allGames().filter { LivePoll.maybeLive(it, now) }
+        val fresh = coroutineScope {
+            live.groupBy { it.league }.map { (lg, gs) ->
+                async {
+                    val src = sources.first { it.league == lg }
+                    // A day early: feeds file evening games under the US date, which is the day before in UTC.
+                    val from = Instant.ofEpochMilli(gs.minOf { it.start } - 86_400_000L)
+                    runCatching { (if (src is EspnNfl) src.currentWeek() else src.fetch(from, Instant.ofEpochMilli(now + 3600_000L))).games }
+                        .onFailure { Log.w(tag, "live $lg failed", it) }.getOrDefault(emptyList())
+                }
+            }.awaitAll().flatten().associateBy { it.id }
+        }
+        if (fresh.isEmpty()) return@withContext
+        // A game that is open has a newer score than this request.
+        val recent = _details.value.filterValues { System.currentTimeMillis() - it.fetchedAt < LivePoll.LIVE_MS * 2 }.keys
+        fun merge(l: List<Game>) = l.map { old -> fresh[old.id]?.takeIf { old.id !in recent } ?: old }
+        _games.update { m -> m.mapValues { merge(it.value) } }
+        _pinnedEvents.update(::merge)
+        val done = System.currentTimeMillis()
+        val touched = _games.value.filterValues { gs -> gs.any { it.id in fresh } }.keys
+        _status.update { m -> m.mapValues { (k, v) -> if (k in touched) v.copy(scoresAt = done) else v } }
+    }
+
     private fun refreshTable() {
         runCatching {
             val txt = Http.get(TABLE_URL)
             val t = ServicesTable.parse(txt)
+            // Keep whichever copy is newer: a fresh install can be ahead of GitHub.
+            if (t.updated < _table.value.updated) return
             write("services.json", txt)
             _table.value = t
             diag { it.copy(tableSource = "downloaded, updated ${t.updated}") }

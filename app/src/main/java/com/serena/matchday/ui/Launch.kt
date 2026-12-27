@@ -38,6 +38,11 @@ object Launch {
         }
     }
 
+    /** Opens a radio page: the app that handles the link if there is one, else the browser. */
+    fun openUrl(ctx: Context, url: String) {
+        runCatching { ctx.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)) }
+    }
+
     /**
      * "Watch on X" only for a service you have and whose app is installed. An installed app is not a
      * subscription (NFL Sunday Ticket lives in the YouTube app), so services you don't have say "Get".
@@ -66,11 +71,14 @@ object Launch {
 object Fmt {
     private val zone get() = ZoneId.systemDefault()
     private val time = DateTimeFormatter.ofPattern("h:mm a", Locale.US)
+    private val clock = DateTimeFormatter.ofPattern("h:mm:ss a", Locale.US)
     private val dayTime = DateTimeFormatter.ofPattern("EEE MMM d, h:mm a", Locale.US)
     private val day = DateTimeFormatter.ofPattern("EEE MMM d", Locale.US)
     private val full = DateTimeFormatter.ofPattern("EEEE, MMMM d 'at' h:mm a", Locale.US)
 
     fun time(t: Long): String = time.format(Instant.ofEpochMilli(t).atZone(zone))
+    /** With seconds, for "Updated 2:31:05 PM". */
+    fun clock(t: Long): String = clock.format(Instant.ofEpochMilli(t).atZone(zone))
     fun dayTime(t: Long): String = dayTime.format(Instant.ofEpochMilli(t).atZone(zone))
     fun day(t: Long): String = day.format(Instant.ofEpochMilli(t).atZone(zone))
     fun full(t: Long): String = full.format(Instant.ofEpochMilli(t).atZone(zone))

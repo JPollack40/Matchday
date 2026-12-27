@@ -64,7 +64,7 @@ internal fun parseTime(s: String?): Long? {
         ?: runCatching { Instant.parse(s.replace("Z", ":00Z")).toEpochMilli() }.getOrNull()
 }
 
-private fun espnState(status: JSONObject?): GameState {
+internal fun espnState(status: JSONObject?): GameState {
     val type = status?.optJSONObject("type")
     val name = type?.optString("name").orEmpty()
     return when {
@@ -139,10 +139,25 @@ class EspnNfl : ScheduleSource {
     fun fetchWeek(w: NflWeek): FeedResult =
         parse(JSONObject(Http.get("$base?seasontype=${w.seasonType}&week=${w.week}")))
 
-    override fun fetch(start: Instant, end: Instant): FeedResult =
-        parse(JSONObject(Http.get("$base?dates=${espnDate.format(start)}-${espnDate.format(end.minusSeconds(1))}"))).let { r ->
-            r.copy(games = r.games.filter { it.start >= start.toEpochMilli() && it.start < end.toEpochMilli() })
-        }
+    /** The week being played, which is where any live game is. */
+    fun currentWeek(): FeedResult = parse(JSONObject(Http.get(base)))
+
+    /** By whole months: the NFL feed answers "dates=from-to" with HTTP 400 (seen 2026-12-27). */
+    override fun fetch(start: Instant, end: Instant): FeedResult {
+        val rs = months(start, end).map { parse(JSONObject(Http.get("$base?dates=$it"))) }
+        return FeedResult(
+            rs.flatMap { it.games }.distinctBy { it.id }.filter { it.start >= start.toEpochMilli() && it.start < end.toEpochMilli() },
+            rs.flatMap { it.problems },
+        )
+    }
+
+    /** "202612", "202701": the US months the range touches. */
+    internal fun months(start: Instant, end: Instant): List<String> {
+        val zone = java.time.ZoneId.of("America/New_York")
+        val last = java.time.YearMonth.from(end.minusSeconds(1).atZone(zone))
+        return generateSequence(java.time.YearMonth.from(start.atZone(zone))) { it.plusMonths(1) }.takeWhile { it <= last }
+            .map { "%d%02d".format(java.util.Locale.US, it.year, it.monthValue) }.toList()
+    }
 
     fun parse(j: JSONObject): FeedResult {
         val problems = mutableListOf<String>()
@@ -250,17 +265,10 @@ class NhlSource : ScheduleSource {
         val games = j.optJSONArray("gameWeek").objects().flatMap { it.optJSONArray("games").objects() }.mapNotNull { g ->
             runCatching {
                 val schedule = g.optString("gameScheduleState")
-                val gs = g.optString("gameState")
-                val state = when {
-                    schedule == "PPD" || schedule == "CNCL" || schedule == "SUSP" -> GameState.POSTPONED
-                    gs == "LIVE" || gs == "CRIT" -> GameState.LIVE
-                    gs == "FINAL" || gs == "OFF" -> GameState.FINAL
-                    else -> GameState.SCHEDULED
-                }
+                val state = nhlState(g)
                 val period = g.optJSONObject("periodDescriptor")
-                val outcome = g.optJSONObject("gameOutcome")?.optString("lastPeriodType")
                 val text = when (state) {
-                    GameState.FINAL -> if (outcome == "OT" || outcome == "SO") "Final/$outcome" else "Final"
+                    GameState.FINAL -> nhlFinal(g)
                     GameState.LIVE -> period?.optInt("number")?.takeIf { it > 0 }?.let { p ->
                         if (period.optString("periodType") == "OT") "OT" else "Period $p"
                     } ?: "Live"
@@ -465,24 +473,8 @@ class MlbSource : ScheduleSource {
             runCatching {
                 if (g.optString("gameType") == "E") return@runCatching null // exhibitions
                 val st = g.optJSONObject("status")
-                val abstract = st?.optString("abstractGameState").orEmpty()
-                val detailed = st?.optString("detailedState").orEmpty()
-                val state = when {
-                    detailed.contains("Postponed") || detailed.contains("Cancel") || detailed.contains("Suspended") -> GameState.POSTPONED
-                    abstract == "Live" -> GameState.LIVE
-                    abstract == "Final" -> GameState.FINAL
-                    else -> GameState.SCHEDULED
-                }
-                val ls = g.optJSONObject("linescore")
-                val innings = ls?.optInt("currentInning") ?: 0
-                val text = when (state) {
-                    GameState.FINAL -> if (innings > (ls?.optInt("scheduledInnings", 9) ?: 9)) "Final/$innings" else "Final"
-                    GameState.LIVE -> ls?.optStringOrNull("currentInningOrdinal")?.let { o ->
-                        "${ls.optStringOrNull("inningState") ?: ls.optString("inningHalf")} $o".trim()
-                    } ?: "Live"
-                    GameState.POSTPONED -> detailed.ifEmpty { "Postponed" }
-                    GameState.SCHEDULED -> if (detailed == "Delayed Start" || detailed.startsWith("Delayed")) "Delayed" else ""
-                }
+                val state = mlbState(st)
+                val text = mlbText(state, st?.optString("detailedState").orEmpty(), g.optJSONObject("linescore"))
                 fun side(key: String): Side {
                     val o = g.getJSONObject("teams").getJSONObject(key)
                     val t = o.getJSONObject("team")

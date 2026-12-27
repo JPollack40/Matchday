@@ -5,15 +5,19 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.serena.matchday.MatchdayApp
 import com.serena.matchday.alerts.Alerts
+import com.serena.matchday.data.LiveSources
 import com.serena.matchday.data.Pin
 import com.serena.matchday.data.PinKind
 import com.serena.matchday.data.Settings
 import com.serena.matchday.data.WeekRange
+import com.serena.matchday.logic.LivePoll
 import com.serena.matchday.logic.Spoilers
 import com.serena.matchday.model.Game
 import com.serena.matchday.model.GameState
 import com.serena.matchday.model.League
 import com.serena.matchday.model.Team
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
@@ -35,12 +39,18 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
 
     /** Games revealed with a tap while hide-scores is on. Until the app closes. */
     val revealed = MutableStateFlow<Set<String>>(emptySet())
-    /** Sport filter chips. Pinned games always show. Starts on the sports of your local and pinned teams. */
+    /**
+     * Sport filter chips. Pinned games always show. Remembered once you tap one; until then, the
+     * sports of your local and pinned teams.
+     */
     val leagues = MutableStateFlow(
-        (settings.value.localTeams + settings.value.pins.map { it.key }).mapNotNull { League.of(it.substringBefore(":")) }
+        settings.value.leagues?.mapNotNull { League.of(it) }?.toSet() ?: (settings.value.localTeams + settings.value.pins.map { it.key }).mapNotNull { League.of(it.substringBefore(":")) }
             .toSet().ifEmpty { setOf(League.NFL) }
     )
     val refreshing = MutableStateFlow(false)
+    val details = repo.details
+    /** The open game's last update failed (it keeps trying). */
+    val liveFailed = MutableStateFlow(false)
     /** A game to open, from a notification tap. */
     val openGame = MutableStateFlow<String?>(null)
     val message = MutableStateFlow<String?>(null)
@@ -71,6 +81,45 @@ class MainViewModel(app: Application) : AndroidViewModel(app) {
         if (now - lastOpenRefresh > 10 * 60_000L) {
             lastOpenRefresh = now
             refresh(force = false)
+        }
+    }
+
+    fun toggleLeague(l: League) {
+        val now = leagues.value.let { if (l in it) it - l else it + l }
+        leagues.value = now
+        repo.prefs.update { it.copy(leagues = now.map { x -> x.key }.toSet()) }
+    }
+
+    /** Keeps the open game current until cancelled (the screen closes or the app leaves the screen). */
+    suspend fun follow(gameId: String) {
+        var failures = 0
+        liveFailed.value = false
+        while (true) {
+            val g = repo.game(gameId)
+            // Still loading from the cache.
+            if (g == null) { delay(1_000); continue }
+            if (!LiveSources.supports(g.league)) return
+            if (LivePoll.worthFetching(g.state, g.start, System.currentTimeMillis())) {
+                try {
+                    repo.refreshDetail(g)
+                    failures = 0
+                } catch (e: CancellationException) {
+                    throw e
+                } catch (_: Exception) {
+                    failures++
+                }
+                liveFailed.value = failures > 0
+            }
+            val now = repo.game(gameId) ?: g
+            delay(LivePoll.nextDelay(now.state, now.start, System.currentTimeMillis(), failures) ?: return)
+        }
+    }
+
+    /** Keeps the scores on the list current while the app is on screen. */
+    suspend fun followScores() {
+        while (true) {
+            delay(LivePoll.LIST_MS)
+            repo.refreshLiveScores()
         }
     }
 

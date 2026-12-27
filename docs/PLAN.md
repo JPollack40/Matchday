@@ -32,8 +32,20 @@ a missing or renamed field drops that game or field, never crashes the app, and 
 diagnostics screen. Only US broadcasts are used for now (the services table is US-only).
 
 **Politeness:** refresh on open (at most once every 10 minutes), on pull-to-refresh, and in the
-background every 6 hours on any network (WorkManager). Never in a loop. Live games refresh on open
-and pull only.
+background every 6 hours on any network (WorkManager).
+
+**Live games** (added 2026-12-27) are the exception, and only while Matchday is on screen: the open game
+is fetched every 10 seconds while it's live (every 30 seconds from 10 minutes before the start), and the
+list's scores once a minute, one request per league that has a game on. Failures back off to a minute.
+Nothing is fetched for a game that's over or hours away.
+
+| Live detail | Source |
+|---|---|
+| NFL plays, team and player stats | ESPN `football/nfl/summary?event=` (its odds and win-probability parts are never read) |
+| NHL | `api-web.nhle.com/v1/gamecenter/{id}/` `play-by-play`, `boxscore`, `right-rail` |
+| MLB | `statsapi.mlb.com/api/v1.1/game/{id}/feed/live` with a `fields` filter |
+
+Plays and stats are kept in memory only. UFC and PFL cards have no play log; they update with the list.
 
 **Cache:** every normalized game is kept in a local file per league and week, so the app opens
 instantly and works offline with the last data, marked "Updated 2 h ago" / "Offline".
@@ -110,7 +122,7 @@ bout in the main card is the main event. Shown in bout order, main event first.
 ## Hide scores
 
 A global switch and per-team (or per-league for fight cards) switches, off by default. When on,
-scores, results, records, winners and "Final" status text are hidden on cards, detail pages,
+scores, results, records, winners, plays, stats and "Final" status text are hidden on cards, detail pages,
 widgets and notifications. A game can be revealed with a tap (for that game only, until the app
 closes). Status shows as "Started" or "Ended" instead.
 

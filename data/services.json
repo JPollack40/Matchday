@@ -1,8 +1,8 @@
 {
  "$comment": "Matchday services table: which service carries which network. The app downloads this file from GitHub at launch, so edits here reach every phone without a release. Check each row against a current source and update 'checked'. Never add sportsbook apps or betting content. See docs/SERVICES.md.",
  "schema": 1,
- "version": 2,
- "updated": "2026-12-20",
+ "version": 3,
+ "updated": "2026-12-27",
  "services": [
   {
    "id": "antenna",
@@ -3412,5 +3412,959 @@
     "source": "https://support.google.com/youtubetv/answer/15138104?hl=en"
    }
   ]
+ },
+ "radio": {
+  "$comment": "Free, legal ways to hear each team's own radio broadcast. region: where it works, as the source says (left out when the source states no limit). exactAreaPublished false: the source says local only but does not list the area. device: phone or computer when it only works on one. See docs/SERVICES.md.",
+  "leagues": {
+   "nhl": {
+    "both": [
+     {
+      "name": "TuneIn (free)",
+      "url": "https://tunein.com/radio/NHL-c393481/",
+      "region": "US. Not available in Canada",
+      "note": "Home and away calls for every team, says TuneIn.",
+      "checked": "2026-12-27"
+     },
+     {
+      "name": "NHL app or NHL.com game page",
+      "url": "https://www.nhl.com/gamecenter/{id}",
+      "note": "Tap the headphones. The NHL doesn't say whether it's free for every team.",
+      "checked": "2026-12-27",
+      "source": "https://www.deseret.com/sports/2026/09/21/utah-mammoth-broadcast-schedule-2026-27/"
+     }
+    ]
+   }
+  },
+  "teams": {
+   "nfl": {
+    "ARI": {
+     "stations": [
+      "Arizona Sports 98.7 FM"
+     ],
+     "options": [
+      {
+       "name": "Arizona Sports app / arizonasports.com",
+       "url": "https://arizonasports.com/the-arizona-sports-98-7-fm-app/",
+       "device": "phone",
+       "region": "Greater Phoenix area",
+       "note": "Region from the station's general rule; it does not name the NFL.",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://arizonasports.com/the-arizona-sports-98-7-fm-app/"
+    },
+    "ATL": {
+     "stations": [
+      "92.9 The Game (WZGC) FM"
+     ],
+     "options": [
+      {
+       "name": "92.9 The Game website (Audacy)",
+       "url": "https://www.audacy.com/929thegame/how-to-listen-to-atlanta-falcons-games",
+       "device": "computer",
+       "region": "Anywhere",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app or smart speaker",
+       "url": "https://www.audacy.com/929thegame/how-to-listen-to-atlanta-falcons-games",
+       "device": "phone",
+       "region": "Within 100 miles of Atlanta, GA",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.audacy.com/929thegame/how-to-listen-to-atlanta-falcons-games"
+    },
+    "BAL": {
+     "stations": [
+      "98 Rock (WIYY) 97.9 FM",
+      "WBAL 1090 AM / 101.5 FM"
+     ],
+     "options": [
+      {
+       "name": "baltimoreravens.com live stream",
+       "url": "https://www.baltimoreravens.com/broadcast/gameday-radio/",
+       "device": "computer",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Ravens mobile app",
+       "url": "https://www.baltimoreravens.com/broadcast/gameday-radio/",
+       "device": "phone",
+       "region": "Baltimore local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.baltimoreravens.com/news/how-to-watch-listen-live-stream-ravens-vs-browns-week-6"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.baltimoreravens.com/news/how-to-watch-listen-live-stream-ravens-vs-browns-week-6"
+    },
+    "BUF": {
+     "stations": [
+      "97 Rock (WGRF) 96.9 FM"
+     ],
+     "options": [],
+     "checked": "2026-12-27",
+     "source": "https://www.buffalobills.com/news/buffalo-bills-vs-houston-texans-where-to-watch-stream-and-listen-week-1"
+    },
+    "CAR": {
+     "stations": [
+      "99.7 The Fox (WRFX) FM"
+     ],
+     "options": [
+      {
+       "name": "panthers.com/audio or Panthers app",
+       "url": "https://www.panthers.com/audio",
+       "region": "Carolina local market (Charlotte)",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.panthers.com/news/how-to-watch-listen-and-follow-panthers-at-steelers-in-week-16"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.panthers.com/news/how-to-watch-listen-and-follow-panthers-at-steelers-in-week-16"
+    },
+    "CHI": {
+     "stations": [
+      "ESPN 1000 (WMVP) AM"
+     ],
+     "options": [],
+     "checked": "2026-12-27",
+     "source": "https://www.chicagobears.com/news/how-to-watch-chicago-bears-atlanta-falcons-2026-week-6-listen-stream-tv-radio-football-online-nfl"
+    },
+    "CIN": {
+     "stations": [
+      "700 WLW AM",
+      "ESPN 1530 (WCKY) AM",
+      "102.7 WEBN FM"
+     ],
+     "options": [
+      {
+       "name": "Bengals.com and Bengals app",
+       "url": "https://www.bengals.com/audio",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.bengals.com/audio"
+    },
+    "CLE": {
+     "stations": [
+      "92.3 The Fan FM",
+      "98.5 WNCX FM",
+      "850 ESPN Cleveland AM"
+     ],
+     "options": [
+      {
+       "name": "98.5 WNCX website (Audacy)",
+       "url": "https://www.audacy.com/wncx/how-to-listen-to-cleveland-browns-games",
+       "device": "computer",
+       "region": "Anywhere in the US",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app or smart speaker, 98.5 WNCX",
+       "url": "https://www.audacy.com/wncx/how-to-listen-to-cleveland-browns-games",
+       "device": "phone",
+       "region": "Within 100 miles of Cleveland Browns Stadium",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "ClevelandBrowns.com and Browns app",
+       "url": "https://www.clevelandbrowns.com/audio/live-radio",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.audacy.com/wncx/how-to-listen-to-cleveland-browns-games"
+    },
+    "DAL": {
+     "stations": [
+      "105.3 The Fan (KRLD-FM)"
+     ],
+     "options": [
+      {
+       "name": "Dallas Cowboys app",
+       "url": "https://www.dallascowboys.com/news/cowboys-cardinals-how-to-watch-listen-stream-in-week-8",
+       "device": "phone",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "105.3 The Fan website (Audacy)",
+       "url": "https://www.audacy.com/1053thefan/how-to-listen-to-cowboys-games",
+       "device": "computer",
+       "region": "Anywhere",
+       "note": "Terms from a 2023 station page.",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app or smart speaker",
+       "url": "https://www.audacy.com/1053thefan/how-to-listen-to-cowboys-games",
+       "device": "phone",
+       "region": "Within 100 miles of AT&T Stadium, Arlington, TX",
+       "note": "Terms from a 2023 station page.",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.dallascowboys.com/news/cowboys-cardinals-how-to-watch-listen-stream-in-week-8"
+    },
+    "DEN": {
+     "stations": [
+      "KOA 850 AM / 94.1 FM"
+     ],
+     "options": [
+      {
+       "name": "KOA on iHeartRadio (app, desktop, laptop)",
+       "url": "https://www.denverbroncos.com/game-day/broadcast",
+       "region": "Within 100 miles of Empower Field at Mile High, Denver",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Broncos app",
+       "url": "https://www.denverbroncos.com/game-day/broadcast",
+       "device": "phone",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.denverbroncos.com/game-day/broadcast"
+    },
+    "DET": {
+     "stations": [
+      "97.1 The Ticket (WXYT-FM)"
+     ],
+     "options": [
+      {
+       "name": "97.1 The Ticket website (Audacy)",
+       "url": "https://www.audacy.com/971theticket/how-to-listen-to-detroit-lions-games",
+       "device": "computer",
+       "region": "Anywhere in the US",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app or smart speaker, 97.1 The Ticket",
+       "url": "https://www.audacy.com/971theticket/how-to-listen-to-detroit-lions-games",
+       "device": "phone",
+       "region": "Within 100 miles of Ford Field, Detroit",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.audacy.com/971theticket/how-to-listen-to-detroit-lions-games"
+    },
+    "GB": {
+     "stations": [
+      "95.7 BIG FM (WRIT), Milwaukee"
+     ],
+     "options": [
+      {
+       "name": "packers.com live stream",
+       "url": "https://www.packers.com/radio",
+       "device": "computer",
+       "region": "Worldwide",
+       "checked": "2026-12-27",
+       "source": "https://www.packers.com/news/packers-vs-bears-how-to-watch-stream-listen-week-5-2026"
+      },
+      {
+       "name": "Packers mobile app",
+       "url": "https://www.packers.com/radio",
+       "device": "phone",
+       "region": "Packers home market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.packers.com/news/packers-vs-bears-how-to-watch-stream-listen-week-5-2026"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.packers.com/news/packers-vs-bears-how-to-watch-stream-listen-week-5-2026"
+    },
+    "HOU": {
+     "stations": [
+      "SportsRadio 610 AM",
+      "100.3 The Bull FM"
+     ],
+     "options": [
+      {
+       "name": "Audacy app, SportsRadio 610 website, or smart speaker",
+       "url": "https://www.audacy.com/sportsradio610/how-to-listen-to-houston-texans-games",
+       "region": "Within 100 miles of NRG Stadium, Houston",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Texans app",
+       "url": "https://www.houstontexans.com/podcasts/radio-networks",
+       "device": "phone",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.audacy.com/sportsradio610/how-to-listen-to-houston-texans-games"
+    },
+    "IND": {
+     "stations": [
+      "93.5 / 107.5 The Fan FM",
+      "97.1 HANK FM"
+     ],
+     "options": [
+      {
+       "name": "Colts.com live stream",
+       "url": "https://www.colts.com/watch-live-games/ways-to-watch",
+       "device": "computer",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Colts app or Colts.com on a phone",
+       "url": "https://www.colts.com/watch-live-games/ways-to-watch",
+       "device": "phone",
+       "region": "Within 100 miles of Indianapolis",
+       "checked": "2026-12-27",
+       "source": "https://www.colts.com/news/where-to-watch-indianapolis-colts-at-tennessee-titans-regular-nfl-season-week-15-2026/"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.colts.com/news/where-to-watch-indianapolis-colts-at-tennessee-titans-regular-nfl-season-week-15-2026/"
+    },
+    "JAX": {
+     "stations": [
+      "1010 XL AM",
+      "92.5 FM (1010 XL simulcast)",
+      "Gator Country 99.9 FM"
+     ],
+     "options": [
+      {
+       "name": "Jaguars.com home page or Jaguars app",
+       "url": "https://www.jaguars.com/broadcast",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.jaguars.com/news/where-to-watch-jaguars-vs-bengals-week-4-of-2026-nfl-season"
+    },
+    "KC": {
+     "stations": [
+      "96.5 The Fan FM"
+     ],
+     "options": [
+      {
+       "name": "Stream on chiefs.com",
+       "url": "https://www.chiefs.com/watch-live-games/ways-to-watch",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.chiefs.com/watch-live-games/ways-to-watch"
+    },
+    "LV": {
+     "stations": [
+      "KOMP 92.3 The Rock Station FM",
+      "Raider Nation Radio (KRLV) 920 AM"
+     ],
+     "options": [
+      {
+       "name": "raiders.com live game-day radio page",
+       "url": "https://www.raiders.com/multimedia/game-radio-broadcast-information",
+       "device": "computer",
+       "region": "Everywhere",
+       "checked": "2026-12-27",
+       "source": "https://www.raiders.com/news/how-to-watch-listen-to-livestream-las-vegas-raiders-vs-los-angeles-rams-102526"
+      },
+      {
+       "name": "Raiders + Allegiant Stadium app, or raiders.com on a phone",
+       "url": "https://www.raiders.com/multimedia/game-radio-broadcast-information",
+       "device": "phone",
+       "region": "Las Vegas local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.raiders.com/news/how-to-watch-listen-to-livestream-las-vegas-raiders-vs-los-angeles-rams-102526"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.raiders.com/news/how-to-watch-listen-to-livestream-las-vegas-raiders-vs-los-angeles-rams-102526"
+    },
+    "LAC": {
+     "stations": [
+      "KFI AM 640"
+     ],
+     "options": [],
+     "checked": "2026-12-27",
+     "source": "https://www.chargers.com/news/2026-week-6-chiefs-where-to-watch-listen-livestream"
+    },
+    "LAR": {
+     "stations": [
+      "ESPN LA 710 AM",
+      "93.1 JACK FM"
+     ],
+     "options": [],
+     "checked": "2026-12-27",
+     "source": "https://therams.com/news/los-angeles-rams-vs-arizona-cardinals-how-to-watch-listen-to-and-live-stream-week-6-2026"
+    },
+    "MIA": {
+     "stations": [
+      "BIG 105.9 (WBGG) FM",
+      "Fox Sports 940 (WINZ) AM"
+     ],
+     "options": [
+      {
+       "name": "iHeartRadio (iHeartMedia Miami)",
+       "url": "https://www.miamidolphins.com/watch-live-games/ways-to-watch",
+       "region": "Florida",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.miamidolphins.com/watch-live-games/ways-to-watch"
+    },
+    "MIN": {
+     "stations": [
+      "KFAN 100.3 FM",
+      "KTLK 1130 AM"
+     ],
+     "options": [],
+     "checked": "2026-12-27",
+     "source": "https://www.vikings.com/news/how-to-watch-listen-to-stream-dolphins-week-4-2026"
+    },
+    "NE": {
+     "stations": [
+      "98.5 The Sports Hub (WBZ-FM)"
+     ],
+     "options": [
+      {
+       "name": "patriots.com live 98.5 FM in-game broadcast",
+       "url": "https://www.patriots.com/video/live-98-5-fm-in-game-radio-broadcast",
+       "device": "computer",
+       "region": "Anywhere in the US",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "patriots.com on a phone",
+       "url": "https://www.patriots.com/video/live-98-5-fm-in-game-radio-broadcast",
+       "device": "phone",
+       "region": "Patriots local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.patriots.com/video/live-98-5-fm-in-game-radio-broadcast"
+    },
+    "NO": {
+     "stations": [
+      "WWL 870 AM / 105.3 FM"
+     ],
+     "options": [
+      {
+       "name": "WWL website (Audacy)",
+       "url": "https://www.audacy.com/wwl/how-to-listen-to-new-orleans-saints-games",
+       "device": "computer",
+       "region": "Anywhere",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app, WWL",
+       "url": "https://www.audacy.com/wwl/how-to-listen-to-new-orleans-saints-games",
+       "device": "phone",
+       "region": "Within 100 miles of the Caesars Superdome, New Orleans",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.audacy.com/wwl/how-to-listen-to-new-orleans-saints-games"
+    },
+    "NYG": {
+     "stations": [
+      "WFAN 101.9 FM / 660 AM"
+     ],
+     "options": [
+      {
+       "name": "WFAN.com and Audacy app",
+       "url": "https://www.giants.com/podcasts/radio",
+       "region": "New York tri-state area",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.giants.com/podcasts/radio"
+    },
+    "NYJ": {
+     "stations": [
+      "Q104.3 (WAXQ) FM"
+     ],
+     "options": [
+      {
+       "name": "Q104.3 on iHeartRadio, Jets app, or NYJets.com",
+       "url": "https://newyorkjets.com/audio/live-game-day-audio",
+       "region": "New York metro area",
+       "checked": "2026-12-27",
+       "source": "https://www.newyorkjets.com/news/jets-vs-patriots-ways-to-watch-stream-week-16-12-27-2026"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.newyorkjets.com/news/jets-vs-patriots-ways-to-watch-stream-week-16-12-27-2026"
+    },
+    "PHI": {
+     "stations": [
+      "SportsRadio 94WIP 94.1 FM"
+     ],
+     "options": [
+      {
+       "name": "philadelphiaeagles.com/LiveRadio",
+       "url": "https://www.philadelphiaeagles.com/LiveRadio",
+       "device": "computer",
+       "region": "Anywhere",
+       "checked": "2026-12-27",
+       "source": "https://www.philadelphiaeagles.com/news/how-to-watch-stream-and-listen-colts-vs-eagles-2026-week-14-joe-milton-anthony-richardson-saquon-barkley"
+      },
+      {
+       "name": "Eagles app",
+       "url": "https://www.philadelphiaeagles.com/news/how-to-watch-stream-and-listen-colts-vs-eagles-2026-week-14-joe-milton-anthony-richardson-saquon-barkley",
+       "device": "phone",
+       "region": "Philadelphia local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "Audacy app, 94WIP website or smart speaker",
+       "url": "https://www.audacy.com/94wip/how-to-listen-to-philadelphia-eagles-games-on-the-radio",
+       "region": "Within 100 miles of Lincoln Financial Field, Philadelphia",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.philadelphiaeagles.com/news/how-to-watch-stream-and-listen-colts-vs-eagles-2026-week-14-joe-milton-anthony-richardson-saquon-barkley"
+    },
+    "PIT": {
+     "stations": [
+      "102.5 WDVE FM",
+      "WBGG 970 AM"
+     ],
+     "options": [
+      {
+       "name": "Steelers app and iHeartRadio app",
+       "url": "https://www.steelers.com/audio/steelers-audio-network/radio",
+       "device": "phone",
+       "region": "Pittsburgh local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.steelers.com/audio/steelers-audio-network/gameday"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.steelers.com/audio/steelers-audio-network/gameday"
+    },
+    "SF": {
+     "stations": [
+      "107.7 The Bone (KSAN) FM",
+      "KNBR 104.5 FM / 680 AM"
+     ],
+     "options": [
+      {
+       "name": "49ers app or 49ers.com",
+       "url": "https://www.49ers.com/news/ways-to-watch-and-listen-49ers-vs-chiefs-week-16",
+       "region": "San Francisco Bay Area local market",
+       "exactAreaPublished": false,
+       "note": "The in-market limit comes from the app store listing.",
+       "checked": "2026-12-27",
+       "source": "https://apps.apple.com (49ers app listing, via search summary)"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.49ers.com/news/ways-to-watch-and-listen-49ers-vs-chiefs-week-16"
+    },
+    "SEA": {
+     "stations": [
+      "Seattle Sports 710 AM",
+      "KIRO Newsradio 97.3 FM"
+     ],
+     "options": [
+      {
+       "name": "Seahawks app, Seattle Sports app, KIRO Newsradio app, SeattleSports.com, MyNorthwest.com",
+       "url": "https://sports.mynorthwest.com/?p=1857564",
+       "region": "Within 100 miles of Lumen Field, Seattle",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://sports.mynorthwest.com/?p=1857564"
+    },
+    "TB": {
+     "stations": [
+      "98ROCK (WXTB) 97.9 FM"
+     ],
+     "options": [
+      {
+       "name": "Buccaneers.com",
+       "url": "https://www.buccaneers.com/fans/ways-to-tune-in",
+       "device": "computer",
+       "region": "Anywhere in the US",
+       "checked": "2026-12-27",
+       "source": "https://www.buccaneers.com/news/how-to-watch-buccaneers-vs-rams-week-17-2026"
+      },
+      {
+       "name": "Buccaneers app",
+       "url": "https://www.buccaneers.com/news/how-to-watch-buccaneers-vs-rams-week-17-2026",
+       "device": "phone",
+       "region": "Tampa Bay local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.buccaneers.com/news/how-to-watch-buccaneers-vs-rams-week-17-2026"
+    },
+    "TEN": {
+     "stations": [
+      "104.5 The Zone (WGFX) FM"
+     ],
+     "options": [
+      {
+       "name": "Titans app",
+       "url": "https://www.tennesseetitans.com/news/houston-texans-vs-tennessee-titans-how-to-watch-listen-and-live-stream-x0647",
+       "device": "phone",
+       "region": "Nashville market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "TennesseeTitans.com",
+       "url": "https://www.tennesseetitans.com/audio/live-game-broadcast-titans-radio-2026",
+       "device": "computer",
+       "region": "Nashville local market",
+       "exactAreaPublished": false,
+       "checked": "2026-12-27",
+       "source": "https://www.tennesseetitans.com/news/houston-texans-vs-tennessee-titans-how-to-watch-listen-and-live-stream-x0647"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.tennesseetitans.com/news/houston-texans-vs-tennessee-titans-how-to-watch-listen-and-live-stream-x0647"
+    },
+    "WSH": {
+     "stations": [
+      "BIG 100 (WBIG-FM) 100.3 FM"
+     ],
+     "options": [
+      {
+       "name": "BIG 100 on iHeartRadio (free app or smart speaker)",
+       "url": "https://www.commanders.com/news/commanders-vs-falcons-how-to-watch-listen-stream-2026",
+       "device": "phone",
+       "checked": "2026-12-27"
+      }
+     ],
+     "checked": "2026-12-27",
+     "source": "https://www.commanders.com/news/commanders-vs-falcons-how-to-watch-listen-stream-2026"
+    }
+   },
+   "nhl": {
+    "ANA": {
+     "options": [
+      {
+       "name": "Ducks Stream (free, no sign-up)",
+       "url": "https://www.nhl.com/ducks/multimedia/ducks-stream-faqs",
+       "region": "Anywhere",
+       "checked": "2026-12-27"
+      }
+     ]
+    }
+   },
+   "mlb": {
+    "BOS": {
+     "options": [
+      {
+       "name": "Audacy (free)",
+       "url": "https://www.audacy.com/weei/stations/weei/how-to-listen-to-red-sox-games",
+       "region": "Massachusetts, Maine, New Hampshire, Vermont, Rhode Island, and Connecticut except Fairfield County",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "CHC": {
+     "options": [
+      {
+       "name": "Audacy (free)",
+       "url": "https://www.audacy.com/670thescore/how-to-listen-to-cubs-games",
+       "region": "Illinois except 15 counties, all of Iowa, many Indiana counties, Bristol WI and Kirksville MO",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "CIN": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "CLE": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "COL": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "DET": {
+     "options": [
+      {
+       "name": "Audacy (free)",
+       "url": "https://www.audacy.com/971theticket/how-to-listen-to-tigers-games",
+       "region": "Michigan, plus counties near Fort Wayne and South Bend IN and Toledo OH",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "HOU": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "KC": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "LAD": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "MIA": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "MIN": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "NYM": {
+     "options": [
+      {
+       "name": "Audacy (free)",
+       "url": "https://www.audacy.com/metsradio/how-to-listen-to-mets-games",
+       "region": "New York, Connecticut, New Jersey (except 8 southern counties) and 16 northeast Pennsylvania counties",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "NYY": {
+     "options": [
+      {
+       "name": "Audacy (free)",
+       "url": "https://www.audacy.com/wfan/how-to-listen-to-yankees-games",
+       "region": "New York, Connecticut, New Jersey (except 8 southern counties) and 16 northeast Pennsylvania counties",
+       "checked": "2026-12-27"
+      },
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "ATH": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "PHI": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "PIT": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "SD": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "SF": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "STL": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "TB": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "TEX": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    },
+    "WSH": {
+     "options": [
+      {
+       "name": "iHeartRadio app (free)",
+       "url": "https://wtam.iheart.com/content/2025-07-31-listen-to-mlb-games-live-on-iheartradio",
+       "region": "The team's local area",
+       "exactAreaPublished": false,
+       "note": "From iHeart's 2025 season list.",
+       "checked": "2026-12-27"
+      }
+     ]
+    }
+   }
+  }
  }
 }

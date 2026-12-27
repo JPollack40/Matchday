@@ -38,6 +38,8 @@ data class Settings(
     val leadMinutes: Int = 15,
     val onlyWatchable: Boolean = false,
     val backgroundRefresh: Boolean = true,
+    /** Sports shown on Home (league keys). Null until a chip is tapped for the first time. */
+    val leagues: Set<String>? = null,
 ) {
     val user get() = UserSetup(services, localTeams)
     fun pinFor(key: String) = pins.firstOrNull { it.key == key }
@@ -62,6 +64,7 @@ class Prefs(context: Context) {
         leadMinutes = sp.getInt("leadMinutes", 15),
         onlyWatchable = sp.getBoolean("onlyWatchable", false),
         backgroundRefresh = sp.getBoolean("backgroundRefresh", true),
+        leagues = sp.getStringSet("leagues", null)?.toSet(),
     )
 
     @Synchronized
@@ -79,6 +82,7 @@ class Prefs(context: Context) {
             .putInt("leadMinutes", s.leadMinutes)
             .putBoolean("onlyWatchable", s.onlyWatchable)
             .putBoolean("backgroundRefresh", s.backgroundRefresh)
+            .apply { s.leagues?.let { putStringSet("leagues", it) } }
             .apply()
         _settings.value = s
     }

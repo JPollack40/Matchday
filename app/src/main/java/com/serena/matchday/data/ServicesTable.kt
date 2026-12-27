@@ -41,6 +41,49 @@ data class Network(
     fun rsnTeams(league: League): List<String> = rsn[league].orEmpty()
 }
 
+/** A free way to hear a radio broadcast. [region] null: the source states no limit. */
+data class RadioOption(
+    val name: String,
+    val url: String,
+    val region: String? = null,
+    /** False: the source says "local only" without listing the area. */
+    val exactAreaPublished: Boolean = true,
+    /** "phone" or "computer" when it only works on one. */
+    val device: String? = null,
+    val note: String? = null,
+)
+
+data class TeamRadio(val stations: List<String>, val options: List<RadioOption>)
+
+/** [bothTeams]: options that carry either team of any game. [teams] is keyed like pins: "nfl:PIT". */
+data class RadioTable(val bothTeams: Map<League, List<RadioOption>> = emptyMap(), val teams: Map<String, TeamRadio> = emptyMap()) {
+    companion object {
+        private fun options(a: org.json.JSONArray?) = a.objects().mapNotNull { o ->
+            val url = o.optStringOrNull("url")?.takeIf { it.startsWith("https://") } ?: return@mapNotNull null
+            RadioOption(
+                o.optStringOrNull("name") ?: return@mapNotNull null, url, o.optStringOrNull("region"),
+                o.optBoolean("exactAreaPublished", true), o.optStringOrNull("device"), o.optStringOrNull("note"),
+            )
+        }
+
+        fun parse(j: JSONObject?): RadioTable {
+            j ?: return RadioTable()
+            val both = League.entries.mapNotNull { l ->
+                j.optJSONObject("leagues")?.optJSONObject(l.key)?.let { l to options(it.optJSONArray("both")) }
+            }.toMap()
+            val teams = buildMap {
+                League.entries.forEach { l ->
+                    val o = j.optJSONObject("teams")?.optJSONObject(l.key) ?: return@forEach
+                    o.keys().forEach { k ->
+                        o.optJSONObject(k)?.let { put("${l.key}:$k", TeamRadio(it.optJSONArray("stations").strings(), options(it.optJSONArray("options")))) }
+                    }
+                }
+            }
+            return RadioTable(both, teams)
+        }
+    }
+}
+
 /**
  * The hand-kept table of which service carries which network. data/services.json in the repo,
  * downloaded at launch with the bundled copy as fallback.
@@ -51,6 +94,7 @@ data class ServicesTable(
     val services: Map<String, Service>,
     val networks: List<Network>,
     val outOfMarket: Map<League, List<Carrier>>,
+    val radio: RadioTable = RadioTable(),
 ) {
     private val byAlias: Map<String, Network> = buildMap {
         networks.forEach { n -> n.aliases.forEach { put(norm(it), n) }; put(norm(n.name), n) }
@@ -110,7 +154,7 @@ data class ServicesTable(
             }
             val oom = j.optJSONObject("outOfMarket")
             val outOfMarket = League.entries.associateWith { carriers(oom?.optJSONArray(it.key)) }
-            return ServicesTable(j.optInt("version"), j.optString("updated"), services, networks, outOfMarket)
+            return ServicesTable(j.optInt("version"), j.optString("updated"), services, networks, outOfMarket, RadioTable.parse(j.optJSONObject("radio")))
         }
     }
 }

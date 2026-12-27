@@ -1,0 +1,1761 @@
+{
+ "header": {
+  "competitions": [
+   {
+    "competitors": [
+     {
+      "homeAway": "home",
+      "team": {
+       "abbreviation": "ATL"
+      },
+      "score": "3",
+      "possession": false
+     },
+     {
+      "homeAway": "away",
+      "team": {
+       "abbreviation": "TB"
+      },
+      "score": "7",
+      "possession": true
+     }
+    ],
+    "status": {
+     "displayClock": "1:21",
+     "period": 1,
+     "type": {
+      "id": "2",
+      "name": "STATUS_IN_PROGRESS",
+      "state": "in",
+      "completed": false,
+      "description": "In Progress",
+      "detail": "1:21 - 1st Quarter",
+      "shortDetail": "1:21 - 1st",
+      "statusPrimary": "1:21",
+      "statusSecondary": "1st"
+     },
+     "isTBDFlex": false,
+     "displayPeriod": "1st"
+    },
+    "odds": [
+     {
+      "provider": {
+       "name": "ExampleBook"
+      },
+      "spread": -3
+     }
+    ]
+   }
+  ]
+ },
+ "drives": {
+  "current": {
+   "id": "4018731463",
+   "team": {
+    "abbreviation": "TB"
+   },
+   "plays": [
+    {
+     "id": "401873146621",
+     "type": {
+      "text": "Kickoff"
+     },
+     "text": "J.Moody kicks 61 yards from ATL 35 to TB 4. C.Reynolds to TB 30 for 26 yards (C.Blair).",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "3:38"
+     },
+     "scoringPlay": false,
+     "start": {},
+     "end": {
+      "downDistanceText": "1st & 10 at TB 30"
+     }
+    },
+    {
+     "id": "401873146651",
+     "type": {
+      "text": "Rush"
+     },
+     "text": " S.Tucker up the middle to TB 34 for 4 yards (C.Thomas; M.Smith).",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "3:32"
+     },
+     "scoringPlay": false,
+     "start": {
+      "downDistanceText": "1st & 10 at TB 30"
+     },
+     "end": {
+      "downDistanceText": "2nd & 6 at TB 34"
+     }
+    },
+    {
+     "id": "401873146673",
+     "type": {
+      "text": "Pass Reception"
+     },
+     "text": " (Shotgun) B.Mayfield pass short left to E.Egbuka to TB 42 for 8 yards (X.Watts).",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "2:52"
+     },
+     "scoringPlay": false,
+     "start": {
+      "downDistanceText": "2nd & 6 at TB 34"
+     },
+     "end": {
+      "downDistanceText": "1st & 10 at TB 42"
+     }
+    },
+    {
+     "id": "401873146698",
+     "type": {
+      "text": "Penalty"
+     },
+     "text": " PENALTY on TB-B.Chukwuma, False Start, 5 yards, enforced at TB 42 - No Play.",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "2:19"
+     },
+     "scoringPlay": false,
+     "start": {
+      "downDistanceText": "1st & 10 at TB 42"
+     },
+     "end": {
+      "downDistanceText": "1st & 15 at TB 37"
+     }
+    },
+    {
+     "id": "401873146722",
+     "type": {
+      "text": "Pass Reception"
+     },
+     "text": " B.Mayfield pass short right to S.Tucker to TB 46 for 9 yards (H.Perkins).",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "2:04"
+     },
+     "scoringPlay": false,
+     "start": {
+      "downDistanceText": "1st & 15 at TB 37"
+     },
+     "end": {
+      "downDistanceText": "2nd & 6 at TB 46"
+     }
+    },
+    {
+     "id": "401873146747",
+     "type": {
+      "text": "Rush"
+     },
+     "text": " S.Tucker right guard to 50 for 4 yards (K.Daniels).",
+     "awayScore": 7,
+     "homeScore": 3,
+     "period": {
+      "number": 1
+     },
+     "clock": {
+      "displayValue": "1:21"
+     },
+     "scoringPlay": false,
+     "start": {
+      "downDistanceText": "2nd & 6 at TB 46"
+     },
+     "end": {
+      "downDistanceText": "3rd & 2 at 50"
+     }
+    }
+   ]
+  },
+  "previous": [
+   {
+    "id": "4018731461",
+    "team": {
+     "abbreviation": "TB"
+    },
+    "plays": [
+     {
+      "id": "40187314640",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "J.Moody kicks 64 yards from ATL 35 to TB 1. J.Williams to TB 28 for 27 yards (D.Hellams; Y.Abdullah).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "15:00"
+      },
+      "scoringPlay": false,
+      "start": {},
+      "end": {
+       "downDistanceText": "1st & 10 at TB 28"
+      }
+     },
+     {
+      "id": "40187314663",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "B.Mayfield pass short right to B.Sharp to TB 28 for no gain (X.Watts).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "14:54"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 28"
+      },
+      "end": {
+       "downDistanceText": "2nd & 10 at TB 28"
+      }
+     },
+     {
+      "id": "40187314688",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(Shotgun) S.Tucker right guard to TB 32 for 4 yards (D.Hellams; S.Ebukam).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "14:14"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 10 at TB 28"
+      },
+      "end": {
+       "downDistanceText": "3rd & 6 at TB 32"
+      }
+     },
+     {
+      "id": "401873146110",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short left to E.Egbuka pushed ob at TB 42 for 10 yards (Av.Terrell).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "13:32"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "3rd & 6 at TB 32"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at TB 42"
+      }
+     },
+     {
+      "id": "401873146140",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(Shotgun) S.Tucker right guard to TB 45 for 3 yards (C.Thomas).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:55"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 42"
+      },
+      "end": {
+       "downDistanceText": "2nd & 7 at TB 45"
+      }
+     },
+     {
+      "id": "401873146162",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short right to E.Egbuka to TB 48 for 3 yards (D.Hellams).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "12:12"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 7 at TB 45"
+      },
+      "end": {
+       "downDistanceText": "3rd & 4 at TB 48"
+      }
+     },
+     {
+      "id": "401873146175",
+      "type": {
+       "text": "Timeout"
+      },
+      "text": "Timeout #1 by TB at 11:28.",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:28"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "3rd & 4 at TB 48"
+      },
+      "end": {
+       "downDistanceText": "3rd & 4 at TB 48"
+      }
+     },
+     {
+      "id": "401873146187",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short middle to C.Godwin to ATL 30 for 22 yards (D.Hellams).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "11:28"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "3rd & 4 at TB 48"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at ATL 30"
+      }
+     },
+     {
+      "id": "401873146219",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "S.Tucker left end to ATL 29 for 1 yard (K.Daniels).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "10:40"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at ATL 30"
+      },
+      "end": {
+       "downDistanceText": "2nd & 9 at ATL 29"
+      }
+     },
+     {
+      "id": "401873146241",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short right to T.Hurst to ATL 24 for 5 yards (Av.Terrell; S.Ebukam).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:54"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 9 at ATL 29"
+      },
+      "end": {
+       "downDistanceText": "3rd & 4 at ATL 24"
+      }
+     },
+     {
+      "id": "401873146266",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short left to C.Godwin pushed ob at ATL 12 for 12 yards (M.Hughes).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "9:16"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "3rd & 4 at ATL 24"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at ATL 12"
+      }
+     },
+     {
+      "id": "401873146296",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "S.Tucker up the middle to ATL 10 for 2 yards (H.Perkins; B.Dorlus).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "8:41"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at ATL 12"
+      },
+      "end": {
+       "downDistanceText": "2nd & 8 at ATL 10"
+      }
+     },
+     {
+      "id": "401873146318",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) B.Mayfield pass short left to T.Hurst to ATL 4 for 6 yards (D.Hellams).",
+      "awayScore": 0,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "8:02"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 8 at ATL 10"
+      },
+      "end": {
+       "downDistanceText": "3rd & 2 at ATL 4"
+      }
+     },
+     {
+      "id": "401873146343",
+      "type": {
+       "text": "Passing Touchdown"
+      },
+      "text": "(Shotgun) B.Mayfield pass short left to E.Egbuka for 4 yards, TOUCHDOWN. C.McLaughlin extra point is GOOD, Center-E.Deckers, Holder-R.Dixon.",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:18"
+      },
+      "scoringPlay": true,
+      "start": {
+       "downDistanceText": "3rd & 2 at ATL 4"
+      },
+      "end": {}
+     },
+     {
+      "id": "401873146377",
+      "type": {
+       "text": "Official Timeout"
+      },
+      "text": "Official Timeout at 07:18.",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:18"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": " & Goal at TB 35"
+      },
+      "end": {}
+     }
+    ]
+   },
+   {
+    "id": "4018731462",
+    "team": {
+     "abbreviation": "ATL"
+    },
+    "plays": [
+     {
+      "id": "401873146384",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "C.McLaughlin kicks 63 yards from TB 35 to ATL 2. K.Herbert to ATL 26 for 24 yards (D.Walker).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:18"
+      },
+      "scoringPlay": false,
+      "start": {},
+      "end": {
+       "downDistanceText": "1st & 10 at ATL 26"
+      }
+     },
+     {
+      "id": "401873146414",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(Shotgun) D.Jones pass short left to J.Dotson to ATL 45 for 19 yards (I.Melifonwu).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "7:12"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at ATL 26"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at ATL 45"
+      }
+     },
+     {
+      "id": "401873146439",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "(No Huddle) Br.Robinson right guard to 50 for 5 yards (J.Trotter; Z.McCollum).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:46"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at ATL 45"
+      },
+      "end": {
+       "downDistanceText": "2nd & 5 at 50"
+      }
+     },
+     {
+      "id": "401873146461",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "D.Jones pass short left to Z.Branch to TB 38 for 12 yards.",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "6:10"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 5 at 50"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at TB 38"
+      }
+     },
+     {
+      "id": "401873146486",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": "(No Huddle) D.Jones pass short right to Z.Branch to TB 26 for 12 yards (Z.McCollum).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "5:40"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 38"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at TB 26"
+      }
+     },
+     {
+      "id": "401873146511",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "Br.Robinson right guard to TB 15 for 11 yards (T.Smith).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "5:01"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 26"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at TB 15"
+      }
+     },
+     {
+      "id": "401873146533",
+      "type": {
+       "text": "Rush"
+      },
+      "text": "Br.Robinson left guard to TB 11 for 4 yards (J.Trotter).",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "4:25"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 15"
+      },
+      "end": {
+       "downDistanceText": "2nd & 6 at TB 11"
+      }
+     },
+     {
+      "id": "401873146555",
+      "type": {
+       "text": "Pass Incompletion"
+      },
+      "text": "D.Jones pass incomplete short right to C.Woerner.",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:50"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 6 at TB 11"
+      },
+      "end": {
+       "downDistanceText": "3rd & 6 at TB 11"
+      }
+     },
+     {
+      "id": "401873146578",
+      "type": {
+       "text": "Pass Incompletion"
+      },
+      "text": "(Shotgun) D.Jones pass incomplete short right to J.Dotson.",
+      "awayScore": 7,
+      "homeScore": 0,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:45"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "3rd & 6 at TB 11"
+      },
+      "end": {
+       "downDistanceText": "4th & 6 at TB 11"
+      }
+     },
+     {
+      "id": "401873146601",
+      "type": {
+       "text": "Field Goal Good"
+      },
+      "text": "J.Moody 30 yard field goal is GOOD, Center-L.McCullough, Holder-J.Bailey.",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:38"
+      },
+      "scoringPlay": true,
+      "start": {
+       "downDistanceText": "4th & 6 at TB 11"
+      },
+      "end": {}
+     },
+     {
+      "id": "401873146611",
+      "type": {
+       "text": "Official Timeout"
+      },
+      "text": "Official Timeout at 03:38.",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:38"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": " & Goal at ATL 35"
+      },
+      "end": {}
+     }
+    ]
+   },
+   {
+    "id": "4018731463",
+    "team": {
+     "abbreviation": "TB"
+    },
+    "plays": [
+     {
+      "id": "401873146621",
+      "type": {
+       "text": "Kickoff"
+      },
+      "text": "J.Moody kicks 61 yards from ATL 35 to TB 4. C.Reynolds to TB 30 for 26 yards (C.Blair).",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:38"
+      },
+      "scoringPlay": false,
+      "start": {},
+      "end": {
+       "downDistanceText": "1st & 10 at TB 30"
+      }
+     },
+     {
+      "id": "401873146651",
+      "type": {
+       "text": "Rush"
+      },
+      "text": " S.Tucker up the middle to TB 34 for 4 yards (C.Thomas; M.Smith).",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "3:32"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 30"
+      },
+      "end": {
+       "downDistanceText": "2nd & 6 at TB 34"
+      }
+     },
+     {
+      "id": "401873146673",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": " (Shotgun) B.Mayfield pass short left to E.Egbuka to TB 42 for 8 yards (X.Watts).",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:52"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 6 at TB 34"
+      },
+      "end": {
+       "downDistanceText": "1st & 10 at TB 42"
+      }
+     },
+     {
+      "id": "401873146698",
+      "type": {
+       "text": "Penalty"
+      },
+      "text": " PENALTY on TB-B.Chukwuma, False Start, 5 yards, enforced at TB 42 - No Play.",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:19"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 10 at TB 42"
+      },
+      "end": {
+       "downDistanceText": "1st & 15 at TB 37"
+      }
+     },
+     {
+      "id": "401873146722",
+      "type": {
+       "text": "Pass Reception"
+      },
+      "text": " B.Mayfield pass short right to S.Tucker to TB 46 for 9 yards (H.Perkins).",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "2:04"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "1st & 15 at TB 37"
+      },
+      "end": {
+       "downDistanceText": "2nd & 6 at TB 46"
+      }
+     },
+     {
+      "id": "401873146747",
+      "type": {
+       "text": "Rush"
+      },
+      "text": " S.Tucker right guard to 50 for 4 yards (K.Daniels).",
+      "awayScore": 7,
+      "homeScore": 3,
+      "period": {
+       "number": 1
+      },
+      "clock": {
+       "displayValue": "1:21"
+      },
+      "scoringPlay": false,
+      "start": {
+       "downDistanceText": "2nd & 6 at TB 46"
+      },
+      "end": {
+       "downDistanceText": "3rd & 2 at 50"
+      }
+     }
+    ]
+   }
+  ]
+ },
+ "pickcenter": [
+  {
+   "provider": {
+    "name": "ExampleBook"
+   },
+   "overUnder": 44
+  }
+ ],
+ "boxscore": {
+  "teams": [
+   {
+    "homeAway": "away",
+    "team": {
+     "abbreviation": "TB"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "5",
+      "value": 5,
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "5",
+      "value": 5,
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "0",
+      "value": 0,
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "4-4",
+      "value": 1,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "16",
+      "value": 16,
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "97",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "6.1",
+      "value": 6.0625,
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "2",
+      "value": 2,
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "79",
+      "value": 79,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "10/10",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "7.9",
+      "value": 7.9,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "18",
+      "value": 18,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "6",
+      "value": 6,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "3.0",
+      "value": 3,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "1-1",
+      "value": 1,
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "1-5",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "0",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": " 9:59",
+      "value": 599,
+      "label": "Possession"
+     }
+    ]
+   },
+   {
+    "homeAway": "home",
+    "team": {
+     "abbreviation": "ATL"
+    },
+    "statistics": [
+     {
+      "name": "firstDowns",
+      "displayValue": "4",
+      "value": 4,
+      "label": "1st Downs"
+     },
+     {
+      "name": "firstDownsPassing",
+      "displayValue": "3",
+      "value": 3,
+      "label": "Passing 1st downs"
+     },
+     {
+      "name": "firstDownsRushing",
+      "displayValue": "1",
+      "value": 1,
+      "label": "Rushing 1st downs"
+     },
+     {
+      "name": "firstDownsPenalty",
+      "displayValue": "0",
+      "value": 0,
+      "label": "1st downs from penalties"
+     },
+     {
+      "name": "thirdDownEff",
+      "displayValue": "0-1",
+      "value": 0,
+      "label": "3rd down efficiency"
+     },
+     {
+      "name": "fourthDownEff",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "4th down efficiency"
+     },
+     {
+      "name": "totalOffensivePlays",
+      "displayValue": "8",
+      "value": 8,
+      "label": "Total Plays"
+     },
+     {
+      "name": "totalYards",
+      "displayValue": "63",
+      "value": "-",
+      "label": "Total Yards"
+     },
+     {
+      "name": "yardsPerPlay",
+      "displayValue": "7.9",
+      "value": 7.875,
+      "label": "Yards per Play"
+     },
+     {
+      "name": "totalDrives",
+      "displayValue": "1",
+      "value": 1,
+      "label": "Total Drives"
+     },
+     {
+      "name": "netPassingYards",
+      "displayValue": "43",
+      "value": 43,
+      "label": "Passing"
+     },
+     {
+      "name": "completionAttempts",
+      "displayValue": "3/5",
+      "value": "-",
+      "label": "Comp/Att"
+     },
+     {
+      "name": "yardsPerPass",
+      "displayValue": "8.6",
+      "value": 8.6,
+      "label": "Yards per pass"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "sacksYardsLost",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "Sacks-Yards Lost"
+     },
+     {
+      "name": "rushingYards",
+      "displayValue": "20",
+      "value": 20,
+      "label": "Rushing"
+     },
+     {
+      "name": "rushingAttempts",
+      "displayValue": "3",
+      "value": 3,
+      "label": "Rushing Attempts"
+     },
+     {
+      "name": "yardsPerRushAttempt",
+      "displayValue": "6.7",
+      "value": 6.667,
+      "label": "Yards per rush"
+     },
+     {
+      "name": "redZoneAttempts",
+      "displayValue": "0-1",
+      "value": 0,
+      "label": "Red Zone (Made-Att)"
+     },
+     {
+      "name": "totalPenaltiesYards",
+      "displayValue": "0-0",
+      "value": "-",
+      "label": "Penalties"
+     },
+     {
+      "name": "turnovers",
+      "displayValue": "0",
+      "value": "-",
+      "label": "Turnovers"
+     },
+     {
+      "name": "fumblesLost",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Fumbles lost"
+     },
+     {
+      "name": "interceptions",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Interceptions thrown"
+     },
+     {
+      "name": "defensiveTouchdowns",
+      "displayValue": "0",
+      "value": 0,
+      "label": "Defensive / Special Teams TDs"
+     },
+     {
+      "name": "possessionTime",
+      "displayValue": " 3:40",
+      "value": 220,
+      "label": "Possession"
+     }
+    ]
+   }
+  ],
+  "players": [
+   {
+    "team": {
+     "abbreviation": "TB"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "RTG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Baker Mayfield"
+        },
+        "stats": [
+         "10/10",
+         "79",
+         "7.9",
+         "1",
+         "0",
+         "0-0",
+         "132.9"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Sean Tucker"
+        },
+        "stats": [
+         "6",
+         "18",
+         "3.0",
+         "0",
+         "4"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Chris Godwin Jr."
+        },
+        "stats": [
+         "2",
+         "34",
+         "17.0",
+         "0",
+         "22",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Emeka Egbuka"
+        },
+        "stats": [
+         "4",
+         "25",
+         "6.3",
+         "1",
+         "10",
+         "4"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Ted Hurst III"
+        },
+        "stats": [
+         "2",
+         "11",
+         "5.5",
+         "0",
+         "6",
+         "2"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "defensive",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Zyon McCollum"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Josiah Trotter"
+        },
+        "stats": [
+         "2",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Ifeatu Melifonwu"
+        },
+        "stats": [
+         "1",
+         "1",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "kickReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Josh Williams"
+        },
+        "stats": [
+         "1",
+         "27",
+         "27.0",
+         "27",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Craig Reynolds"
+        },
+        "stats": [
+         "1",
+         "26",
+         "26.0",
+         "26",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Chase McLaughlin"
+        },
+        "stats": [
+         "0/0",
+         "0.0",
+         "0",
+         "1/1",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "athletes": []
+     }
+    ]
+   },
+   {
+    "team": {
+     "abbreviation": "ATL"
+    },
+    "statistics": [
+     {
+      "name": "passing",
+      "labels": [
+       "C/ATT",
+       "YDS",
+       "AVG",
+       "TD",
+       "INT",
+       "SACKS",
+       "RTG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Daniel Jones"
+        },
+        "stats": [
+         "3/5",
+         "43",
+         "8.6",
+         "0",
+         "0",
+         "0-0",
+         "87.9"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "rushing",
+      "labels": [
+       "CAR",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Brian Robinson Jr."
+        },
+        "stats": [
+         "3",
+         "20",
+         "6.7",
+         "0",
+         "11"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "receiving",
+      "labels": [
+       "REC",
+       "YDS",
+       "AVG",
+       "TD",
+       "LONG",
+       "TGTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Zachariah Branch"
+        },
+        "stats": [
+         "2",
+         "24",
+         "12.0",
+         "0",
+         "12",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Jahan Dotson"
+        },
+        "stats": [
+         "1",
+         "19",
+         "19.0",
+         "0",
+         "19",
+         "2"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Charlie Woerner"
+        },
+        "stats": [
+         "0",
+         "0",
+         "0.0",
+         "0",
+         "0",
+         "1"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "fumbles",
+      "labels": [
+       "FUM",
+       "LOST",
+       "REC"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "defensive",
+      "labels": [
+       "TOT",
+       "SOLO",
+       "SACKS",
+       "TFL",
+       "PD",
+       "QB HTS",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "DeMarcco Hellams"
+        },
+        "stats": [
+         "5",
+         "3",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Xavier Watts"
+        },
+        "stats": [
+         "2",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       },
+       {
+        "athlete": {
+         "displayName": "Kendal Daniels"
+        },
+        "stats": [
+         "2",
+         "2",
+         "0",
+         "0",
+         "0",
+         "0",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "interceptions",
+      "labels": [
+       "INT",
+       "YDS",
+       "TD"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "kickReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Khalil Herbert"
+        },
+        "stats": [
+         "1",
+         "24",
+         "24.0",
+         "24",
+         "0"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "puntReturns",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "LONG",
+       "TD"
+      ],
+      "athletes": []
+     },
+     {
+      "name": "kicking",
+      "labels": [
+       "FG",
+       "PCT",
+       "LONG",
+       "XP",
+       "PTS"
+      ],
+      "athletes": [
+       {
+        "athlete": {
+         "displayName": "Jake Moody"
+        },
+        "stats": [
+         "1/1",
+         "100.0",
+         "30",
+         "0/0",
+         "3"
+        ]
+       }
+      ]
+     },
+     {
+      "name": "punting",
+      "labels": [
+       "NO",
+       "YDS",
+       "AVG",
+       "TB",
+       "In 20",
+       "LONG"
+      ],
+      "athletes": []
+     }
+    ]
+   }
+  ]
+ }
+}

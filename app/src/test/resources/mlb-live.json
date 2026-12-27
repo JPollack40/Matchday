@@ -1,0 +1,544 @@
+{
+ "gameData": {
+  "status": {
+   "abstractGameState": "Final",
+   "detailedState": "Final"
+  },
+  "teams": {
+   "away": {},
+   "home": {}
+  }
+ },
+ "liveData": {
+  "plays": {
+   "allPlays": [
+    {
+     "result": {
+      "description": "Josue De Paula lines out to center fielder Carlos Jorge.",
+      "rbi": 0,
+      "awayScore": 0,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 0,
+      "halfInning": "top",
+      "inning": 1,
+      "isComplete": true,
+      "isScoringPlay": false
+     },
+     "atBatIndex": 0
+    },
+    {
+     "result": {
+      "description": "Freddie Freeman singles on a line drive to right fielder Héctor Rodríguez.",
+      "rbi": 0,
+      "awayScore": 0,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 1,
+      "halfInning": "top",
+      "inning": 1,
+      "isComplete": true,
+      "isScoringPlay": false
+     },
+     "atBatIndex": 1
+    },
+    {
+     "result": {
+      "description": "Mookie Betts flies out to left fielder JJ Bleday.",
+      "rbi": 0,
+      "awayScore": 0,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 2,
+      "halfInning": "top",
+      "inning": 1,
+      "isComplete": true,
+      "isScoringPlay": false
+     },
+     "atBatIndex": 2
+    },
+    {
+     "result": {
+      "description": "Hunter Feduccia singles on a line drive to center fielder Carlos Jorge. Max Muncy scores. Tommy Edman to 3rd.",
+      "rbi": 1,
+      "awayScore": 1,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 12,
+      "halfInning": "top",
+      "inning": 2,
+      "isComplete": true,
+      "isScoringPlay": true
+     },
+     "atBatIndex": 12
+    },
+    {
+     "result": {
+      "description": "Teoscar Hernández homers (15) on a line drive to left field. Kyle Tucker scores.",
+      "rbi": 2,
+      "awayScore": 3,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 21,
+      "halfInning": "top",
+      "inning": 3,
+      "isComplete": true,
+      "isScoringPlay": true
+     },
+     "atBatIndex": 21
+    },
+    {
+     "result": {
+      "description": "Alex Freeland homers (4) on a fly ball to left field.",
+      "rbi": 1,
+      "awayScore": 4,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 47,
+      "halfInning": "top",
+      "inning": 7,
+      "isComplete": true,
+      "isScoringPlay": true
+     },
+     "atBatIndex": 47
+    },
+    {
+     "result": {
+      "description": "Jose Trevino strikes out swinging.",
+      "rbi": 0,
+      "awayScore": 4,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 68,
+      "halfInning": "bottom",
+      "inning": 9,
+      "isComplete": true,
+      "isScoringPlay": false
+     },
+     "atBatIndex": 68
+    },
+    {
+     "result": {
+      "description": "Eugenio Suárez strikes out swinging.",
+      "rbi": 0,
+      "awayScore": 4,
+      "homeScore": 0
+     },
+     "about": {
+      "atBatIndex": 69,
+      "halfInning": "bottom",
+      "inning": 9,
+      "isComplete": true,
+      "isScoringPlay": false
+     },
+     "atBatIndex": 69
+    }
+   ]
+  },
+  "linescore": {
+   "currentInning": 9,
+   "currentInningOrdinal": "9th",
+   "inningState": "Bottom",
+   "scheduledInnings": 9,
+   "teams": {
+    "home": {
+     "runs": 0,
+     "hits": 3,
+     "errors": 0,
+     "leftOnBase": 5
+    },
+    "away": {
+     "runs": 4,
+     "hits": 8,
+     "errors": 0,
+     "leftOnBase": 7
+    }
+   },
+   "offense": {
+    "batter": {
+     "fullName": "Eugenio Suárez"
+    }
+   },
+   "balls": 0,
+   "strikes": 3,
+   "outs": 3
+  },
+  "boxscore": {
+   "teams": {
+    "away": {
+     "team": {},
+     "teamStats": {
+      "batting": {
+       "runs": 4,
+       "homeRuns": 2,
+       "strikeOuts": 7,
+       "baseOnBalls": 5,
+       "hits": 8,
+       "atBats": 31,
+       "stolenBases": 0,
+       "rbi": 4,
+       "leftOnBase": 19
+      },
+      "pitching": {
+       "runs": 0,
+       "homeRuns": 0,
+       "strikeOuts": 11,
+       "baseOnBalls": 3,
+       "hits": 3,
+       "atBats": 29,
+       "stolenBases": 1,
+       "numberOfPitches": 123,
+       "inningsPitched": "9.0",
+       "earnedRuns": 0,
+       "outs": 27,
+       "balls": 42,
+       "strikes": 81,
+       "rbi": 0
+      },
+      "fielding": {
+       "stolenBases": 1,
+       "errors": 0
+      }
+     },
+     "players": {
+      "ID800543": {
+       "person": {
+        "fullName": "Josue De Paula"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 2,
+         "baseOnBalls": 0,
+         "hits": 0,
+         "atBats": 5,
+         "stolenBases": 0,
+         "rbi": 0,
+         "leftOnBase": 5
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID518692": {
+       "person": {
+        "fullName": "Freddie Freeman"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 0,
+         "baseOnBalls": 0,
+         "hits": 3,
+         "atBats": 5,
+         "stolenBases": 0,
+         "rbi": 0,
+         "leftOnBase": 2
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID605141": {
+       "person": {
+        "fullName": "Mookie Betts"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 1,
+         "baseOnBalls": 0,
+         "hits": 0,
+         "atBats": 4,
+         "stolenBases": 0,
+         "rbi": 0,
+         "leftOnBase": 3
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID808967": {
+       "person": {
+        "fullName": "Yoshinobu Yamamoto"
+       },
+       "stats": {
+        "batting": {},
+        "pitching": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 7,
+         "baseOnBalls": 2,
+         "hits": 1,
+         "atBats": 22,
+         "stolenBases": 1,
+         "numberOfPitches": 91,
+         "inningsPitched": "7.0",
+         "earnedRuns": 0,
+         "outs": 21,
+         "balls": 36,
+         "strikes": 55,
+         "rbi": 0
+        },
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      }
+     },
+     "batters": [
+      800543,
+      518692,
+      605141
+     ],
+     "pitchers": [
+      808967
+     ],
+     "bench": [
+      672613,
+      669743,
+      571771,
+      500743,
+      669257
+     ],
+     "bullpen": [
+      676263,
+      801434,
+      607192,
+      678020,
+      676272,
+      623465,
+      669373,
+      605483,
+      595014,
+      681911,
+      680736
+     ],
+     "battingOrder": [
+      800543,
+      518692,
+      605141,
+      663656,
+      606192,
+      571970,
+      669242,
+      676439,
+      690976
+     ],
+     "info": [
+      {},
+      {}
+     ],
+     "note": []
+    },
+    "home": {
+     "team": {},
+     "teamStats": {
+      "batting": {
+       "runs": 0,
+       "homeRuns": 0,
+       "strikeOuts": 11,
+       "baseOnBalls": 3,
+       "hits": 3,
+       "atBats": 29,
+       "stolenBases": 1,
+       "rbi": 0,
+       "leftOnBase": 14
+      },
+      "pitching": {
+       "runs": 4,
+       "homeRuns": 2,
+       "strikeOuts": 7,
+       "baseOnBalls": 5,
+       "hits": 8,
+       "atBats": 31,
+       "stolenBases": 0,
+       "numberOfPitches": 158,
+       "inningsPitched": "9.0",
+       "earnedRuns": 4,
+       "outs": 27,
+       "balls": 68,
+       "strikes": 90,
+       "rbi": 4
+      },
+      "fielding": {
+       "stolenBases": 0,
+       "errors": 0
+      }
+     },
+     "players": {
+      "ID699115": {
+       "person": {
+        "fullName": "Carlos Jorge"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 1,
+         "baseOnBalls": 1,
+         "hits": 0,
+         "atBats": 2,
+         "stolenBases": 0,
+         "rbi": 0,
+         "leftOnBase": 0
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID667472": {
+       "person": {
+        "fullName": "Dane Myers"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 0,
+         "baseOnBalls": 1,
+         "hits": 0,
+         "atBats": 0,
+         "stolenBases": 0,
+         "rbi": 0,
+         "leftOnBase": 0
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID682829": {
+       "person": {
+        "fullName": "Elly De La Cruz"
+       },
+       "stats": {
+        "batting": {
+         "runs": 0,
+         "homeRuns": 0,
+         "strikeOuts": 0,
+         "baseOnBalls": 1,
+         "hits": 2,
+         "atBats": 3,
+         "stolenBases": 1,
+         "rbi": 0,
+         "leftOnBase": 0
+        },
+        "pitching": {},
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      },
+      "ID695076": {
+       "person": {
+        "fullName": "Rhett Lowder"
+       },
+       "stats": {
+        "batting": {},
+        "pitching": {
+         "runs": 3,
+         "homeRuns": 1,
+         "strikeOuts": 4,
+         "baseOnBalls": 2,
+         "hits": 5,
+         "atBats": 18,
+         "stolenBases": 0,
+         "numberOfPitches": 91,
+         "inningsPitched": "5.0",
+         "earnedRuns": 3,
+         "outs": 15,
+         "balls": 38,
+         "strikes": 53,
+         "rbi": 3
+        },
+        "fielding": {
+         "stolenBases": 0,
+         "errors": 0,
+         "fielding": ".000"
+        }
+       }
+      }
+     },
+     "batters": [
+      699115,
+      667472,
+      682829
+     ],
+     "pitchers": [
+      695076
+     ],
+     "bench": [
+      670770,
+      663647
+     ],
+     "bullpen": [
+      671096,
+      656271,
+      695505,
+      666157,
+      682825,
+      641941,
+      663574,
+      663903,
+      682227
+     ],
+     "battingOrder": [
+      667472,
+      682829,
+      701398,
+      624431,
+      553993,
+      699302,
+      680574,
+      682877,
+      663886
+     ],
+     "info": [
+      {},
+      {},
+      {}
+     ],
+     "note": [
+      {},
+      {},
+      {}
+     ]
+    }
+   }
+  }
+ }
+}

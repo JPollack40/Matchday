@@ -39,11 +39,17 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
+import androidx.compose.runtime.LaunchedEffect
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import androidx.lifecycle.repeatOnLifecycle
+import com.serena.matchday.data.LiveSources
 import com.serena.matchday.data.PinKind
 import com.serena.matchday.data.ServiceKind
 import com.serena.matchday.logic.CoverageEngine
 import com.serena.matchday.logic.FightCard
+import com.serena.matchday.logic.Radio
 import com.serena.matchday.model.Bout
 import com.serena.matchday.model.Game
 import com.serena.matchday.model.GameState
@@ -59,7 +65,11 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
     val cards by vm.cards.collectAsStateWithLifecycle()
     val revealed by vm.revealed.collectAsStateWithLifecycle()
     val seasons by vm.seasons.collectAsStateWithLifecycle()
+    val details by vm.details.collectAsStateWithLifecycle()
+    val liveFailed by vm.liveFailed.collectAsStateWithLifecycle()
     val ctx = LocalContext.current
+    val lifecycle = LocalLifecycleOwner.current.lifecycle
+    LaunchedEffect(gameId, lifecycle) { lifecycle.repeatOnLifecycle(Lifecycle.State.STARTED) { vm.follow(gameId) } }
     val g = remember(games, pinnedEvents, cards, seasons, gameId) { vm.repo.game(gameId) }
 
     Column(Modifier.fillMaxSize()) {
@@ -101,6 +111,8 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
                 }
             }
 
+            if (g.state != GameState.SCHEDULED && LiveSources.supports(g.league)) LiveSection(g, details[g.id], hidden, liveFailed)
+
             CoverageBadge(cov, large = true)
             cov.regionalNote?.let { Text(it, style = MaterialTheme.typography.bodyMedium, color = Palette.maybe) }
             cov.unknownNetworks.forEach { Text("Unknown network: $it", style = MaterialTheme.typography.bodyMedium, color = Palette.maybe) }
@@ -137,17 +149,7 @@ fun DetailPane(vm: MainViewModel, gameId: String, showBack: Boolean, onBack: () 
                 }
             }
 
-            // Radio is the fallback when you can't watch (MLB lists every team's stations).
-            if (g.radio.isNotEmpty() && cov.status != com.serena.matchday.logic.CoverStatus.COVERED) {
-                SectionHeader("Listen on the radio")
-                g.radio.forEach { r ->
-                    val team = when (r.market) { com.serena.matchday.model.Market.AWAY -> g.away.name; com.serena.matchday.model.Market.HOME -> g.home.name; else -> null }
-                    Column {
-                        Text(r.name, style = MaterialTheme.typography.bodyLarge)
-                        Text(team?.let { "$it broadcast" } ?: "National broadcast", style = MaterialTheme.typography.bodySmall, color = Palette.muted)
-                    }
-                }
-            }
+            RadioSection(remember(g, table) { Radio.guide(g, table) })
 
             Row(horizontalArrangement = Arrangement.spacedBy(10.dp), modifier = Modifier.fillMaxWidth()) {
                 val svc = (cov.mine.firstOrNull { !it.ifCarriedLocally } ?: cov.mine.firstOrNull() ?: cov.options.firstOrNull())?.serviceName

@@ -1,5 +1,28 @@
 # Changelog
 
+## 1.0.0 (2026-12-27)
+
+The first stable release: everything in the betas, plus the changes below. Tested on an emulator with live NFL
+games; live NHL and MLB games not yet tested in the app.
+
+### Live games
+- The game you have open updates every 10 seconds while it's on: score, clock, and the current down or
+  count. Scores on the list update every minute. Both stop when Matchday leaves the screen.
+- Play log, team stats and player stats on the game page, for NFL, NHL and MLB. Hidden with the score
+  when scores are hidden.
+
+### Listen
+- "Listen free on the radio": each team's own broadcast, home team first, with its stations, free ways to
+  stream it, the region each one works in, and whether it needs a phone or a computer. All 32 NFL teams are
+  listed (5 have no confirmed free stream); NHL by TuneIn; MLB where a free stream is known.
+- Shown for every NFL, NHL and MLB game that isn't over, not only MLB games you can't watch.
+
+### Fixes
+- The sports you pick on Home are remembered.
+- The very first launch opens on this week, not a few weeks back.
+- NFL games pinned from another week load again (ESPN stopped accepting date ranges for the NFL).
+- A services table from GitHub that's older than the built-in one no longer replaces it.
+
 ## 1.0.0-beta.3 (2026-12-20)
 
 ### Leagues

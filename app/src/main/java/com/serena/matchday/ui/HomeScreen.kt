@@ -48,6 +48,7 @@ import androidx.compose.foundation.gestures.rememberDraggableState
 import androidx.compose.foundation.layout.offset
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.IntOffset
@@ -105,6 +106,12 @@ fun HomeList(
     }
     val startIndex = remember(weeks.size) { vm.repo.currentWeekIndex() }
     val pager = rememberPagerState(initialPage = startIndex) { weeks.size }
+    // The first launch starts on plain 7-day blocks, then the NFL calendar replaces them: go to this
+    // week again when the list of weeks changes, but not when coming back from another screen.
+    var weeksShown by rememberSaveable { mutableStateOf(weeks.first().key) }
+    LaunchedEffect(weeks) {
+        if (weeksShown != weeks.first().key) { weeksShown = weeks.first().key; pager.scrollToPage(vm.repo.currentWeekIndex()) }
+    }
     LaunchedEffect(pager, weeks) {
         snapshotFlow { pager.currentPage }.collect { p -> weeks.getOrNull(p)?.let { vm.loadWeek(it) } }
     }
@@ -173,7 +180,7 @@ fun HomeList(
             League.entries.forEach { l ->
                 FilterChip(
                     selected = l in leagues,
-                    onClick = { vm.leagues.value = if (l in leagues) leagues - l else leagues + l },
+                    onClick = { vm.toggleLeague(l) },
                     label = { Text(l.label) },
                 )
             }
@@ -210,9 +217,9 @@ fun HomeList(
 
 private fun freshness(st: com.serena.matchday.data.FeedStatus?): String = when {
     st == null -> ""
-    st.error != null && st.fetchedAt > 0 -> " · Offline, updated ${Fmt.ago(st.fetchedAt)}"
+    st.error != null && st.updatedAt > 0 -> " · Offline, updated ${Fmt.ago(st.updatedAt)}"
     st.error != null -> " · Offline"
-    st.fetchedAt > 0 -> " · Updated ${Fmt.ago(st.fetchedAt)}"
+    st.updatedAt > 0 -> " · Updated ${Fmt.ago(st.updatedAt)}"
     else -> ""
 }
 
